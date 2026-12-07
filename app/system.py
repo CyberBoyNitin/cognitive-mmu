@@ -7,6 +7,7 @@ from typing import Any
 
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
+from .inference.attention_observer import AttentionObserver, HuggingFaceAttentionAdapter
 from .inference.inference_loop import InferenceLoop
 from .inference.mock_model import MockModel
 from .inference.model_interface import ChatModel
@@ -76,6 +77,7 @@ class CognitiveMMUSystem:
     manager: SemanticMemoryManager
     model: ChatModel
     inference: InferenceLoop
+    attention: AttentionObserver
 
     @classmethod
     def create(
@@ -98,7 +100,16 @@ class CognitiveMMUSystem:
                     model=settings.model_name,
                     timeout_seconds=settings.model_timeout_seconds,
                 )
-        inference = InferenceLoop(manager, model, settings)
+        adapter = (
+            HuggingFaceAttentionAdapter(settings)
+            if settings.enable_attention_observer else None
+        )
+        attention = AttentionObserver(settings, adapter=adapter)
+        manager.attention_observer = attention
+        inference = InferenceLoop(
+            manager, model, settings,
+            attention_observer=attention if settings.enable_attention_observer else None,
+        )
         return cls(
             settings=settings,
             tokenizer=tokenizer,
@@ -106,7 +117,14 @@ class CognitiveMMUSystem:
             manager=manager,
             model=model,
             inference=inference,
+            attention=attention,
         )
 
     def close(self) -> None:
+        import asyncio
+
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            asyncio.run(self.manager.prefetcher.close())
         self.store.close()

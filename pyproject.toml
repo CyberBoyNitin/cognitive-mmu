@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cognitive-mmu"
-version = "0.1.0"
-description = "Experimental semantic virtual memory for LLM inference"
+version = "0.2.0"
+description = "Predictive semantic virtual memory for LLM inference"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",

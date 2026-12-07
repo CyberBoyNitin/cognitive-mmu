@@ -24,10 +24,19 @@ def build_parser() -> argparse.ArgumentParser:
     chat.add_argument("task")
     chat.add_argument("--rounds", type=int, default=None)
 
-    sub.add_parser("memory", help="Print the memory-state report")
+    memory = sub.add_parser("memory", help="Inspect or control memory")
+    memory.add_argument(
+        "action", nargs="?", choices=["predict", "prefetch", "graph", "stats"],
+        help="Optional v0.2 action",
+    )
+    memory.add_argument("value", nargs="?", help="Task text or page id for the action")
 
     bench = sub.add_parser("benchmark", help="Run synthetic benchmarks")
     bench.add_argument("--out", default=None, help="Output JSON path")
+    bench.add_argument(
+        "--mode", choices=["demand", "conservative", "aggressive", "all"],
+        default="all", help="Predictive paging mode(s) to benchmark",
+    )
 
     serve = sub.add_parser("serve", help="Start the local FastAPI server")
     serve.add_argument("--host", default="127.0.0.1")
@@ -65,11 +74,79 @@ def cmd_chat(system: CognitiveMMUSystem, task: str, rounds: int | None) -> int:
             "page_faults": result.page_faults,
             "context_tokens": result.context_tokens,
             "elapsed_ms": round(result.elapsed_ms, 3),
+            "predictions": result.predictions,
+            "prefetch_statistics": result.prefetch_statistics,
+            "latency_breakdown_ms": {
+                k: round(v, 3) for k, v in result.latency_breakdown_ms.items()
+            },
+            "context_allocation": result.context_allocation,
+            "source_pages": result.source_pages,
         },
         ensure_ascii=False,
         indent=2,
     ))
     return 0 if result.success else 1
+
+
+def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None) -> int:
+    manager = system.manager
+    if not action:
+        print(manager.format_status())
+        if manager.last_allocation_report:
+            print()
+            print(manager.last_allocation_report["text"])
+        return 0
+    if action == "predict":
+        if not value:
+            print("usage: python -m app.main memory predict \"task text\"", file=sys.stderr)
+            return 1
+        representation = manager.planner.plan(value)
+        manager.current_task_id = representation.task_id
+        predictions = manager.predictor.predict_next_pages(
+            representation, manager.active.keys(), session_id=manager.session_id
+        )
+        print(json.dumps(
+            {
+                "task": representation.to_dict(),
+                "predictions": [p.to_dict() for p in predictions],
+            },
+            ensure_ascii=False, indent=2,
+        ))
+        return 0
+    if action == "prefetch":
+        if not value:
+            print("usage: python -m app.main memory prefetch PAGE_000004", file=sys.stderr)
+            return 1
+        status = manager.prefetch_into_l2(
+            value,
+            {
+                "reason": "manual_prefetch", "prediction_score": 1.0,
+                "session_id": manager.session_id, "task_id": manager.current_task_id,
+            },
+        )
+        print(json.dumps({"page_id": value, "status": status}, indent=2))
+        return 0
+    if action == "graph":
+        if not value:
+            print(json.dumps(manager.get_graph_statistics(), indent=2))
+        else:
+            print(json.dumps({
+                "page_id": value,
+                "neighbors": [r.to_dict() for r in manager.page_graph.get_related_pages(value)],
+                "dependency_chain": manager.page_graph.get_dependency_chain(value),
+                "lineage": manager.get_memory_lineage(value),
+            }, indent=2, ensure_ascii=False))
+        return 0
+    if action == "stats":
+        print(json.dumps({
+            "cache": manager.get_cache_statistics(),
+            "prefetch": manager.get_prefetch_statistics(),
+            "learning": manager.get_learning_statistics(),
+            "attention": manager.get_attention_capabilities(),
+            "context_allocation": manager.last_allocation_report,
+        }, indent=2, ensure_ascii=False))
+        return 0
+    return 1
 
 
 def cmd_serve(system: CognitiveMMUSystem, host: str, port: int) -> int:
@@ -94,12 +171,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "chat":
             return cmd_chat(system, args.task, args.rounds)
         if args.command == "memory":
-            print(system.manager.format_status())
-            return 0
+            return cmd_memory(system, args.action, args.value)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
+            from .evaluation.benchmark_v2 import run_v2_benchmarks
 
             output: dict[str, Any] = run_all_benchmarks(settings=settings)
+            output["predictive_benchmarks"] = run_v2_benchmarks(
+                settings=settings, modes=args.mode
+            )
+            v2_report_path = settings.db_path.parent / "benchmark_v2_report.md"
+            v2_report_path.parent.mkdir(parents=True, exist_ok=True)
+            v2_report_path.write_text(
+                output["predictive_benchmarks"]["report_markdown"], encoding="utf-8"
+            )
             out_path = Path(args.out) if args.out else settings.db_path.parent / "benchmark_results.json"
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")

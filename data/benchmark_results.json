@@ -1,7 +1,7 @@
 {
   "metadata": {
     "product": "Cognitive MMU v0.1",
-    "generated_at": "2026-12-04T07:10:54",
+    "generated_at": "2026-12-05T06:44:44",
     "settings": {
       "max_l1_tokens": 4096,
       "page_size": 512,
@@ -10,7 +10,7 @@
       "embeddings_enabled": false
     },
     "methodology": "Deterministic MockModel trajectories; no real LLM calls. Metrics are measured from runtime state, not estimated.",
-    "wall_clock_seconds": 11.189
+    "wall_clock_seconds": 27.115
   },
   "benchmarks": [
     {
@@ -41,7 +41,7 @@
           "POL-7",
           "manual compliance approval"
         ],
-        "answer": "Ledger LEDGER-17 maps customer CUST-8842 to transaction TXN-5591. The entry was recorded after the nightly reconciliation. Transaction TXN-5591 has status SETTLED_PENDING_REVIEW. The governing policy reference is POL-7. POL-7 (RULE 7): SETTLED_PENDING_REVIEW requires manual compliance approval within two business days before settlement is final.",
+        "answer": "POL-7 (RULE 7): SETTLED_PENDING_REVIEW requires manual compliance approval within two business days before settlement is final. Ledger LEDGER-17 maps customer CUST-8842 to transaction TXN-5591. The entry was recorded after the nightly reconciliation. Transaction TXN-5591 has status SETTLED_PENDING_REVIEW. The governing policy reference is POL-7.",
         "retrieval_precision_at_5": 0.5,
         "retrieval_recall": 1.0,
         "retrieval_rows": [
@@ -54,7 +54,7 @@
                 "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
                 "score": 2.769153,
                 "method": "lexical_bm25",
-                "residency": "L1",
+                "residency": "L3",
                 "document_id": "DOC_000001"
               },
               {
@@ -86,7 +86,7 @@
                 "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
                 "score": 1.871633,
                 "method": "lexical_bm25",
-                "residency": "L1",
+                "residency": "L3",
                 "document_id": "DOC_000001"
               }
             ],
@@ -144,22 +144,19 @@
         ],
         "total_source_corpus_tokens": 6451,
         "l1_tokens_per_request": [
-          713,
-          1258,
-          1793,
-          2323,
-          2855
+          1756,
+          2298
         ],
-        "max_l1_tokens": 2855,
+        "max_l1_tokens": 2298,
         "l1_budget": 4096,
-        "page_faults": 4,
+        "page_faults": 1,
         "page_fault_success_rate": 1.0,
         "cache_hit_rate": 0.0,
         "evictions": 0,
-        "loaded_pages": 4,
-        "average_retrieval_latency_ms": 3.361500001119566,
-        "end_to_end_latency_ms": 235.47429999962333,
-        "inference_rounds": 5,
+        "loaded_pages": 1,
+        "average_retrieval_latency_ms": 6.974100004299544,
+        "end_to_end_latency_ms": 3007.2227000055136,
+        "inference_rounds": 2,
         "stop_reason": "final",
         "success": true
       },
@@ -171,12 +168,12 @@
         },
         "conventional_retrieval_top_4": {
           "tokens": 1823,
-          "assembly_latency_ms": 6.403299999874434,
+          "assembly_latency_ms": 14.444699991145171,
           "note": "Top-4 pages injected directly; no LLM call performed."
         },
         "cognitive_mmu": {
-          "max_tokens": 2855,
-          "end_to_end_latency_ms": 235.47429999962333,
+          "max_tokens": 2298,
+          "end_to_end_latency_ms": 3007.2227000055136,
           "note": "Same questions; deterministic mock agent."
         }
       }
@@ -186,8 +183,8 @@
       "measurements": {
         "corpus_tokens": 12187,
         "corpus_exceeds_budget": true,
-        "initial_l1_tokens": 723,
-        "final_l1_tokens": 1230,
+        "initial_l1_tokens": 762,
+        "final_l1_tokens": 1269,
         "l1_budget": 4096,
         "l1_never_exceeds_budget": true,
         "page_faults": {
@@ -216,7 +213,7 @@
             "pinned_page_still_active": true,
             "pinned_page_never_evicted": true,
             "protected_blocks_intact": true,
-            "max_context_tokens": 2077
+            "max_context_tokens": 2124
           },
           {
             "turn": 2,
@@ -224,7 +221,7 @@
             "pinned_page_still_active": true,
             "pinned_page_never_evicted": true,
             "protected_blocks_intact": true,
-            "max_context_tokens": 2001
+            "max_context_tokens": 2232
           },
           {
             "turn": 3,
@@ -232,14 +229,525 @@
             "pinned_page_still_active": true,
             "pinned_page_never_evicted": true,
             "protected_blocks_intact": true,
-            "max_context_tokens": 2001
+            "max_context_tokens": 2232
           }
         ],
         "all_pinned_pages_retained": true,
         "total_evictions": 0,
-        "end_to_end_latency_ms": 3287.4938000004477,
+        "end_to_end_latency_ms": 5385.974999997416,
         "caveat": "Page retention is verified mechanically; this does not establish behavioral compliance of a real LLM."
       }
     }
-  ]
+  ],
+  "predictive_benchmarks": {
+    "metadata": {
+      "product": "Cognitive MMU v0.2",
+      "generated_at": "2026-12-05T06:45:11",
+      "modes_requested": "all",
+      "settings": {
+        "max_l1_tokens": 4096,
+        "page_size": 512,
+        "max_active_page_slots": 4,
+        "prediction_threshold": 0.7,
+        "tokenizer_backend": "auto"
+      },
+      "methodology": "Deterministic mock agents; no LLM calls. Metrics measured from runtime state. No speedups inferred from token counts.",
+      "wall_clock_seconds": 136.655
+    },
+    "benchmarks": [
+      {
+        "name": "A_predictive_page_retrieval",
+        "modes": [
+          {
+            "mode": "demand",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 5,
+            "predictions_total": 0,
+            "relevant_pages_predicted": 0,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 0.0,
+            "prefetches_completed": 0,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 4,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 4,
+            "retrieval_latency_ms": 71.67170000320766,
+            "prefetch_latency_ms": 0.0025000044843181968,
+            "model_latency_ms": 79.26920001045801,
+            "task_latency_ms": 4409.987799997907,
+            "max_l1_tokens": 2894,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 1995\n  Predicted pages: 0\n  Recent history: 132\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2894 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1995,
+                "demand_pages": 1995,
+                "predicted_pages": 0,
+                "conversation": 132,
+                "overhead": 74
+              },
+              "total": 2894,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 87.63130000443198,
+            "prefetch_latency_ms": 3354.464400006691,
+            "model_latency_ms": 19.108199994661845,
+            "task_latency_ms": 5927.904299998772,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "aggressive",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 1,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 4,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 0,
+            "fault_success_rate": 0.0,
+            "retrieval_operations": 5,
+            "retrieval_latency_ms": 113.96939998667222,
+            "prefetch_latency_ms": 3188.3711999980733,
+            "model_latency_ms": 3.5579000104917213,
+            "task_latency_ms": 3478.705599991372,
+            "max_l1_tokens": 2752,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 0\n  Predicted pages: 1995\n  Recent history: 0\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2752 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1995,
+                "demand_pages": 0,
+                "predicted_pages": 1995,
+                "conversation": 0,
+                "overhead": 74
+              },
+              "total": 2752,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative_graph",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 191.919200020493,
+            "prefetch_latency_ms": 2737.6802999933716,
+            "model_latency_ms": 15.097000010428019,
+            "task_latency_ms": 3357.2263999958523,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative_coaccess",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 267.098199998145,
+            "prefetch_latency_ms": 2214.374000002863,
+            "model_latency_ms": 9.639600000809878,
+            "task_latency_ms": 2761.562200001208,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          }
+        ]
+      },
+      {
+        "name": "B_long_horizon_codebase_investigation",
+        "modes": [
+          {
+            "mode": "demand",
+            "answer_accuracy": 0.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 0,
+            "prefetches_used": 0,
+            "demand_faults": 5,
+            "task_latency_ms": 3573.6536999902455,
+            "max_l1_tokens": 2929,
+            "evictions": 0,
+            "stop_reason": "final"
+          },
+          {
+            "mode": "conservative",
+            "answer_accuracy": 1.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 4,
+            "prefetches_used": 0,
+            "demand_faults": 2,
+            "task_latency_ms": 2024.8446999903535,
+            "max_l1_tokens": 2812,
+            "evictions": 0,
+            "stop_reason": "final"
+          },
+          {
+            "mode": "aggressive",
+            "answer_accuracy": 1.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 4,
+            "prefetches_used": 0,
+            "demand_faults": 0,
+            "task_latency_ms": 1375.6817000103183,
+            "max_l1_tokens": 2737,
+            "evictions": 0,
+            "stop_reason": "final"
+          }
+        ]
+      },
+      {
+        "name": "C_memory_thrashing",
+        "configurations": [
+          {
+            "adaptive_cache": true,
+            "demand_faults": 12,
+            "cache_hits": 4,
+            "evictions": 3,
+            "thrashing_events": 0,
+            "cooldown_active": false,
+            "speculative_rejections": 0,
+            "l2_cached_pages": 1,
+            "source_pages_intact": true
+          },
+          {
+            "adaptive_cache": false,
+            "demand_faults": 12,
+            "cache_hits": 0,
+            "evictions": 10,
+            "thrashing_events": 4,
+            "cooldown_active": true,
+            "speculative_rejections": 0,
+            "l2_cached_pages": 1,
+            "source_pages_intact": true
+          }
+        ]
+      },
+      {
+        "name": "D_retrieval_quality",
+        "method": "rrf_hybrid",
+        "labels": [
+          {
+            "k": 1,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          },
+          {
+            "k": 3,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          },
+          {
+            "k": 5,
+            "precision_at_k": 0.25,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          }
+        ],
+        "graph_statistics": {
+          "nodes": 8,
+          "edges": 12,
+          "by_type": {
+            "PRECEDES": 4,
+            "SAME_DOCUMENT": 4,
+            "SAME_ENTITY": 4
+          },
+          "by_origin": {
+            "document_structure": 8,
+            "entity_extraction": 4
+          },
+          "unverified_edges": 4
+        }
+      },
+      {
+        "name": "E_context_and_performance",
+        "modes": [
+          {
+            "mode": "demand",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 9137.0,
+              "max": 9137,
+              "min": 9137
+            },
+            "max_active_tokens": 2894,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 45.42819999915082,
+              "max": 46.89840000355616,
+              "min": 43.95799999474548
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 0.0029000002541579306,
+              "max": 0.0031999952625483274,
+              "min": 0.0026000052457675338
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 51.386300008744,
+              "max": 52.933100014342926,
+              "min": 49.839500003145076
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 1247.6569499995094,
+              "max": 1322.4428999965312,
+              "min": 1172.8710000024876
+            },
+            "page_faults": 4.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 9137,
+                "max_active_tokens": 2894,
+                "retrieval_ms": 43.95799999474548,
+                "prefetch_ms": 0.0026000052457675338,
+                "model_ms": 49.839500003145076,
+                "end_to_end_ms": 1172.8710000024876,
+                "page_faults": 4
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 9137,
+                "max_active_tokens": 2894,
+                "retrieval_ms": 46.89840000355616,
+                "prefetch_ms": 0.0031999952625483274,
+                "model_ms": 52.933100014342926,
+                "end_to_end_ms": 1322.4428999965312,
+                "page_faults": 4
+              }
+            ]
+          },
+          {
+            "mode": "conservative",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 4054.0,
+              "max": 4054,
+              "min": 4054
+            },
+            "max_active_tokens": 2298,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 103.25280000688508,
+              "max": 107.09970000607427,
+              "min": 99.40590000769589
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 1828.15870000195,
+              "max": 2459.5595999999205,
+              "min": 1196.7578000039794
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 15.549250005278736,
+              "max": 17.75540001108311,
+              "min": 13.343099999474362
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 2341.0934999992605,
+              "max": 3074.960600002669,
+              "min": 1607.2263999958523
+            },
+            "page_faults": 1.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 4054,
+                "max_active_tokens": 2298,
+                "retrieval_ms": 107.09970000607427,
+                "prefetch_ms": 1196.7578000039794,
+                "model_ms": 17.75540001108311,
+                "end_to_end_ms": 1607.2263999958523,
+                "page_faults": 1
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 4054,
+                "max_active_tokens": 2298,
+                "retrieval_ms": 99.40590000769589,
+                "prefetch_ms": 2459.5595999999205,
+                "model_ms": 13.343099999474362,
+                "end_to_end_ms": 3074.960600002669,
+                "page_faults": 1
+              }
+            ]
+          },
+          {
+            "mode": "aggressive",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 2752.0,
+              "max": 2752,
+              "min": 2752
+            },
+            "max_active_tokens": 2752,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 95.2324500103714,
+              "max": 130.45989999955054,
+              "min": 60.005000021192245
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 1574.8220999957994,
+              "max": 1939.1639999957988,
+              "min": 1210.4801999958
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 3.548900000168942,
+              "max": 5.044300007284619,
+              "min": 2.053499993053265
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 1885.9717500017723,
+              "max": 2330.321500005084,
+              "min": 1441.6219999984605
+            },
+            "page_faults": 0.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 2752,
+                "max_active_tokens": 2752,
+                "retrieval_ms": 130.45989999955054,
+                "prefetch_ms": 1939.1639999957988,
+                "model_ms": 5.044300007284619,
+                "end_to_end_ms": 2330.321500005084,
+                "page_faults": 0
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 2752,
+                "max_active_tokens": 2752,
+                "retrieval_ms": 60.005000021192245,
+                "prefetch_ms": 1210.4801999958,
+                "model_ms": 2.053499993053265,
+                "end_to_end_ms": 1441.6219999984605,
+                "page_faults": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "report_markdown": "# Cognitive MMU v0.2 — Predictive Benchmark Report\n\nGenerated: 2026-12-05T06:45:11\nMethodology: Deterministic mock agents; no LLM calls. Metrics measured from runtime state. No speedups inferred from token counts.\n\nThese are deterministic mock-agent trajectories. Accuracy measures evidence delivery, not LLM reasoning. No speedup is claimed.\n\n## A_predictive_page_retrieval\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 1.00 | 0 | 0 | 4 | 2894 | 4410.0 |\n| conservative | 1.00 | 8 | 0 | 1 | 2298 | 5927.9 |\n| aggressive | 1.00 | 8 | 0 | 0 | 2752 | 3478.7 |\n| conservative_graph | 1.00 | 8 | 0 | 1 | 2298 | 3357.2 |\n| conservative_coaccess | 1.00 | 8 | 0 | 1 | 2298 | 2761.6 |\n\n## B_long_horizon_codebase_investigation\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 0.00 | 0 | 0 | 5 | 2929 | 3573.7 |\n| conservative | 1.00 | 4 | 0 | 2 | 2812 | 2024.8 |\n| aggressive | 1.00 | 4 | 0 | 0 | 2737 | 1375.7 |\n\n## C_memory_thrashing\n\n- adaptive=True: evictions=3, thrashing=0, hits=4\n- adaptive=False: evictions=10, thrashing=4, hits=0\n\n## D_retrieval_quality\n\n- k=1: P=1.00, R=1.00, MRR=1.00, nDCG=1.00\n- k=3: P=0.33, R=1.00, MRR=1.00, nDCG=1.00\n- k=5: P=0.25, R=1.00, MRR=1.00, nDCG=1.00\n\n## E_context_and_performance\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n| conservative | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n| aggressive | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n"
+  }
 }

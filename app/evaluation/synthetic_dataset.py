@@ -22,6 +22,13 @@ class SyntheticDataset:
     query_chain: list[str] = field(default_factory=list)
     expected_page_roles: dict[str, str] = field(default_factory=dict)
     seed: int = 13
+    extractors: list[str] = field(
+        default_factory=lambda: [
+            r"CUST-\d+", r"LEDGER-\d+", r"TXN-\d+", r"POL-\d+",
+        ]
+    )
+    final_marker: str = "manual compliance approval"
+    initial_extractor: str = r"CUST-\d+"
 
     @property
     def total_tokens_estimate(self) -> int:
@@ -181,5 +188,95 @@ def build_constraint_dataset(seed: int = 21) -> SyntheticDataset:
         question="State the audit code required for this session.",
         documents=documents,
         expected_markers=["AUD-91"],
+        seed=seed,
+    )
+
+
+def build_codebase_dataset(seed: int = 31, noise_documents: int = 10) -> SyntheticDataset:
+    """Multi-module investigation corpus for v0.2 long-horizon benchmarks."""
+    rng = random.Random(seed)
+    documents = [
+        SyntheticDocument(
+            "api_controller.py",
+            _padded(
+                "API Controller",
+                "API_ERR_42 is reported by the endpoint handler. The controller "
+                "module responsible for it is CONTROLLER_MOD_7.",
+            ),
+            "controller",
+        ),
+        SyntheticDocument(
+            "auth_middleware.py",
+            _padded(
+                "Auth Middleware",
+                "CONTROLLER_MOD_7 delegates token validation to MIDDLEWARE_MOD_3 "
+                "before the request reaches the handler.",
+            ),
+            "middleware",
+        ),
+        SyntheticDocument(
+            "db_layer.py",
+            _padded(
+                "Database Layer",
+                "MIDDLEWARE_MOD_3 opens its connection through DB_LAYER_9. "
+                "Idle connections are retained by the pool after validation.",
+            ),
+            "database",
+        ),
+        SyntheticDocument(
+            "test_suite.md",
+            _padded(
+                "Test Suite",
+                "DB_LAYER_9 pool behavior is verified by TEST_SUITE_2, which "
+                "checks connection lifecycle and cleanup.",
+            ),
+            "tests",
+        ),
+        SyntheticDocument(
+            "fix_notes.txt",
+            _padded(
+                "Fix Notes",
+                "TEST_SUITE_2 records the source-supported fix: close idle "
+                "connections after validation and refresh the JWT middleware cache.",
+            ),
+            "fix",
+        ),
+    ]
+    for index in range(noise_documents):
+        documents.append(
+            SyntheticDocument(
+                f"unrelated_{index:02d}.txt",
+                _padded("Unrelated module", _FILLER * 2, repetitions=4),
+                "noise",
+            )
+        )
+    return SyntheticDataset(
+        name="codebase_investigation_v1",
+        question=(
+            "Investigate API_ERR_42: identify the controller, middleware, database "
+            "layer and tests, then state the fix."
+        ),
+        documents=documents,
+        expected_markers=[
+            "CONTROLLER_MOD_7", "MIDDLEWARE_MOD_3", "DB_LAYER_9",
+            "TEST_SUITE_2", "source-supported fix",
+        ],
+        query_chain=[
+            "API_ERR_42", "CONTROLLER_MOD_7", "MIDDLEWARE_MOD_3",
+            "DB_LAYER_9", "TEST_SUITE_2",
+        ],
+        expected_page_roles={
+            "controller": "api_controller.py",
+            "middleware": "auth_middleware.py",
+            "database": "db_layer.py",
+            "tests": "test_suite.md",
+            "fix": "fix_notes.txt",
+        },
+        extractors=[
+            r"CONTROLLER_MOD_\d+", r"MIDDLEWARE_MOD_\d+",
+            r"DB_LAYER_\d+", r"TEST_SUITE_\d+",
+        ],
+        final_marker="source-supported fix",
+        initial_extractor=r"API_ERR_42",
         seed=seed,
     )

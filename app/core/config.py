@@ -1,7 +1,8 @@
-"""Configuration for Cognitive MMU v0.1.
+"""Configuration for Cognitive MMU v0.1 and v0.2.
 
 All tunables are read from environment variables with sensible CPU-only defaults.
-No credentials or secrets are ever hard-coded.
+v0.1 variable names are preserved; v0.2 variables are additive. No credentials
+or secrets are hard-coded.
 """
 from __future__ import annotations
 
@@ -9,26 +10,40 @@ import os
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+_VALID_MODES = {"disabled", "conservative", "aggressive"}
 
-def _env_int(name: str, default: int) -> int:
-    try:
-        return int(os.environ.get(name, str(default)))
-    except ValueError:
+
+def _env_int(names: tuple[str, ...], default: int) -> int:
+    for name in names:
+        try:
+            return int(os.environ[name])
+        except (KeyError, ValueError):
+            continue
+    return default
+
+
+def _env_float(names: tuple[str, ...], default: float) -> float:
+    for name in names:
+        try:
+            return float(os.environ[name])
+        except (KeyError, ValueError):
+            continue
+    return default
+
+
+def _env_str(names: tuple[str, ...], default: str) -> str:
+    for name in names:
+        value = os.environ.get(name)
+        if value is not None and value != "":
+            return value
+    return default
+
+
+def _env_bool(names: tuple[str, ...], default: bool) -> bool:
+    value = _env_str(names, "").strip().lower()
+    if not value:
         return default
-
-
-def _env_float(name: str, default: float) -> float:
-    try:
-        return float(os.environ.get(name, str(default)))
-    except ValueError:
-        return default
-
-
-def _env_bool(name: str, default: bool) -> bool:
-    value = os.environ.get(name)
-    if value is None:
-        return default
-    return value.strip().lower() in {"1", "true", "yes", "on"}
+    return value in {"1", "true", "yes", "on"}
 
 
 _ROOT = Path(__file__).resolve().parents[2]
@@ -36,48 +51,127 @@ _ROOT = Path(__file__).resolve().parents[2]
 
 @dataclass
 class Settings:
-    """Runtime configuration.
+    """Runtime configuration with validation of all numeric/enum values."""
 
-    Token budgets are strict: assembly never returns a context above
-    ``max_l1_tokens``.
-    """
+    version: str = _env_str(("CMMU_VERSION",), "0.2")
 
-    max_l1_tokens: int = _env_int("CMMU_MAX_L1_TOKENS", 4096)
-    page_size: int = _env_int("CMMU_PAGE_SIZE", 512)
-    max_active_page_slots: int = _env_int("CMMU_MAX_ACTIVE_PAGE_SLOTS", 4)
-    max_l2_pages: int = _env_int("CMMU_MAX_L2_PAGES", 64)
-    page_table_token_budget: int = _env_int("CMMU_PAGE_TABLE_TOKENS", 512)
-    serialization_overhead_tokens: int = _env_int("CMMU_SERIALIZATION_OVERHEAD_TOKENS", 48)
+    # --- v0.1 core -------------------------------------------------------
+    max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
+    page_size: int = _env_int(("CMMU_PAGE_SIZE", "PAGE_SIZE"), 512)
+    max_active_page_slots: int = _env_int(
+        ("CMMU_MAX_ACTIVE_PAGE_SLOTS", "MAX_ACTIVE_PAGE_SLOTS"), 4
+    )
+    max_l2_pages: int = _env_int(("CMMU_MAX_L2_PAGES",), 64)
+    page_table_token_budget: int = _env_int(("CMMU_PAGE_TABLE_TOKENS",), 512)
+    serialization_overhead_tokens: int = _env_int(("CMMU_SERIALIZATION_OVERHEAD_TOKENS",), 48)
 
-    tokenizer_backend: str = os.environ.get("CMMU_TOKENIZER", "auto")
-    tokenizer_model: str = os.environ.get("CMMU_TOKENIZER_MODEL", "cl100k_base")
+    tokenizer_backend: str = _env_str(("CMMU_TOKENIZER",), "auto")
+    tokenizer_model: str = _env_str(("CMMU_TOKENIZER_MODEL",), "cl100k_base")
 
-    db_path: Path = Path(os.environ.get("CMMU_DB_PATH", str(_ROOT / "data" / "cognitive_mmu.db")))
-    documents_dir: Path = Path(os.environ.get("CMMU_DOCUMENTS_DIR", str(_ROOT / "data" / "documents")))
-
-    embedding_enabled: bool = _env_bool("CMMU_EMBEDDINGS_ENABLED", False)
-    embedding_model: str = os.environ.get(
-        "CMMU_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
+    db_path: Path = Path(_env_str(("CMMU_DB_PATH",), str(_ROOT / "data" / "cognitive_mmu.db")))
+    documents_dir: Path = Path(
+        _env_str(("CMMU_DOCUMENTS_DIR",), str(_ROOT / "data" / "documents"))
     )
 
-    # Inference orchestration limits (anti-infinite-loop guards).
-    max_page_faults: int = _env_int("CMMU_MAX_PAGE_FAULTS", 12)
-    max_inference_rounds: int = _env_int("CMMU_MAX_INFERENCE_ROUNDS", 12)
-    max_duplicate_fetches: int = _env_int("CMMU_MAX_DUPLICATE_FETCHES", 2)
+    embedding_enabled: bool = _env_bool(("CMMU_EMBEDDINGS_ENABLED",), False)
+    embedding_model: str = _env_str(
+        ("CMMU_EMBEDDING_MODEL",), "sentence-transformers/all-MiniLM-L6-v2"
+    )
 
-    # Weighted eviction heuristic weights.
-    eviction_w_recency: float = _env_float("CMMU_EVICTION_W_RECENCY", 1.0)
-    eviction_w_frequency: float = _env_float("CMMU_EVICTION_W_FREQUENCY", 1.0)
-    eviction_w_relevance: float = _env_float("CMMU_EVICTION_W_RELEVANCE", 1.5)
-    eviction_w_importance: float = _env_float("CMMU_EVICTION_W_IMPORTANCE", 1.0)
-    recency_tau_seconds: float = _env_float("CMMU_RECENCY_TAU_SECONDS", 120.0)
+    max_page_faults: int = _env_int(("CMMU_MAX_PAGE_FAULTS",), 12)
+    max_inference_rounds: int = _env_int(("CMMU_MAX_INFERENCE_ROUNDS",), 12)
+    max_duplicate_fetches: int = _env_int(("CMMU_MAX_DUPLICATE_FETCHES",), 2)
 
-    log_level: str = os.environ.get("CMMU_LOG_LEVEL", "INFO")
+    eviction_w_recency: float = _env_float(("CMMU_EVICTION_W_RECENCY",), 1.0)
+    eviction_w_frequency: float = _env_float(("CMMU_EVICTION_W_FREQUENCY",), 1.0)
+    eviction_w_relevance: float = _env_float(("CMMU_EVICTION_W_RELEVANCE",), 1.5)
+    eviction_w_importance: float = _env_float(("CMMU_EVICTION_W_IMPORTANCE",), 1.0)
+    recency_tau_seconds: float = _env_float(("CMMU_RECENCY_TAU_SECONDS",), 120.0)
 
-    model_base_url: str = os.environ.get("MODEL_BASE_URL", "http://127.0.0.1:8000/v1")
+    log_level: str = _env_str(("CMMU_LOG_LEVEL",), "INFO")
+
+    model_base_url: str = _env_str(("MODEL_BASE_URL",), "http://127.0.0.1:8000/v1")
     model_api_key: str = os.environ.get("MODEL_API_KEY", "")
-    model_name: str = os.environ.get("MODEL_NAME", "mock")
-    model_timeout_seconds: float = _env_float("MODEL_TIMEOUT_SECONDS", 60.0)
+    model_name: str = _env_str(("MODEL_NAME",), "mock")
+    model_timeout_seconds: float = _env_float(("MODEL_TIMEOUT_SECONDS",), 60.0)
+
+    # --- v0.2 predictive paging -----------------------------------------
+    prefetch_mode: str = _env_str(("CMMU_PREFETCH_MODE", "PREFETCH_MODE"), "conservative")
+    max_prefetch_pages: int = _env_int(("CMMU_MAX_PREFETCH_PAGES", "MAX_PREFETCH_PAGES"), 2)
+    max_speculative_l1_tokens: int = _env_int(
+        ("CMMU_MAX_SPECULATIVE_L1_TOKENS", "MAX_SPECULATIVE_L1_TOKENS"), 512
+    )
+    prediction_threshold: float = _env_float(
+        ("CMMU_PREDICTION_THRESHOLD", "PREDICTION_THRESHOLD"), 0.70
+    )
+    prediction_w_task: float = _env_float(("CMMU_PREDICTION_W_TASK",), 1.5)
+    prediction_w_subgoal: float = _env_float(("CMMU_PREDICTION_W_SUBGOAL",), 1.2)
+    prediction_w_graph: float = _env_float(("CMMU_PREDICTION_W_GRAPH",), 0.8)
+    prediction_w_coaccess: float = _env_float(("CMMU_PREDICTION_W_COACCESS",), 0.8)
+    prediction_w_recent: float = _env_float(("CMMU_PREDICTION_W_RECENT",), 0.4)
+    prediction_w_intent: float = _env_float(("CMMU_PREDICTION_W_INTENT",), 0.6)
+    prediction_top_k: int = _env_int(("CMMU_PREDICTION_TOP_K",), 8)
+    prefetch_timeout_seconds: float = _env_float(("CMMU_PREFETCH_TIMEOUT_SECONDS",), 10.0)
+    prefetch_queue_size: int = _env_int(("CMMU_PREFETCH_QUEUE_SIZE",), 32)
+    prediction_ttl_seconds: float = _env_float(("CMMU_PREDICTION_TTL_SECONDS",), 30.0)
+
+    enable_page_graph: bool = _env_bool(("CMMU_ENABLE_PAGE_GRAPH", "ENABLE_PAGE_GRAPH"), True)
+    enable_coaccess_learning: bool = _env_bool(
+        ("CMMU_ENABLE_COACCESS_LEARNING", "ENABLE_COACCESS_LEARNING"), True
+    )
+    enable_attention_observer: bool = _env_bool(
+        ("CMMU_ENABLE_ATTENTION_OBSERVER", "ENABLE_ATTENTION_OBSERVER"), False
+    )
+    enable_hybrid_retrieval: bool = _env_bool(
+        ("CMMU_ENABLE_HYBRID_RETRIEVAL", "ENABLE_HYBRID_RETRIEVAL"), True
+    )
+    enable_cross_encoder: bool = _env_bool(
+        ("CMMU_ENABLE_CROSS_ENCODER", "ENABLE_CROSS_ENCODER"), False
+    )
+    enable_adaptive_cache: bool = _env_bool(
+        ("CMMU_ENABLE_ADAPTIVE_CACHE", "ENABLE_ADAPTIVE_CACHE"), True
+    )
+    enable_memory_events: bool = _env_bool(
+        ("CMMU_ENABLE_MEMORY_EVENTS", "ENABLE_MEMORY_EVENTS"), True
+    )
+    source_grounded_answers: bool = _env_bool(("CMMU_SOURCE_GROUNDED_ANSWERS",), False)
+
+    coaccess_min_observations: int = _env_int(("CMMU_COACCESS_MIN_OBSERVATIONS",), 2)
+    cache_protected_min_accesses: int = _env_int(("CMMU_CACHE_PROTECTED_MIN_ACCESSES",), 2)
+    speculation_cooldown_seconds: float = _env_float(("CMMU_SPECULATION_COOLDOWN_SECONDS",), 10.0)
+    thrashing_window: int = _env_int(("CMMU_THRASHING_WINDOW",), 20)
+    thrashing_cycle_threshold: int = _env_int(("CMMU_THRASHING_CYCLE_THRESHOLD",), 3)
+
+    attention_layers: str = _env_str(("CMMU_ATTENTION_LAYERS",), "all")
+    attention_heads: str = _env_str(("CMMU_ATTENTION_HEADS",), "all")
+
+    def __post_init__(self) -> None:
+        if self.prefetch_mode not in _VALID_MODES:
+            raise ValueError(
+                f"Invalid prefetch_mode {self.prefetch_mode!r}; expected one of {sorted(_VALID_MODES)}"
+            )
+        if not 0.0 <= self.prediction_threshold <= 1.0:
+            raise ValueError("prediction_threshold must be in [0, 1]")
+        numeric_positive = {
+            "max_l1_tokens": self.max_l1_tokens,
+            "page_size": self.page_size,
+            "max_active_page_slots": self.max_active_page_slots,
+            "max_l2_pages": self.max_l2_pages,
+            "max_prefetch_pages": self.max_prefetch_pages,
+            "max_speculative_l1_tokens": self.max_speculative_l1_tokens,
+            "prefetch_queue_size": self.prefetch_queue_size,
+            "coaccess_min_observations": self.coaccess_min_observations,
+            "thrashing_window": self.thrashing_window,
+        }
+        for name, value in numeric_positive.items():
+            if value <= 0:
+                raise ValueError(f"{name} must be positive")
+        for name in (
+            "prediction_w_task", "prediction_w_subgoal", "prediction_w_graph",
+            "prediction_w_coaccess", "prediction_w_recent", "prediction_w_intent",
+        ):
+            if getattr(self, name) < 0:
+                raise ValueError(f"{name} must be non-negative")
 
     @classmethod
     def from_env(cls) -> "Settings":

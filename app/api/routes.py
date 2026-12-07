@@ -27,6 +27,11 @@ class IngestPathRequest(BaseModel):
     path: str
 
 
+class PredictRequest(BaseModel):
+    task: str = Field(min_length=1)
+    top_k: int | None = Field(default=None, ge=1, le=50)
+
+
 def _system(request: Request) -> CognitiveMMUSystem:
     return request.app.state.system
 
@@ -152,6 +157,83 @@ async def chat(request: Request, body: ChatRequest) -> dict[str, Any]:
 @router.get("/memory/events")
 async def events(request: Request, event_type: str | None = None, limit: int = 50):
     return {"events": _system(request).manager.get_events(event_type, limit)}
+
+
+# --- v0.2 endpoints -------------------------------------------------------
+@router.post("/memory/predict")
+async def predict(request: Request, body: PredictRequest) -> dict[str, Any]:
+    manager = _system(request).manager
+    representation = manager.planner.plan(body.task)
+    manager.current_task_id = representation.task_id
+    predictions = manager.predictor.predict_next_pages(
+        representation, manager.active.keys(),
+        session_id=manager.session_id, top_k=body.top_k,
+    )
+    return {
+        "task": representation.to_dict(),
+        "predictions": [p.to_dict() for p in predictions],
+    }
+
+
+@router.get("/memory/prefetch/queue")
+async def prefetch_queue(request: Request) -> dict[str, Any]:
+    return {"queue": _system(request).manager.prefetcher.get_prefetch_queue()}
+
+
+@router.post("/memory/prefetch/{page_id}")
+async def prefetch_page(page_id: str, request: Request) -> dict[str, Any]:
+    manager = _system(request).manager
+    status = manager.prefetch_into_l2(
+        page_id,
+        {
+            "reason": "manual_prefetch",
+            "prediction_score": 1.0,
+            "session_id": manager.session_id,
+            "task_id": manager.current_task_id,
+        },
+    )
+    return {"page_id": page_id, "status": status}
+
+
+@router.get("/memory/predictions")
+async def predictions(request: Request, task_id: str | None = None) -> dict[str, Any]:
+    manager = _system(request).manager
+    return {"predictions": manager.predictor.get_predictions(task_id=task_id)}
+
+
+@router.get("/memory/graph/statistics")
+async def graph_statistics(request: Request) -> dict[str, Any]:
+    return _system(request).manager.get_graph_statistics()
+
+
+@router.get("/memory/graph/{page_id}")
+async def graph_page(page_id: str, request: Request) -> dict[str, Any]:
+    manager = _system(request).manager
+    if manager.get_page(page_id) is None:
+        raise HTTPException(status_code=404, detail=f"Unknown page: {page_id}")
+    return {
+        "page_id": page_id,
+        "neighbors": [
+            r.to_dict() for r in manager.page_graph.get_related_pages(page_id)
+        ],
+        "dependency_chain": manager.page_graph.get_dependency_chain(page_id),
+        "lineage": manager.get_memory_lineage(page_id),
+    }
+
+
+@router.get("/memory/cache/statistics")
+async def cache_statistics(request: Request) -> dict[str, Any]:
+    return _system(request).manager.get_cache_statistics()
+
+
+@router.get("/memory/learning/statistics")
+async def learning_statistics(request: Request) -> dict[str, Any]:
+    return _system(request).manager.get_learning_statistics()
+
+
+@router.get("/memory/attention/capabilities")
+async def attention_capabilities(request: Request) -> dict[str, Any]:
+    return _system(request).manager.get_attention_capabilities()
 
 
 def create_app(system: CognitiveMMUSystem) -> FastAPI:

@@ -1,19 +1,20 @@
-"""Explicit page-fault inference orchestration.
+"""Explicit page-fault + predictive prefetch inference orchestration.
 
-The model emits a deterministic control token. The loop intercepts it *before*
-it reaches the user, resolves the fault through the memory manager, rebuilds
-the L1 context, and issues a fresh model call. This is a new generation
-request with a modified context; it does not resume an unchanged KV cache.
+State changes happen only at generation boundaries: before a model call or
+after it returns. A speculative worker may populate L2 in the background, but
+L1 promotion and context assembly are serialized at those boundaries. This is
+a fresh model call with a modified context, not a resumed KV cache.
 """
 from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
 from typing import Any
+from uuid import uuid4
 
-from ..core.config import Settings
 from ..memory.memory_manager import FaultResult, SemanticMemoryManager
 from ..memory.page import PAGE_ID_RE
+from ..memory.task_planner import TaskRepresentation
 from .model_interface import ChatModel
 from .prompt_builder import PromptBuilder
 
@@ -30,6 +31,15 @@ class InferenceResult:
     max_l1_tokens: int = 0
     elapsed_ms: float = 0.0
     memory_state: dict[str, Any] = field(default_factory=dict)
+    # v0.2 additions
+    session_id: str = ""
+    task_id: str = ""
+    predictions: list[dict[str, Any]] = field(default_factory=list)
+    prefetch_statistics: dict[str, Any] = field(default_factory=dict)
+    search_events: list[dict[str, Any]] = field(default_factory=list)
+    latency_breakdown_ms: dict[str, float] = field(default_factory=dict)
+    context_allocation: dict[str, Any] = field(default_factory=dict)
+    source_pages: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -43,6 +53,16 @@ class InferenceResult:
             "max_l1_tokens": self.max_l1_tokens,
             "elapsed_ms": round(self.elapsed_ms, 3),
             "memory_state": self.memory_state,
+            "session_id": self.session_id,
+            "task_id": self.task_id,
+            "predictions": self.predictions,
+            "prefetch_statistics": self.prefetch_statistics,
+            "search_events": self.search_events,
+            "latency_breakdown_ms": {
+                k: round(v, 3) for k, v in self.latency_breakdown_ms.items()
+            },
+            "context_allocation": self.context_allocation,
+            "source_pages": self.source_pages,
         }
 
 
@@ -51,20 +71,70 @@ class InferenceLoop:
         self,
         manager: SemanticMemoryManager,
         model: ChatModel,
-        settings: Settings | None = None,
+        settings: Any = None,
         prompt_builder: PromptBuilder | None = None,
+        planner: Any = None,
+        prefetcher: Any = None,
+        attention_observer: Any = None,
+        session_id: str | None = None,
     ) -> None:
         self.manager = manager
         self.model = model
         self.settings = settings or manager.settings
         self.prompt_builder = prompt_builder or PromptBuilder()
+        self.planner = planner or manager.planner
+        self.prefetcher = prefetcher or manager.prefetcher
+        self.attention = attention_observer
+        self.session_id = session_id or manager.session_id
+        if self.attention is not None:
+            manager.attention_observer = self.attention
+            self.attention.event_fn = manager._event
+        self.task_version = 0
+        self.previous_task_id = ""
 
     async def run(
         self,
         task: str,
         conversation: list[dict[str, str]] | None = None,
+        source_grounded: bool | None = None,
+        prefetch: bool = True,
     ) -> InferenceResult:
         start = time.perf_counter()
+        self.task_version += 1
+        manager = self.manager
+        if self.previous_task_id:
+            manager.predictor.cancel_stale(self.previous_task_id)
+            self.prefetcher.cancel_prefetch(task_id=self.previous_task_id)
+
+        parsed_task = self.prompt_builder.parse_control_tokens(task)
+        goal = parsed_task.clean_text or task
+        representation: TaskRepresentation = self.planner.plan(goal)
+        representation.search_intents = list(parsed_task.search_queries)
+        manager.current_task_id = representation.task_id
+        self.previous_task_id = representation.task_id
+        manager.leases.clear()
+
+        prediction_started = time.perf_counter()
+        predictions: list[dict[str, Any]] = []
+        prefetch_ms = 0.0
+        prefetch_rounds = 0
+        search_queries = list(parsed_task.search_queries)
+        if prefetch and self.prefetcher.mode != "disabled":
+            candidates = self.prefetcher.predict_next_pages(
+                representation,
+                manager.active.keys(),
+                session_id=self.session_id,
+                search_queries=search_queries,
+            )
+            predictions = [p.to_dict() for p in candidates]
+            if candidates:
+                await self.prefetcher.schedule_prefetch(
+                    candidates, representation.task_id, self.session_id
+                )
+                await self.prefetcher.drain()
+                prefetch_rounds += 1
+        prefetch_ms += (time.perf_counter() - prediction_started) * 1000.0
+
         history: list[dict[str, str]] = list(conversation or [])
         faults: list[dict[str, Any]] = []
         fault_events: list[dict[str, Any]] = []
@@ -74,22 +144,37 @@ class InferenceLoop:
         last_clean = ""
         stop_reason = "max_rounds"
         success = False
+        search_events: list[dict[str, Any]] = []
+        model_ms = 0.0
+        retrieval_ms = 0.0
+        allocation: dict[str, Any] = {}
 
         for round_number in range(1, self.settings.max_inference_rounds + 1):
-            snapshot = self.manager.build_context(
-                goal=task, conversation=history, query=task,
+            # SAFE BOUNDARY: no generation is in flight while context is assembled.
+            snapshot = manager.build_context(
+                goal=goal, conversation=history, query=goal,
                 instructions=self.prompt_builder.system_instructions(),
             )
+            allocation = manager.last_allocation_report or {}
             context_tokens.append(snapshot.total_tokens)
+            model_started = time.perf_counter()
             response = await self.model.chat(
                 self.prompt_builder.build_messages(snapshot),
                 max_tokens=self.settings.page_size * 2,
                 temperature=0.0,
             )
+            model_ms += (time.perf_counter() - model_started) * 1000.0
             parsed = self.prompt_builder.parse_control_tokens(response.content)
             last_clean = parsed.clean_text
             if parsed.clean_text:
                 history.append({"role": "assistant", "content": parsed.clean_text})
+
+            if self.attention is not None:
+                self.attention.observe(
+                    self.prompt_builder.build_messages(snapshot),
+                    generated_text=response.content,
+                    generation_step=round_number,
+                )
 
             if not parsed.has_requests:
                 success = True
@@ -98,17 +183,52 @@ class InferenceLoop:
 
             if parsed.malformed_count:
                 fault_events.append(
-                    {
-                        "status": "malformed_control_sequence",
-                        "count": parsed.malformed_count,
-                    }
+                    {"status": "malformed_control_sequence", "count": parsed.malformed_count}
                 )
                 history.append(
                     self.prompt_builder.fault_feedback(
                         "UNKNOWN", "malformed_control_sequence",
-                        "Use exactly [[FETCH_PAGE:PAGE_XXXXXX]]",
+                        "Use [[FETCH_PAGE:PAGE_ID]] or [[SEARCH_MEMORY:keywords]]",
                     )
                 )
+
+            for query in parsed.search_queries:
+                started = time.perf_counter()
+                try:
+                    results = manager.hybrid.hybrid_search(query, top_k=6)
+                except Exception as exc:
+                    results = []
+                    manager._event(
+                        "MEMORY_SEARCH_FAILED", {"query": query, "error": str(exc)}
+                    )
+                retrieval_ms += (time.perf_counter() - started) * 1000.0
+                search_events.append(
+                    {
+                        "query": query,
+                        "results": [r.to_dict() for r in results],
+                        "latency_ms": round((time.perf_counter() - started) * 1000.0, 3),
+                    }
+                )
+                history.append(self.prompt_builder.search_feedback(query, results))
+                search_queries.append(query)
+                manager._event(
+                    "MEMORY_SEARCH",
+                    {"query": query, "task_id": representation.task_id,
+                     "result_count": len(results)},
+                )
+            # One additional prediction round after a search, then stop speculating.
+            if parsed.search_queries and prefetch_rounds < 2 and prefetch:
+                candidates = self.prefetcher.predict_next_pages(
+                    representation, manager.active.keys(),
+                    session_id=self.session_id, search_queries=search_queries,
+                )
+                predictions.extend(p.to_dict() for p in candidates)
+                if candidates:
+                    await self.prefetcher.schedule_prefetch(
+                        candidates, representation.task_id, self.session_id
+                    )
+                    await self.prefetcher.drain()
+                prefetch_rounds += 1
 
             for raw_id in parsed.requests:
                 if len(faults) >= self.settings.max_page_faults:
@@ -117,9 +237,7 @@ class InferenceLoop:
                 page_id = raw_id.strip()
                 request_counts[page_id] = request_counts.get(page_id, 0) + 1
                 if not PAGE_ID_RE.match(page_id):
-                    fault_events.append(
-                        {"page_id": page_id, "status": "invalid_page_id"}
-                    )
+                    fault_events.append({"page_id": page_id, "status": "invalid_page_id"})
                     history.append(
                         self.prompt_builder.fault_feedback(
                             page_id, "invalid_page_id", "Expected PAGE_NNNNNN"
@@ -132,23 +250,24 @@ class InferenceLoop:
                     )
                     history.append(
                         self.prompt_builder.fault_feedback(
-                            page_id, "duplicate_fetch_rejected",
-                            "Page already requested repeatedly",
+                            page_id, "duplicate_fetch_rejected", "Repeated request"
                         )
                     )
                     continue
                 if page_id in dependencies:
-                    fault_events.append(
-                        {"page_id": page_id, "status": "already_loaded"}
-                    )
+                    fault_events.append({"page_id": page_id, "status": "already_loaded"})
                     history.append(
                         self.prompt_builder.fault_feedback(page_id, "already_loaded")
                     )
                     continue
 
-                result: FaultResult = self.manager.fetch_page(
-                    page_id, query=task, dependencies=set(dependencies)
-                )
+                manager.lease_page(page_id, representation.task_id)
+                try:
+                    result: FaultResult = manager.fetch_page(
+                        page_id, query=goal, dependencies=set(dependencies)
+                    )
+                finally:
+                    manager.release_lease(page_id)
                 faults.append(result.to_dict())
                 fault_events.append(result.to_dict())
                 if result.status == "loaded":
@@ -159,19 +278,39 @@ class InferenceLoop:
                         )
                     )
                 else:
-                    detail = result.message or result.status
                     history.append(
-                        self.prompt_builder.fault_feedback(page_id, result.status, detail)
+                        self.prompt_builder.fault_feedback(
+                            page_id, result.status, result.message or result.status
+                        )
                     )
             if stop_reason == "page_fault_limit":
                 break
         else:
             stop_reason = "max_rounds"
 
-        elapsed = (time.perf_counter() - start) * 1000.0
-        answer = last_clean or (
-            "No final answer produced; the task hit an inference limit."
+        # Release speculative pages that were never used; keep demand pages.
+        reclaimed = manager.reclaim_promoted_speculative(keep=dependencies)
+        reclaimed += manager.release_unused_speculative(keep=set(manager.active))
+        if reclaimed:
+            manager._event(
+                "SPECULATIVE_MEMORY_RECLAIMED",
+                {"count": reclaimed, "task_id": representation.task_id},
+            )
+
+        grounded = (
+            self.settings.source_grounded_answers
+            if source_grounded is None else source_grounded
         )
+        source_pages: list[dict[str, Any]] = []
+        if grounded:
+            source_pages = manager.get_evidence_for_answer(last_clean)
+            if source_pages:
+                last_clean += "\nSources: " + ", ".join(
+                    e["page_id"] for e in source_pages
+                )
+
+        elapsed = (time.perf_counter() - start) * 1000.0
+        answer = last_clean or "No final answer produced; the task hit an inference limit."
         if stop_reason != "final":
             answer += f"\n[inference stopped: {stop_reason}]"
         return InferenceResult(
@@ -184,5 +323,16 @@ class InferenceLoop:
             context_tokens=context_tokens,
             max_l1_tokens=self.settings.max_l1_tokens,
             elapsed_ms=elapsed,
-            memory_state=self.manager.get_memory_state(),
+            memory_state=manager.get_memory_state(),
+            session_id=self.session_id,
+            task_id=representation.task_id,
+            predictions=predictions,
+            prefetch_statistics=self.prefetcher.get_prefetch_statistics(),
+            search_events=search_events,
+            latency_breakdown_ms={
+                "model": model_ms, "retrieval": retrieval_ms,
+                "prefetch": prefetch_ms, "total": elapsed,
+            },
+            context_allocation=allocation,
+            source_pages=source_pages,
         )
