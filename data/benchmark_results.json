@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v0.1",
+    "generated_at": "2026-12-04T07:10:54",
+    "settings": {
+      "max_l1_tokens": 4096,
+      "page_size": 512,
+      "max_active_page_slots": 4,
+      "tokenizer_backend": "auto",
+      "embeddings_enabled": false
+    },
+    "methodology": "Deterministic MockModel trajectories; no real LLM calls. Metrics are measured from runtime state, not estimated.",
+    "wall_clock_seconds": 11.189
+  },
+  "benchmarks": [
+    {
+      "name": "A_multi_hop_memory_retrieval",
+      "dataset": {
+        "name": "multi_hop_chain_v1",
+        "question": "For customer CUST-8842, identify the transaction, its status, and the business rule that governs it.",
+        "document_count": 16,
+        "expected_markers": [
+          "TXN-5591",
+          "SETTLED_PENDING_REVIEW",
+          "POL-7",
+          "manual compliance approval"
+        ],
+        "query_chain": [
+          "CUST-8842",
+          "LEDGER-17",
+          "TXN-5591",
+          "POL-7"
+        ],
+        "seed": 13
+      },
+      "measurements": {
+        "answer_accuracy": 1.0,
+        "expected_markers": [
+          "TXN-5591",
+          "SETTLED_PENDING_REVIEW",
+          "POL-7",
+          "manual compliance approval"
+        ],
+        "answer": "Ledger LEDGER-17 maps customer CUST-8842 to transaction TXN-5591. The entry was recorded after the nightly reconciliation. Transaction TXN-5591 has status SETTLED_PENDING_REVIEW. The governing policy reference is POL-7. POL-7 (RULE 7): SETTLED_PENDING_REVIEW requires manual compliance approval within two business days before settlement is final.",
+        "retrieval_precision_at_5": 0.5,
+        "retrieval_recall": 1.0,
+        "retrieval_rows": [
+          {
+            "query": "CUST-8842",
+            "expected_page_id": "PAGE_000001",
+            "retrieved": [
+              {
+                "page_id": "PAGE_000001",
+                "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                "score": 2.769153,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000001"
+              },
+              {
+                "page_id": "PAGE_000003",
+                "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                "score": 1.874336,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000002"
+              }
+            ],
+            "precision_at_5": 0.5,
+            "recall": 1.0
+          },
+          {
+            "query": "LEDGER-17",
+            "expected_page_id": "PAGE_000003",
+            "retrieved": [
+              {
+                "page_id": "PAGE_000003",
+                "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                "score": 2.772111,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000002"
+              },
+              {
+                "page_id": "PAGE_000001",
+                "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                "score": 1.871633,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000001"
+              }
+            ],
+            "precision_at_5": 0.5,
+            "recall": 1.0
+          },
+          {
+            "query": "TXN-5591",
+            "expected_page_id": "PAGE_000005",
+            "retrieved": [
+              {
+                "page_id": "PAGE_000005",
+                "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                "score": 2.784005,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000003"
+              },
+              {
+                "page_id": "PAGE_000003",
+                "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                "score": 1.874336,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000002"
+              }
+            ],
+            "precision_at_5": 0.5,
+            "recall": 1.0
+          },
+          {
+            "query": "POL-7",
+            "expected_page_id": "PAGE_000007",
+            "retrieved": [
+              {
+                "page_id": "PAGE_000007",
+                "descriptor": "business before each rules pol-7 rule settled_pending_review requires",
+                "score": 2.775075,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000004"
+              },
+              {
+                "page_id": "PAGE_000005",
+                "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                "score": 1.885227,
+                "method": "lexical_bm25",
+                "residency": "L1",
+                "document_id": "DOC_000003"
+              }
+            ],
+            "precision_at_5": 0.5,
+            "recall": 1.0
+          }
+        ],
+        "total_source_corpus_tokens": 6451,
+        "l1_tokens_per_request": [
+          713,
+          1258,
+          1793,
+          2323,
+          2855
+        ],
+        "max_l1_tokens": 2855,
+        "l1_budget": 4096,
+        "page_faults": 4,
+        "page_fault_success_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "evictions": 0,
+        "loaded_pages": 4,
+        "average_retrieval_latency_ms": 3.361500001119566,
+        "end_to_end_latency_ms": 235.47429999962333,
+        "inference_rounds": 5,
+        "stop_reason": "final",
+        "success": true
+      },
+      "baselines": {
+        "full_context": {
+          "corpus_tokens": 6451,
+          "fits_in_l1": false,
+          "note": "Token count only; no LLM call performed."
+        },
+        "conventional_retrieval_top_4": {
+          "tokens": 1823,
+          "assembly_latency_ms": 6.403299999874434,
+          "note": "Top-4 pages injected directly; no LLM call performed."
+        },
+        "cognitive_mmu": {
+          "max_tokens": 2855,
+          "end_to_end_latency_ms": 235.47429999962333,
+          "note": "Same questions; deterministic mock agent."
+        }
+      }
+    },
+    {
+      "name": "B_context_budget_stress",
+      "measurements": {
+        "corpus_tokens": 12187,
+        "corpus_exceeds_budget": true,
+        "initial_l1_tokens": 723,
+        "final_l1_tokens": 1230,
+        "l1_budget": 4096,
+        "l1_never_exceeds_budget": true,
+        "page_faults": {
+          "total": 2,
+          "successful": 2,
+          "failed": 0
+        },
+        "first_fetch_status": "loaded",
+        "second_fetch_status": "loaded",
+        "eviction_performed": true,
+        "evicted_page_still_in_l3": true,
+        "source_content_unchanged": true,
+        "evictions": 1,
+        "remaining_l3_pages": 38
+      }
+    },
+    {
+      "name": "C_long_horizon_constraint_retention",
+      "measurements": {
+        "pinned_page_id": "PAGE_000001",
+        "pinned_fetch_status": "loaded",
+        "turns": [
+          {
+            "turn": 1,
+            "success": true,
+            "pinned_page_still_active": true,
+            "pinned_page_never_evicted": true,
+            "protected_blocks_intact": true,
+            "max_context_tokens": 2077
+          },
+          {
+            "turn": 2,
+            "success": true,
+            "pinned_page_still_active": true,
+            "pinned_page_never_evicted": true,
+            "protected_blocks_intact": true,
+            "max_context_tokens": 2001
+          },
+          {
+            "turn": 3,
+            "success": true,
+            "pinned_page_still_active": true,
+            "pinned_page_never_evicted": true,
+            "protected_blocks_intact": true,
+            "max_context_tokens": 2001
+          }
+        ],
+        "all_pinned_pages_retained": true,
+        "total_evictions": 0,
+        "end_to_end_latency_ms": 3287.4938000004477,
+        "caveat": "Page retention is verified mechanically; this does not establish behavioral compliance of a real LLM."
+      }
+    }
+  ]
+}
