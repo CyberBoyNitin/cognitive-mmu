@@ -7,7 +7,7 @@ import threading
 from pathlib import Path
 from typing import Any, Iterable
 
-from .page import Page, page_from_mapping
+from .page import Page, page_from_mapping, utc_now
 
 _DOCUMENT_SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -141,6 +141,60 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V3_SCHEMA = """
+CREATE TABLE IF NOT EXISTS kv_cache_objects (
+    cache_address   TEXT PRIMARY KEY,
+    object_id       TEXT NOT NULL,
+    cache_key       TEXT NOT NULL,
+    manifest_json   TEXT NOT NULL,
+    state           TEXT NOT NULL,
+    tier            TEXT NOT NULL,
+    byte_size       INTEGER NOT NULL,
+    session_id      TEXT NOT NULL,
+    tenant_id       TEXT NOT NULL,
+    created_at      TEXT NOT NULL,
+    last_accessed   TEXT NOT NULL,
+    reuse_count     INTEGER NOT NULL DEFAULT 0,
+    version         INTEGER NOT NULL DEFAULT 1,
+    metadata_json   TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_kv_key ON kv_cache_objects(cache_key);
+CREATE TABLE IF NOT EXISTS kv_materializations (
+    materialization_id TEXT PRIMARY KEY,
+    cache_address      TEXT NOT NULL,
+    prompt_fingerprint TEXT NOT NULL,
+    session_id         TEXT NOT NULL,
+    task_id            TEXT NOT NULL,
+    page_ids           TEXT NOT NULL,
+    created_at         TEXT NOT NULL,
+    metadata_json      TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS kv_page_associations (
+    page_id            TEXT NOT NULL,
+    materialization_id TEXT NOT NULL,
+    cache_address      TEXT NOT NULL,
+    created_at         TEXT NOT NULL,
+    PRIMARY KEY (page_id, materialization_id)
+);
+CREATE TABLE IF NOT EXISTS kv_events (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type TEXT NOT NULL,
+    payload    TEXT NOT NULL,
+    timestamp  TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS kv_transfers (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    transfer_id   TEXT NOT NULL UNIQUE,
+    cache_address TEXT NOT NULL,
+    source_tier   TEXT NOT NULL,
+    dest_tier     TEXT NOT NULL,
+    status        TEXT NOT NULL,
+    byte_count    INTEGER NOT NULL DEFAULT 0,
+    duration_ms   REAL NOT NULL DEFAULT 0,
+    created_at    TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+"""
 
 
 class PageStore:
@@ -154,7 +208,7 @@ class PageStore:
         self._conn.row_factory = sqlite3.Row
         with self._lock:
             self._conn.executescript(
-                _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
+                _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA + _V3_SCHEMA
             )
             self._conn.commit()
 
@@ -479,6 +533,179 @@ class PageStore:
         with self._lock:
             rows = self._conn.execute(query, params).fetchall()
         return [dict(r) for r in rows]
+
+    # -- v0.3: execution cache metadata -----------------------------------
+    def save_kv_object(self, record: dict[str, Any]) -> None:
+        with self._lock:
+            self._conn.execute(
+                """INSERT INTO kv_cache_objects
+                   (cache_address, object_id, cache_key, manifest_json, state,
+                    tier, byte_size, session_id, tenant_id, created_at,
+                    last_accessed, reuse_count, version, metadata_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(cache_address) DO UPDATE SET
+                     state=excluded.state, tier=excluded.tier,
+                     byte_size=excluded.byte_size, last_accessed=excluded.last_accessed,
+                     reuse_count=excluded.reuse_count, version=excluded.version,
+                     metadata_json=excluded.metadata_json""",
+                (
+                    record["cache_address"], record["object_id"], record["cache_key"],
+                    record["manifest_json"], record["state"], record["tier"],
+                    record["byte_size"], record["session_id"], record["tenant_id"],
+                    record["created_at"], record["last_accessed"],
+                    record["reuse_count"], record["version"], record["metadata_json"],
+                ),
+            )
+            self._conn.commit()
+
+    def get_kv_object(self, cache_address: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM kv_cache_objects WHERE cache_address = ?", (cache_address,)
+            ).fetchone()
+        return dict(row) if row else None
+
+    def list_kv_objects(self, limit: int = 200) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM kv_cache_objects ORDER BY cache_address LIMIT ?", (limit,)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def delete_kv_object(self, cache_address: str) -> bool:
+        with self._lock:
+            cursor = self._conn.execute(
+                "DELETE FROM kv_cache_objects WHERE cache_address = ?", (cache_address,)
+            )
+            self._conn.commit()
+            return cursor.rowcount > 0
+
+    def save_materialization(self, record: dict[str, Any]) -> None:
+        with self._lock:
+            self._conn.execute(
+                """INSERT INTO kv_materializations
+                   (materialization_id, cache_address, prompt_fingerprint,
+                    session_id, task_id, page_ids, created_at, metadata_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(materialization_id) DO UPDATE SET
+                     cache_address=excluded.cache_address,
+                     prompt_fingerprint=excluded.prompt_fingerprint""",
+                (
+                    record["materialization_id"], record["cache_address"],
+                    record["prompt_fingerprint"], record["session_id"],
+                    record["task_id"], json.dumps(record["page_ids"]),
+                    record["created_at"], json.dumps(record.get("metadata", {})),
+                ),
+            )
+            self._conn.commit()
+
+    def list_materializations(
+        self, prompt_fingerprint: str | None = None, limit: int = 200
+    ) -> list[dict[str, Any]]:
+        with self._lock:
+            if prompt_fingerprint:
+                rows = self._conn.execute(
+                    "SELECT * FROM kv_materializations WHERE prompt_fingerprint = ? "
+                    "ORDER BY created_at DESC LIMIT ?", (prompt_fingerprint, limit)
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM kv_materializations ORDER BY created_at DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        results = []
+        for row in rows:
+            data = dict(row)
+            data["page_ids"] = json.loads(data["page_ids"])
+            data["metadata"] = json.loads(data["metadata_json"] or "{}")
+            results.append(data)
+        return results
+
+    def associate_page(self, page_id: str, materialization_id: str, cache_address: str) -> None:
+        with self._lock:
+            self._conn.execute(
+                """INSERT OR IGNORE INTO kv_page_associations
+                   (page_id, materialization_id, cache_address, created_at)
+                   VALUES (?, ?, ?, ?)""",
+                (page_id, materialization_id, cache_address, utc_now()),
+            )
+            self._conn.commit()
+
+    def list_page_associations(self, page_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM kv_page_associations WHERE page_id = ? ORDER BY created_at",
+                (page_id,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def delete_materialization(self, materialization_id: str) -> None:
+        with self._lock:
+            self._conn.execute(
+                "DELETE FROM kv_page_associations WHERE materialization_id = ?",
+                (materialization_id,),
+            )
+            self._conn.execute(
+                "DELETE FROM kv_materializations WHERE materialization_id = ?",
+                (materialization_id,),
+            )
+            self._conn.commit()
+
+    def add_kv_event(self, event_type: str, payload: dict[str, Any], timestamp: str) -> None:
+        with self._lock:
+            self._conn.execute(
+                "INSERT INTO kv_events(event_type, payload, timestamp) VALUES (?, ?, ?)",
+                (event_type, json.dumps(payload, ensure_ascii=False, default=str), timestamp),
+            )
+            self._conn.commit()
+
+    def list_kv_events(self, event_type: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+        with self._lock:
+            if event_type:
+                rows = self._conn.execute(
+                    "SELECT * FROM kv_events WHERE event_type = ? ORDER BY id DESC LIMIT ?",
+                    (event_type, limit),
+                ).fetchall()
+            else:
+                rows = self._conn.execute(
+                    "SELECT * FROM kv_events ORDER BY id DESC LIMIT ?", (limit,)
+                ).fetchall()
+        results = []
+        for row in rows:
+            data = dict(row)
+            data["payload"] = json.loads(data["payload"])
+            results.append(data)
+        return results
+
+    def add_kv_transfer(self, record: dict[str, Any]) -> None:
+        with self._lock:
+            self._conn.execute(
+                """INSERT INTO kv_transfers
+                   (transfer_id, cache_address, source_tier, dest_tier, status,
+                    byte_count, duration_ms, created_at, metadata_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(transfer_id) DO UPDATE SET status=excluded.status,
+                     byte_count=excluded.byte_count, duration_ms=excluded.duration_ms""",
+                (
+                    record["transfer_id"], record["cache_address"],
+                    record["source_tier"], record["dest_tier"], record["status"],
+                    record.get("byte_count", 0), record.get("duration_ms", 0.0),
+                    record["created_at"], json.dumps(record.get("metadata", {})),
+                ),
+            )
+            self._conn.commit()
+
+    def list_kv_transfers(self, limit: int = 100) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT * FROM kv_transfers ORDER BY id DESC LIMIT ?", (limit,)
+            ).fetchall()
+        results = []
+        for row in rows:
+            data = dict(row)
+            data["metadata"] = json.loads(data["metadata_json"] or "{}")
+            results.append(data)
+        return results
 
     # -- v0.2: learning / history -----------------------------------------
     def add_access(

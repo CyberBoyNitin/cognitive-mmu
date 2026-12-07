@@ -236,6 +236,126 @@ async def attention_capabilities(request: Request) -> dict[str, Any]:
     return _system(request).manager.get_attention_capabilities()
 
 
+# --- v0.3 execution-memory endpoints -------------------------------------
+def _kv(request: Request):
+    kv = getattr(_system(request), "kv", None)
+    if kv is None:
+        raise HTTPException(status_code=404, detail="KV cache subsystem is disabled")
+    return kv
+
+
+@router.get("/kv/status")
+async def kv_status(request: Request) -> dict[str, Any]:
+    return _kv(request).get_status()
+
+
+@router.get("/kv/capabilities")
+async def kv_capabilities(request: Request) -> dict[str, Any]:
+    return _kv(request).capabilities()
+
+
+@router.get("/kv/cache")
+async def kv_list(request: Request) -> dict[str, Any]:
+    kv = _kv(request)
+    return {"objects": [h.to_dict() for h in kv.registry.list_objects()]}
+
+
+@router.get("/kv/cache/{cache_address}/manifest")
+async def kv_manifest(cache_address: str, request: Request) -> dict[str, Any]:
+    kv = _kv(request)
+    manifest = kv.registry.get_manifest(cache_address)
+    if manifest is None:
+        raise HTTPException(status_code=404, detail=f"Unknown cache address: {cache_address}")
+    return manifest.to_dict()
+
+
+@router.post("/kv/cache/{cache_address}/validate")
+async def kv_validate(cache_address: str, request: Request) -> dict[str, Any]:
+    kv = _kv(request)
+    active = None
+    try:
+        payload = await request.json()
+        if payload and payload.get("manifest"):
+            from ..kv.cache_manifest import CacheManifest
+
+            active = CacheManifest.from_dict(payload["manifest"])
+    except Exception:
+        active = None
+    result = kv.validate_reference(cache_address, active)
+    if not result["valid"] and active is None and "unknown" in result["reason"]:
+        raise HTTPException(status_code=404, detail=result["reason"])
+    return result
+
+
+@router.get("/kv/cache/{cache_address}")
+async def kv_get(cache_address: str, request: Request) -> dict[str, Any]:
+    kv = _kv(request)
+    metadata = kv.registry.get_cache_metadata(cache_address)
+    if metadata is None:
+        raise HTTPException(status_code=404, detail=f"Unknown cache address: {cache_address}")
+    return metadata
+
+
+@router.post("/kv/cache/{cache_address}/offload")
+async def kv_offload(cache_address: str, request: Request, tier: str = "cpu") -> dict[str, Any]:
+    if tier not in {"cpu", "nvme", "L2_CPU", "L3_NVME"}:
+        raise HTTPException(status_code=400, detail="tier must be cpu or nvme")
+    target = "L2_CPU" if tier in {"cpu", "L2_CPU"} else "L3_NVME"
+    return await _kv(request).offload(cache_address, target)
+
+
+@router.post("/kv/cache/{cache_address}/restore")
+async def kv_restore(cache_address: str, request: Request, tier: str = "gpu") -> dict[str, Any]:
+    if tier not in {"gpu", "cpu", "L1_GPU", "L2_CPU"}:
+        raise HTTPException(status_code=400, detail="tier must be gpu or cpu")
+    target = "L1_GPU" if tier in {"gpu", "L1_GPU"} else "L2_CPU"
+    return await _kv(request).restore(cache_address, target)
+
+
+@router.post("/kv/cache/{cache_address}/invalidate")
+async def kv_invalidate(cache_address: str, request: Request) -> dict[str, Any]:
+    return {
+        "cache_address": cache_address,
+        "invalidated": _kv(request).invalidate(cache_address),
+    }
+
+
+@router.get("/kv/transfers")
+async def kv_transfers(request: Request, limit: int = 100) -> dict[str, Any]:
+    return {"transfers": _kv(request).get_transfers(limit)}
+
+
+@router.get("/kv/statistics")
+async def kv_statistics(request: Request) -> dict[str, Any]:
+    return _kv(request).get_statistics()
+
+
+@router.get("/kv/events")
+async def kv_events(request: Request, event_type: str | None = None, limit: int = 100):
+    return {"events": _kv(request).get_events(event_type, limit)}
+
+
+class KVBenchmarkRequest(BaseModel):
+    scenario: str = Field(default="exact_prefix", min_length=1)
+    trials: int = Field(default=2, ge=1, le=10)
+
+
+@router.post("/kv/benchmark")
+async def kv_benchmark(request: Request, body: KVBenchmarkRequest) -> dict[str, Any]:
+    from ..evaluation.cache_benchmark import run_scenario
+
+    import asyncio
+
+    system = _system(request)
+    return await asyncio.to_thread(
+        run_scenario,
+        system.settings,
+        system.store,
+        body.scenario,
+        body.trials,
+    )
+
+
 def create_app(system: CognitiveMMUSystem) -> FastAPI:
     app = FastAPI(title="Cognitive MMU v0.1", version="0.1.0")
     app.state.system = system

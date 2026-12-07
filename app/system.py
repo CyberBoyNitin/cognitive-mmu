@@ -8,10 +8,12 @@ from typing import Any
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
 from .inference.attention_observer import AttentionObserver, HuggingFaceAttentionAdapter
+from .inference.cache_aware_runner import CacheAwareRunner
 from .inference.inference_loop import InferenceLoop
 from .inference.mock_model import MockModel
 from .inference.model_interface import ChatModel
 from .inference.openai_compatible import OpenAICompatibleModel
+from .kv.cache_manager import KVCacheManager
 from .memory.memory_manager import SemanticMemoryManager
 from .memory.page_store import PageStore
 from .memory.page_table import SemanticPageTable
@@ -78,6 +80,8 @@ class CognitiveMMUSystem:
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
+    kv: KVCacheManager | None
+    cache_runner: CacheAwareRunner | None
 
     @classmethod
     def create(
@@ -106,9 +110,14 @@ class CognitiveMMUSystem:
         )
         attention = AttentionObserver(settings, adapter=adapter)
         manager.attention_observer = attention
+        kv = KVCacheManager(store, settings) if settings.kv_cache_enabled else None
+        cache_runner = (
+            CacheAwareRunner(kv, tokenizer, settings) if kv is not None else None
+        )
         inference = InferenceLoop(
             manager, model, settings,
             attention_observer=attention if settings.enable_attention_observer else None,
+            cache_runner=cache_runner,
         )
         return cls(
             settings=settings,
@@ -118,6 +127,8 @@ class CognitiveMMUSystem:
             model=model,
             inference=inference,
             attention=attention,
+            kv=kv,
+            cache_runner=cache_runner,
         )
 
     def close(self) -> None:
@@ -127,4 +138,6 @@ class CognitiveMMUSystem:
             asyncio.get_running_loop()
         except RuntimeError:
             asyncio.run(self.manager.prefetcher.close())
+        if self.kv is not None:
+            self.kv.shutdown()
         self.store.close()

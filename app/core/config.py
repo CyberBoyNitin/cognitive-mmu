@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.2")
+    version: str = _env_str(("CMMU_VERSION",), "0.3")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -145,6 +145,51 @@ class Settings:
     attention_layers: str = _env_str(("CMMU_ATTENTION_LAYERS",), "all")
     attention_heads: str = _env_str(("CMMU_ATTENTION_HEADS",), "all")
 
+    # --- v0.3 execution-aware KV cache virtualization ----------------------
+    kv_cache_enabled: bool = _env_bool(("CMMU_KV_CACHE_ENABLED", "KV_CACHE_ENABLED"), True)
+    kv_runtime: str = _env_str(("CMMU_KV_RUNTIME", "KV_RUNTIME"), "mock")
+    kv_cpu_offload_enabled: bool = _env_bool(
+        ("CMMU_KV_CPU_OFFLOAD_ENABLED", "KV_CPU_OFFLOAD_ENABLED"), True
+    )
+    kv_nvme_offload_enabled: bool = _env_bool(
+        ("CMMU_KV_NVME_OFFLOAD_ENABLED", "KV_NVME_OFFLOAD_ENABLED"), False
+    )
+    kv_cpu_cache_bytes: int = _env_int(("CMMU_KV_CPU_CACHE_BYTES", "KV_CPU_CACHE_BYTES"), 1_073_741_824)
+    kv_nvme_cache_bytes: int = _env_int(
+        ("CMMU_KV_NVME_CACHE_BYTES", "KV_NVME_CACHE_BYTES"), 10_737_418_240
+    )
+    kv_gpu_cache_bytes: int | None = None  # never invented; set from runtime or explicit override
+    kv_prefetch_enabled: bool = _env_bool(
+        ("CMMU_KV_PREFETCH_ENABLED", "KV_PREFETCH_ENABLED"), True
+    )
+    kv_prefetch_mode: str = _env_str(("CMMU_KV_PREFETCH_MODE", "KV_PREFETCH_MODE"), "conservative")
+    kv_max_concurrent_transfers: int = _env_int(
+        ("CMMU_KV_MAX_CONCURRENT_TRANSFERS", "KV_MAX_CONCURRENT_TRANSFERS"), 2
+    )
+    kv_integrity_checks: bool = _env_bool(
+        ("CMMU_KV_INTEGRITY_CHECKS", "KV_INTEGRITY_CHECKS"), True
+    )
+    kv_require_exact_compatibility: bool = _env_bool(
+        ("CMMU_KV_REQUIRE_EXACT_COMPATIBILITY", "KV_REQUIRE_EXACT_COMPATIBILITY"), True
+    )
+    kv_cache_namespace: str = _env_str(("CMMU_KV_CACHE_NAMESPACE", "KV_CACHE_NAMESPACE"), "default")
+    kv_cache_retention_hours: float = _env_float(
+        ("CMMU_KV_CACHE_RETENTION_HOURS", "KV_CACHE_RETENTION_HOURS"), 24.0
+    )
+    kv_allow_cross_session_reuse: bool = _env_bool(
+        ("CMMU_KV_ALLOW_CROSS_SESSION_REUSE", "KV_ALLOW_CROSS_SESSION_REUSE"), False
+    )
+    kv_experimental_position_transforms: bool = _env_bool(
+        ("CMMU_KV_EXPERIMENTAL_POSITION_TRANSFORMS", "KV_EXPERIMENTAL_POSITION_TRANSFORMS"),
+        False,
+    )
+    kv_nvme_path: Path = Path(
+        _env_str(("CMMU_KV_NVME_PATH",), str(_ROOT / "data" / "kv_cache"))
+    )
+    transformers_model: str = _env_str(
+        ("CMMU_TRANSFORMERS_MODEL",), "sshleifer/tiny-gpt2"
+    )
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -172,6 +217,19 @@ class Settings:
         ):
             if getattr(self, name) < 0:
                 raise ValueError(f"{name} must be non-negative")
+        if self.kv_runtime not in {"mock", "transformers", "vllm", "lmcache"}:
+            raise ValueError(f"Invalid kv_runtime: {self.kv_runtime}")
+        if self.kv_prefetch_mode not in _VALID_MODES:
+            raise ValueError(f"Invalid kv_prefetch_mode: {self.kv_prefetch_mode}")
+        for name in (
+            "kv_cpu_cache_bytes", "kv_nvme_cache_bytes", "kv_max_concurrent_transfers",
+        ):
+            if getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be positive")
+        if self.kv_gpu_cache_bytes is not None and self.kv_gpu_cache_bytes <= 0:
+            raise ValueError("kv_gpu_cache_bytes must be positive when set")
+        if self.kv_cache_retention_hours <= 0:
+            raise ValueError("kv_cache_retention_hours must be positive")
 
     @classmethod
     def from_env(cls) -> "Settings":

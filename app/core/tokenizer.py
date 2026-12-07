@@ -47,6 +47,20 @@ class Tokenizer:
             return len(self._bpe.encode(text, disallowed_special=()))
         return len(_WORD_RE.findall(text))
 
+    def encode(self, text: str) -> list[int]:
+        """Token ids for exact cache identity (or deterministic mock ids)."""
+        if not text:
+            return []
+        if self._bpe is not None:
+            return list(self._bpe.encode(text, disallowed_special=()))
+        import hashlib
+
+        result = []
+        for token in _WORD_RE.findall(text):
+            digest = hashlib.sha256(token.encode("utf-8")).digest()
+            result.append(int.from_bytes(digest[:4], "big"))
+        return result
+
     def truncate(self, text: str, max_tokens: int) -> str:
         """Return the prefix of ``text`` that fits in ``max_tokens`` tokens."""
         if max_tokens <= 0 or not text:

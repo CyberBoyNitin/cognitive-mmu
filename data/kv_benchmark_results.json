@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v0.3",
+    "generated_at": "2026-12-07T04:35:12",
+    "methodology": "Deterministic mock adapter: real byte accounting, file-backed NVMe, real lifecycle transitions. Simulated GPU timing is never reported as hardware latency.",
+    "runtime": "mock"
+  },
+  "scenarios": [
+    {
+      "scenario": "exact_prefix",
+      "same_session": true,
+      "cache_enabled": true,
+      "trials": [
+        {
+          "status": "prefill_computed",
+          "cache_hit": false,
+          "prefill_tokens": 18,
+          "prefill_tokens_avoided": 0,
+          "prefill_latency_ms": 0.11720000020432053,
+          "lookup_latency_ms": 19.106500000361848,
+          "cache_address": "CMMU_KV_000001"
+        },
+        {
+          "status": "cache_hit",
+          "cache_hit": true,
+          "prefill_tokens": 0,
+          "prefill_tokens_avoided": 18,
+          "prefill_latency_ms": 0.0,
+          "lookup_latency_ms": 25.009500000123808,
+          "cache_address": "CMMU_KV_000001"
+        },
+        {
+          "status": "cache_hit",
+          "cache_hit": true,
+          "prefill_tokens": 0,
+          "prefill_tokens_avoided": 18,
+          "prefill_latency_ms": 0.0,
+          "lookup_latency_ms": 13.879499999802647,
+          "cache_address": "CMMU_KV_000001"
+        }
+      ],
+      "cache_hits": 2,
+      "prefill_tokens_total": 18,
+      "prefill_tokens_avoided": 36,
+      "prefill_latency_ms_total": 0.117,
+      "wall_ms_total": 58.113,
+      "runtime": "mock"
+    },
+    {
+      "scenario": "hierarchy",
+      "cache_address": "CMMU_KV_000001",
+      "byte_size": 544,
+      "gpu_to_cpu": {
+        "transfer_id": "TRF_000001_10944",
+        "cache_address": "CMMU_KV_000001",
+        "source_tier": "L1_GPU",
+        "dest_tier": "L2_CPU",
+        "status": "completed",
+        "byte_count": 544,
+        "duration_ms": 60.162,
+        "created_at": "2026-12-07T04:35:08.892+00:00",
+        "error": "",
+        "metadata": {}
+      },
+      "cpu_to_gpu": {
+        "transfer_id": "TRF_000002_11904",
+        "cache_address": "CMMU_KV_000001",
+        "source_tier": "L2_CPU",
+        "dest_tier": "L1_GPU",
+        "status": "completed",
+        "byte_count": 544,
+        "duration_ms": 1285.551,
+        "created_at": "2026-12-07T04:35:08.967+00:00",
+        "error": "",
+        "metadata": {}
+      },
+      "cpu_to_nvme": {
+        "transfer_id": "TRF_000003_11456",
+        "cache_address": "CMMU_KV_000001",
+        "source_tier": "L2_CPU",
+        "dest_tier": "L3_NVME",
+        "status": "completed",
+        "byte_count": 544,
+        "duration_ms": 65.532,
+        "created_at": "2026-12-07T04:35:10.267+00:00",
+        "error": "",
+        "metadata": {}
+      },
+      "nvme_to_cpu": {
+        "transfer_id": "TRF_000004_11008",
+        "cache_address": "CMMU_KV_000001",
+        "source_tier": "L3_NVME",
+        "dest_tier": "L2_CPU",
+        "status": "completed",
+        "byte_count": 544,
+        "duration_ms": 60.64,
+        "created_at": "2026-12-07T04:35:10.346+00:00",
+        "error": "",
+        "metadata": {}
+      },
+      "transfers": [
+        {
+          "id": 4,
+          "transfer_id": "TRF_000004_11008",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L3_NVME",
+          "dest_tier": "L2_CPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 60.64,
+          "created_at": "2026-12-07T04:35:10.346+00:00",
+          "metadata_json": "{}",
+          "metadata": {}
+        },
+        {
+          "id": 3,
+          "transfer_id": "TRF_000003_11456",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L2_CPU",
+          "dest_tier": "L3_NVME",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 65.532,
+          "created_at": "2026-12-07T04:35:10.267+00:00",
+          "metadata_json": "{}",
+          "metadata": {}
+        },
+        {
+          "id": 2,
+          "transfer_id": "TRF_000002_11904",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L2_CPU",
+          "dest_tier": "L1_GPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 1285.551,
+          "created_at": "2026-12-07T04:35:08.967+00:00",
+          "metadata_json": "{}",
+          "metadata": {}
+        },
+        {
+          "id": 1,
+          "transfer_id": "TRF_000001_10944",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L1_GPU",
+          "dest_tier": "L2_CPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 60.162,
+          "created_at": "2026-12-07T04:35:08.892+00:00",
+          "metadata_json": "{}",
+          "metadata": {}
+        }
+      ],
+      "status": {
+        "L1_GPU": {
+          "capacity_bytes": 67108864,
+          "used_bytes": 544,
+          "objects": 1,
+          "health": {
+            "tier": "L1_GPU",
+            "size_bytes": 544,
+            "count": 1,
+            "healthy": true,
+            "capacity_bytes": 67108864,
+            "simulated": true,
+            "note": "Simulated GPU tier; byte accounting is real, hardware timing is not."
+          }
+        },
+        "L2_CPU": {
+          "capacity_bytes": 1073741824,
+          "used_bytes": 544,
+          "objects": 1,
+          "health": {
+            "tier": "L2_CPU",
+            "size_bytes": 544,
+            "count": 1,
+            "healthy": true,
+            "capacity_bytes": 1073741824,
+            "simulated": false
+          }
+        },
+        "L3_NVME": {
+          "capacity_bytes": 10737418240,
+          "used_bytes": 2167,
+          "objects": 1,
+          "health": {
+            "tier": "L3_NVME",
+            "size_bytes": 2167,
+            "count": 1,
+            "healthy": true,
+            "capacity_bytes": 10737418240,
+            "path": "C:\\Users\\ad\\AppData\\Local\\Temp\\cmmu_kv_v3_zff5thc7\\kv_cache"
+          }
+        }
+      },
+      "simulated_tiers": [
+        "L1_GPU"
+      ]
+    },
+    {
+      "scenario": "semantic_materialization",
+      "identical_context_hit": true,
+      "different_session_hit": false,
+      "changed_prefix_hit": false,
+      "cache_addresses": [
+        "CMMU_KV_000001",
+        "CMMU_KV_000001",
+        "CMMU_KV_000002",
+        "CMMU_KV_000003"
+      ],
+      "note": "Only exact token prefixes with compatible manifests are reused."
+    },
+    {
+      "scenario": "integrity",
+      "partial_write_rejected": true,
+      "restore_status": "failed",
+      "safe_recompute_status": "prefill_computed",
+      "position_verdict": {
+        "result": "POSITION_INCOMPATIBLE",
+        "reasons": [
+          "position range 10-20 != 0-16",
+          "RoPE/position identity mismatch; recompute prefill"
+        ],
+        "reusable": false
+      },
+      "recovered_files": {
+        "valid": 0,
+        "invalid_removed": 0
+      }
+    },
+    {
+      "scenario": "memory_pressure",
+      "decisions": [
+        {
+          "cache_address": "CMMU_KV_000001",
+          "offload_status": "completed",
+          "value": 0.668473822928537
+        },
+        {
+          "cache_address": "CMMU_KV_000002",
+          "offload_status": "failed",
+          "value": 0.6680864490927623
+        },
+        {
+          "cache_address": "CMMU_KV_000003",
+          "offload_status": "failed",
+          "value": 0.6681330877615747
+        },
+        {
+          "cache_address": "CMMU_KV_000004",
+          "offload_status": "failed",
+          "value": 0.6681213545052842
+        },
+        {
+          "cache_address": "CMMU_KV_000005",
+          "offload_status": "failed",
+          "value": 0.6681299501661798
+        },
+        {
+          "cache_address": "CMMU_KV_000006",
+          "offload_status": "failed",
+          "value": 0.6681142429471768
+        },
+        {
+          "cache_address": "CMMU_KV_000007",
+          "offload_status": "failed",
+          "value": 0.6680778303460393
+        }
+      ],
+      "cpu_used_bytes": 288,
+      "cpu_capacity_bytes": 512,
+      "admission_rejections": 6,
+      "eviction_candidate": {
+        "cache_address": "CMMU_KV_000001",
+        "tier": "L2_CPU",
+        "value": 0.662985,
+        "components": {
+          "expected_reuse": 0.0,
+          "task_relevance": 0.0,
+          "historical_reuse": 0.0,
+          "reload_cost": 0.5625,
+          "size_efficiency": 0.4375,
+          "staleness": 0.008236,
+          "storage_pressure": 0.0
+        },
+        "reason": "lowest_cache_value"
+      }
+    }
+  ],
+  "report_markdown": "# Cognitive MMU v0.3 — KV Cache Benchmark Report\n\nGenerated: 2026-12-07T04:35:12\nRuntime: mock\n\nDeterministic mock adapter: real byte accounting, file-backed NVMe, real lifecycle transitions. Simulated GPU timing is never reported as hardware latency.\n\n## exact_prefix\n\n- Trials: 3; hits: 2\n- Prefill tokens recomputed: 18; avoided: 36\n\n## hierarchy\n\n- gpu_to_cpu: completed, 544 bytes, 60.162 ms\n- cpu_to_gpu: completed, 544 bytes, 1285.551 ms\n- cpu_to_nvme: completed, 544 bytes, 65.532 ms\n- nvme_to_cpu: completed, 544 bytes, 60.64 ms\n\n## semantic_materialization\n\n- identical_context_hit: True\n- different_session_hit: False\n- changed_prefix_hit: False\n\n## integrity\n\n- Partial write rejected: True\n- Restore status: failed\n- Safe recompute: prefill_computed\n- Position verdict: {'result': 'POSITION_INCOMPATIBLE', 'reasons': ['position range 10-20 != 0-16', 'RoPE/position identity mismatch; recompute prefill'], 'reusable': False}\n\n## memory_pressure\n\n- Admission rejections: 6\n- CPU used/capacity: 288/512\n- Eviction candidate: {'cache_address': 'CMMU_KV_000001', 'tier': 'L2_CPU', 'value': 0.662985, 'components': {'expected_reuse': 0.0, 'task_relevance': 0.0, 'historical_reuse': 0.0, 'reload_cost': 0.5625, 'size_efficiency': 0.4375, 'staleness': 0.008236, 'storage_pressure': 0.0}, 'reason': 'lowest_cache_value'}\n"
+}

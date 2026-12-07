@@ -35,3 +35,27 @@ class EmbeddingUnavailable(CognitiveMMUError):
 
 class UntrustedContentError(CognitiveMMUError):
     """Retrieved content attempted to alter protected instructions."""
+
+
+class CacheCompatibilityError(CognitiveMMUError):
+    """KV cache manifest is incompatible with the active runtime."""
+
+
+class CacheStateError(CognitiveMMUError):
+    """Illegal KV cache lifecycle transition or invalid handle."""
+
+
+class CacheIntegrityError(CognitiveMMUError):
+    """KV cache payload or metadata failed integrity verification."""
+
+
+class CacheCapacityError(CognitiveMMUError):
+    """Execution-memory tier has no capacity for the requested cache."""
+
+
+class BackendUnsupported(CognitiveMMUError):
+    """Selected inference backend does not support the requested operation."""
+
+
+class TransferError(CognitiveMMUError):
+    """KV cache transfer failed or was interrupted."""

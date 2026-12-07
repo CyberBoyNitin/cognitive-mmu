@@ -38,6 +38,17 @@ def build_parser() -> argparse.ArgumentParser:
         default="all", help="Predictive paging mode(s) to benchmark",
     )
 
+    kv = sub.add_parser("kv", help="Inspect execution (KV) memory")
+    kv.add_argument(
+        "action",
+        choices=[
+            "status", "capabilities", "list", "inspect", "validate",
+            "offload", "restore", "statistics", "benchmark",
+        ],
+    )
+    kv.add_argument("address", nargs="?", help="Virtual cache address")
+    kv.add_argument("--tier", default="cpu", help="Destination tier for offload/restore")
+
     serve = sub.add_parser("serve", help="Start the local FastAPI server")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
@@ -149,6 +160,53 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
     return 1
 
 
+def cmd_kv(system: CognitiveMMUSystem, action: str, address: str | None, tier: str) -> int:
+    kv = system.kv
+    if kv is None:
+        print("KV cache subsystem is disabled (KV_CACHE_ENABLED=false)", file=sys.stderr)
+        return 1
+    if action == "status":
+        print(kv.format_status())
+        return 0
+    if action == "capabilities":
+        print(json.dumps(kv.capabilities(), indent=2))
+        return 0
+    if action == "list":
+        print(json.dumps([h.to_dict() for h in kv.registry.list_objects()], indent=2))
+        return 0
+    if action == "statistics":
+        print(json.dumps(kv.get_statistics(), indent=2))
+        return 0
+    if action == "benchmark":
+        from .evaluation.cache_benchmark import run_all_cache_benchmarks
+
+        result = run_all_cache_benchmarks(system.settings, system.store)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+    if not address:
+        print(f"usage: python -m app.main kv {action} CMMU_KV_000001", file=sys.stderr)
+        return 1
+    if action == "inspect":
+        metadata = kv.registry.get_cache_metadata(address)
+        if metadata is None:
+            print(f"Unknown cache address: {address}", file=sys.stderr)
+            return 1
+        print(json.dumps(metadata, indent=2))
+        return 0
+    if action == "validate":
+        print(json.dumps(kv.validate_reference(address), indent=2))
+        return 0
+    if action == "offload":
+        result = asyncio.run(kv.offload(address, tier))
+        print(json.dumps(result, indent=2))
+        return 0 if result.get("status") == "completed" else 1
+    if action == "restore":
+        result = asyncio.run(kv.restore(address, tier))
+        print(json.dumps(result, indent=2))
+        return 0 if result.get("status") == "completed" else 1
+    return 1
+
+
 def cmd_serve(system: CognitiveMMUSystem, host: str, port: int) -> int:
     import uvicorn
 
@@ -172,6 +230,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_chat(system, args.task, args.rounds)
         if args.command == "memory":
             return cmd_memory(system, args.action, args.value)
+        if args.command == "kv":
+            return cmd_kv(system, args.action, args.address, args.tier)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

@@ -1,4 +1,63 @@
-# Cognitive MMU v0.2
+# Cognitive MMU v0.3
+
+## Execution-Aware KV Cache Virtualization & Hierarchical Inference Memory
+
+> **Current release: v0.3.** This README retains the v0.2 documentation below
+> and adds the execution-memory layer. See `docs/architecture-v0.3.md` for the
+> full design, `docs/compatibility-matrix.md` for what was actually tested,
+> and `docs/migration-v0.2-to-v0.3.md` for upgrades.
+
+### What v0.3 adds
+
+v0.1 demand-paged semantic pages. v0.2 added predictive semantic paging and
+adaptive caching. v0.3 adds a **separate execution-memory subsystem** for KV
+cache state: virtual cache addresses (`CMMU_KV_NNNNNN`), strict compatibility
+manifests, exact token/prefix/position cache keys, a validated cache
+lifecycle, GPU(mocked)/CPU/NVMe tiers, integrity-checked atomic NVMe files,
+bounded transfers, semantic-page→materialization provenance, cache-aware
+prompt reuse, and a real Transformers in-process cache path.
+
+Semantic memory and execution memory are never conflated: a page's text is
+not a cache key, and a cache is only reused when the entire token prefix,
+position range, model/tokenizer/adapter/runtime manifest and namespace match.
+Unproven compatibility always falls back to prefill recomputation.
+
+Quick start:
+
+```powershell
+python -m app.main kv status
+python -m app.main kv capabilities
+python -m app.main kv list
+python -m app.main kv inspect CMMU_KV_000001
+python -m app.main kv validate CMMU_KV_000001
+python -m app.main kv offload CMMU_KV_000001 --tier cpu
+python -m app.main kv restore CMMU_KV_000001 --tier gpu
+python -m app.main kv benchmark
+python scripts/validate_runtime.py
+```
+
+New API: `/kv/status`, `/kv/capabilities`, `/kv/cache`, `/kv/cache/{address}`,
+`/kv/cache/{address}/manifest`, `/kv/cache/{address}/validate|offload|restore|invalidate`,
+`/kv/transfers`, `/kv/statistics`, `/kv/events`, `/kv/benchmark`.
+
+Measured mock-tier results (`data/kv_benchmark_results.json`): 3 exact-prefix
+trials produced 2 verified cache hits and avoided 36 tokens of simulated
+prefill; all four hierarchy transfers (GPU→CPU, CPU→GPU, CPU→NVMe, NVMe→CPU)
+completed with real byte counts; identical contexts hit while different
+sessions and changed prefixes missed; a partial NVMe write was rejected with
+safe recompute; position mismatch returned `POSITION_INCOMPATIBLE`; under a
+512-byte CPU quota, 6 admissions were rejected. These are mock-tier
+measurements — no GPU speedup is claimed.
+
+Honest boundaries: no GPU was available, so the L1 KV tier is a labelled CPU
+simulation with real byte accounting and real file-backed transfers; no GPU
+latency is fabricated. Transformers reuse is in-process only (`sshleifer/tiny-gpt2`,
+CPU). vLLM and LMCache adapters perform capability detection only. There is no
+cross-model KV reuse, arbitrary RoPE transformation or zero-copy GPU claim.
+
+---
+
+# Cognitive MMU v0.2 documentation
 
 ## Predictive Semantic Paging & Adaptive Memory Management
 
@@ -311,7 +370,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-68 tests pass: all 39 v0.1 tests plus v0.2 tests for prediction ranking and
+91 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -319,7 +378,11 @@ cache admission, promotion/demotion, pin/lease protection, speculative release,
 thrashing and cooldown; inference backward compatibility, memory search,
 predictive paging without attention, attention fallback, safe boundaries and
 budget enforcement; benchmark execution, ground truth and reproducibility;
-API v2 endpoints and configuration validation.
+API v2 endpoints and configuration validation, plus v0.3 tests for virtual
+addresses, manifests, compatibility verdicts, cache keys, integrity envelopes,
+hierarchical transfers, duplicate suppression, pins/references, admission
+policies, exact-prefix hits, isolation misses, Transformers in-process reuse,
+runtime capability detection, API/CLI endpoints and real benchmark output.
 
 ---
 

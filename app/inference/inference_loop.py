@@ -40,6 +40,7 @@ class InferenceResult:
     latency_breakdown_ms: dict[str, float] = field(default_factory=dict)
     context_allocation: dict[str, Any] = field(default_factory=dict)
     source_pages: list[dict[str, Any]] = field(default_factory=list)
+    execution_results: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -63,6 +64,7 @@ class InferenceResult:
             },
             "context_allocation": self.context_allocation,
             "source_pages": self.source_pages,
+            "execution_results": self.execution_results,
         }
 
 
@@ -77,6 +79,7 @@ class InferenceLoop:
         prefetcher: Any = None,
         attention_observer: Any = None,
         session_id: str | None = None,
+        cache_runner: Any = None,
     ) -> None:
         self.manager = manager
         self.model = model
@@ -85,6 +88,7 @@ class InferenceLoop:
         self.planner = planner or manager.planner
         self.prefetcher = prefetcher or manager.prefetcher
         self.attention = attention_observer
+        self.cache_runner = cache_runner
         self.session_id = session_id or manager.session_id
         if self.attention is not None:
             manager.attention_observer = self.attention
@@ -148,6 +152,9 @@ class InferenceLoop:
         model_ms = 0.0
         retrieval_ms = 0.0
         allocation: dict[str, Any] = {}
+        execution_results: list[dict[str, Any]] = []
+        kv_prefill_ms = 0.0
+        kv_lookup_ms = 0.0
 
         for round_number in range(1, self.settings.max_inference_rounds + 1):
             # SAFE BOUNDARY: no generation is in flight while context is assembled.
@@ -157,6 +164,17 @@ class InferenceLoop:
             )
             allocation = manager.last_allocation_report or {}
             context_tokens.append(snapshot.total_tokens)
+            if self.cache_runner is not None:
+                execution = await self.cache_runner.prepare(
+                    self.prompt_builder.build_messages(snapshot),
+                    snapshot.included_page_ids,
+                    self.session_id,
+                    representation.task_id,
+                    next_token_ids=self.cache_runner.tokenizer.encode(goal)[:4],
+                )
+                execution_results.append(execution.to_dict())
+                kv_prefill_ms += execution.prefill_latency_ms
+                kv_lookup_ms += execution.lookup_latency_ms
             model_started = time.perf_counter()
             response = await self.model.chat(
                 self.prompt_builder.build_messages(snapshot),
@@ -331,8 +349,10 @@ class InferenceLoop:
             search_events=search_events,
             latency_breakdown_ms={
                 "model": model_ms, "retrieval": retrieval_ms,
-                "prefetch": prefetch_ms, "total": elapsed,
+                "prefetch": prefetch_ms, "kv_prefill": kv_prefill_ms,
+                "kv_lookup": kv_lookup_ms, "total": elapsed,
             },
             context_allocation=allocation,
             source_pages=source_pages,
+            execution_results=execution_results,
         )
