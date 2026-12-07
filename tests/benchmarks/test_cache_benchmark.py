@@ -11,9 +11,11 @@ def test_cache_benchmarks_are_real_and_serializable() -> None:
     json.dumps(result)
     scenarios = {s["scenario"]: s for s in result["scenarios"]}
     assert set(scenarios) == {
-        "exact_prefix", "hierarchy", "semantic_materialization",
-        "integrity", "memory_pressure",
+        "exact_prefix", "baseline_comparison", "hierarchy",
+        "semantic_materialization", "long_horizon", "integrity", "memory_pressure",
     }
+    assert scenarios["baseline_comparison"]["recompute_only"]["prefill_tokens_total"] > 0
+    assert scenarios["long_horizon"]["turns"]
     assert scenarios["exact_prefix"]["cache_hits"] >= 1
     assert scenarios["exact_prefix"]["prefill_tokens_avoided"] > 0
     hierarchy = scenarios["hierarchy"]

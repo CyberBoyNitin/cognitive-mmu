@@ -117,6 +117,40 @@ def test_transformers_in_process_reuse(tmp_path) -> None:
     assert continuation["status"] == "continued_from_cache"
     assert continuation["prefill_tokens_avoided"] == 4
     assert adapter.lookup_prefix(key) is not None
-    with pytest.raises(Exception):
-        adapter.offload_cache(key, "L2_CPU")
+    assert caps.cpu_offloading is True
+    assert adapter.offload_cache(key, "L2_CPU") is True
+    assert adapter._objects[key].offloaded is True
+    assert adapter.restore_cache(key).offloaded is False
     adapter.shutdown()
+
+
+def test_predictive_kv_prefetch_is_wired_into_inference_loop(system: CognitiveMMUSystem) -> None:
+    from app.memory.predictive_paging import Prediction  # type: ignore
+
+    kv = system.kv
+    assert kv is not None
+    page_id = system.manager.allocate_page(
+        ("Predictive prefetch token validation alpha.\n" * 20), "predict.txt"
+    ).pages[0].page_id
+    fake = Prediction(
+        prediction_id="PRD_TEST", session_id=system.session_id if hasattr(system, "session_id") else "",
+        task_id="TASK_TEST", page_id=page_id, prediction_score=0.95, confidence=0.95,
+        contributing_signals={"task": 0.95}, reason="test",
+    )
+    system.manager.prefetcher.predict_next_pages = lambda *args, **kwargs: [fake]  # type: ignore
+    called = []
+    original = kv.prefetch_caches
+
+    async def recording(*args, **kwargs):
+        called.append((args, kwargs))
+        return await original(*args, **kwargs)
+
+    kv.prefetch_caches = recording  # type: ignore
+    model = MockModel(responses=["final answer"])
+    result = asyncio.run(
+        InferenceLoop(
+            system.manager, model, system.settings, cache_runner=system.cache_runner
+        ).run("Predictive prefetch task", prefetch=True)
+    )
+    assert result.success
+    assert called, "inference loop should consult predictive KV prefetch"

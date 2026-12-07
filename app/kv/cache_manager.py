@@ -238,6 +238,48 @@ class KVCacheManager:
             return {"status": "unsupported", "error": "NVMe offloading disabled"}
         if self.lifecycle.is_protected(address):
             return {"status": "rejected", "error": "cache is pinned or referenced"}
+
+        # Prefer a documented runtime-native CPU offload path when available.
+        caps = self.adapter.get_capabilities()
+        if target == StorageTier.CPU and caps.cpu_offloading and self.selection.selected != "mock":
+            started = time.perf_counter()
+            try:
+                ok = self.adapter.offload_cache(handle.cache_key, target.value)
+            except Exception as exc:
+                ok = False
+                error = str(exc)
+            else:
+                error = ""
+            duration = (time.perf_counter() - started) * 1000.0
+            if not ok:
+                return {"status": "failed", "error": error or "runtime offload refused"}
+            self.lifecycle.begin_offload(address)
+            self.lifecycle.complete_offload(address, target)
+            handle.tier = target
+            handle.state = self.lifecycle.get_state(address) or handle.state
+            self.registry.update_handle(handle)
+            native_record = TransferRecord(
+                transfer_id=f"TRF_NATIVE_{int(started * 1000)}",
+                cache_address=address,
+                source_tier=StorageTier.GPU.value,
+                dest_tier=target.value,
+                status="completed",
+                byte_count=handle.byte_size,
+                duration_ms=duration,
+                created_at=utc_now(),
+                metadata={"path": "runtime_native", "runtime": self.selection.selected},
+            )
+            self.transfer.store_transfer(native_record)
+            self.emitter(
+                "KV_CACHE_OFFLOAD_COMPLETED",
+                {
+                    "cache_address": address, "source_tier": StorageTier.GPU.value,
+                    "dest_tier": target.value, "byte_count": handle.byte_size,
+                    "path": "runtime_native",
+                },
+            )
+            return native_record.to_dict()
+
         if target == StorageTier.NVME:
             record = await self.transfer.offload_to_nvme(address)
         else:
@@ -246,6 +288,46 @@ class KVCacheManager:
 
     async def restore(self, address: str, tier: str) -> dict[str, Any]:
         target = StorageTier(tier)
+        handle = self.registry.get_handle(address)
+        caps = self.adapter.get_capabilities()
+        if (
+            target == StorageTier.GPU
+            and handle is not None
+            and handle.tier == StorageTier.CPU
+            and caps.cpu_offloading
+            and self.selection.selected != "mock"
+        ):
+            started = time.perf_counter()
+            state = self.adapter.restore_cache(handle.cache_key)
+            duration = (time.perf_counter() - started) * 1000.0
+            if state is None:
+                return {"status": "failed", "error": "no runtime cache state to restore"}
+            self.lifecycle.begin_restore(address)
+            self.lifecycle.complete_restore(address, target)
+            handle.tier = target
+            handle.state = self.lifecycle.get_state(address) or handle.state
+            self.registry.update_handle(handle)
+            native_record = TransferRecord(
+                transfer_id=f"TRF_NATIVE_RESTORE_{int(started * 1000)}",
+                cache_address=address,
+                source_tier=StorageTier.CPU.value,
+                dest_tier=target.value,
+                status="completed",
+                byte_count=handle.byte_size,
+                duration_ms=duration,
+                created_at=utc_now(),
+                metadata={"path": "runtime_native", "runtime": self.selection.selected},
+            )
+            self.transfer.store_transfer(native_record)
+            self.emitter(
+                "KV_CACHE_RESTORE_COMPLETED",
+                {
+                    "cache_address": address, "source_tier": StorageTier.CPU.value,
+                    "dest_tier": target.value, "byte_count": handle.byte_size,
+                    "path": "runtime_native",
+                },
+            )
+            return native_record.to_dict()
         if target == StorageTier.GPU:
             record = await self.transfer.restore_to_gpu(address)
         else:
@@ -293,18 +375,53 @@ class KVCacheManager:
     async def prefetch_caches(
         self,
         candidate_page_ids: list[str],
-        active_manifest: CacheManifest,
+        active_manifest: CacheManifest | None = None,
         benefit_by_page: dict[str, float] | None = None,
     ) -> list[dict[str, Any]]:
+        """Restore compatible caches implied by v0.2 semantic predictions.
+
+        When no active manifest is supplied, the materialization's own manifest
+        is self-validated and additionally checked against the current runtime
+        identity. No cache is restored on semantic similarity alone.
+        """
         outcomes: list[dict[str, Any]] = []
+        runtime_caps = self.adapter.get_capabilities()
         for page_id in candidate_page_ids:
             for materialization in self.caches_for_page(page_id):
                 address = materialization["cache_address"]
-                verdict = self.validate_reference(address, active_manifest)
+                cached_manifest = self.registry.get_manifest(address)
+                if active_manifest is None and cached_manifest is None:
+                    continue
+                verdict = self.validate_reference(
+                    address, active_manifest or cached_manifest
+                )
+                if (
+                    active_manifest is None
+                    and cached_manifest is not None
+                    and verdict["valid"]
+                    and (
+                        cached_manifest.runtime_name != self.selection.selected
+                        or not runtime_caps.in_process_reuse
+                    )
+                ):
+                    verdict = {
+                        "valid": False,
+                        "reason": "runtime identity mismatch",
+                        "verdict": CompatibilityVerdict(
+                            CompatibilityResult.BACKEND_UNSUPPORTED,
+                            ["runtime identity mismatch"],
+                        ).to_dict(),
+                    }
                 decision: KVAdmissionDecision = self.admission.evaluate(
                     cache_address=address,
-                    session_id=active_manifest.session_id,
-                    tenant_id=active_manifest.tenant_id,
+                    session_id=(
+                        active_manifest.session_id if active_manifest
+                        else (cached_manifest.session_id if cached_manifest else self.session_id)
+                    ),
+                    tenant_id=(
+                        active_manifest.tenant_id if active_manifest
+                        else (cached_manifest.tenant_id if cached_manifest else "default")
+                    ),
                     compatibility=CompatibilityVerdict(
                         CompatibilityResult(verdict["verdict"]["result"]),
                         verdict["verdict"]["reasons"],

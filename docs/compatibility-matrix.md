@@ -8,7 +8,7 @@ detection only and report `unavailable`.
 | Runtime / model | Prefill | In-process cache reuse | CPU offload (supported API) | NVMe offload | Export/import | Notes |
 |---|---|---|---|---|---|---|
 | `mock` | simulated hashing work | yes | yes (CMMU storage tiers) | yes, file-backed | limited | No GPU timing claimed |
-| `transformers` / `sshleifer/tiny-gpt2` | yes, real CPU forward with `DynamicCache` | yes, same process + same manifest | not implemented via public export API | no | unsupported | Narrow model matrix only |
+| `transformers` / `sshleifer/tiny-gpt2` | yes, real CPU forward with `DynamicCache` | yes, same process + same manifest | yes, via documented `DynamicCache.offload(layer_idx)`; `prefetch()` needs a CUDA stream | no | unsupported | Narrow model matrix only |
 | `vllm` | not tested | capability detection only | native connectors not validated | no | unsupported | Package absent |
 | `lmcache` | not tested | capability detection only | not validated | no | runtime-managed | Package absent |
 

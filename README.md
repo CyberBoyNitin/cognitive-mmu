@@ -40,14 +40,22 @@ New API: `/kv/status`, `/kv/capabilities`, `/kv/cache`, `/kv/cache/{address}`,
 `/kv/cache/{address}/manifest`, `/kv/cache/{address}/validate|offload|restore|invalidate`,
 `/kv/transfers`, `/kv/statistics`, `/kv/events`, `/kv/benchmark`.
 
+CPU offload also has a real runtime path: Transformers `DynamicCache.offload()`
+is used by the adapter; `prefetch()` restoration requires a CUDA stream and is
+not claimed on this CPU host. v0.2 semantic predictions now feed
+`prefetch_caches()` at inference boundaries.
+
 Measured mock-tier results (`data/kv_benchmark_results.json`): 3 exact-prefix
 trials produced 2 verified cache hits and avoided 36 tokens of simulated
 prefill; all four hierarchy transfers (GPU→CPU, CPU→GPU, CPU→NVMe, NVMe→CPU)
 completed with real byte counts; identical contexts hit while different
 sessions and changed prefixes missed; a partial NVMe write was rejected with
 safe recompute; position mismatch returned `POSITION_INCOMPATIBLE`; under a
-512-byte CPU quota, 6 admissions were rejected. These are mock-tier
-measurements — no GPU speedup is claimed.
+512-byte CPU quota, 6 admissions were rejected. The suite covers all A–F
+categories (exact prefix/baseline, hierarchy, materialization, long horizon,
+integrity, memory pressure) and records hardware/runtime metadata plus native
+baseline availability. These are mock-tier measurements — no GPU speedup is
+claimed.
 
 Honest boundaries: no GPU was available, so the L1 KV tier is a labelled CPU
 simulation with real byte accounting and real file-backed transfers; no GPU
@@ -370,7 +378,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-91 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+92 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive

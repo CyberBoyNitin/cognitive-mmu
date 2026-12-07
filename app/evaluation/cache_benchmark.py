@@ -1,7 +1,9 @@
 """v0.3 KV-cache benchmarks: real transfers, real prefill avoidance, honest labels."""
 from __future__ import annotations
 
+import asyncio
 import json
+import platform
 import tempfile
 import time
 from dataclasses import replace
@@ -17,6 +19,35 @@ from ..kv.cache_types import StorageTier
 from ..memory.page_store import PageStore
 from .baseline_runner import run_exact_prefix_baseline
 from .reports import build_cache_markdown
+
+def _cuda_available() -> bool:
+    try:
+        import torch  # type: ignore
+
+        return bool(torch.cuda.is_available())
+    except Exception:
+        return False
+
+
+def _native_baseline_status() -> dict[str, Any]:
+    from ..kv.adapters.lmcache_adapter import LMCacheAdapter
+    from ..kv.adapters.vllm_adapter import VLLMAdapter
+
+    status = {}
+    for name, adapter in (
+        ("vllm", VLLMAdapter(Settings())), ("lmcache", LMCacheAdapter(Settings()))
+    ):
+        caps = adapter.get_capabilities()
+        status[name] = {
+            "available": caps.runtime_version != "unavailable",
+            "version": caps.runtime_version,
+            "native_prefix_caching": caps.prefix_reuse,
+            "measured_here": False,
+            "reason": "runtime not installed; capability detection only"
+            if caps.runtime_version == "unavailable" else "not benchmarked on this host",
+        }
+    return status
+
 
 _MESSAGES = [
     {"role": "system", "content": "You are a benchmark assistant."},
@@ -47,6 +78,69 @@ def run_scenario(
         if scenario == "exact_prefix":
             result = run_exact_prefix_baseline(settings, store, trials=trials)
             return result
+        if scenario == "baseline_comparison":
+            managed = run_exact_prefix_baseline(settings, store, trials=trials)
+            recompute = []
+            for index in range(trials):
+                started = time.perf_counter()
+                # Direct adapter prefill with a unique key: no lookup, no reuse.
+                manifest = runner.build_manifest(
+                    token_ids=[index + 1] * 18,
+                    position_ids=list(range(18)),
+                    prompt_fingerprint=f"BASELINE_PROMPT_{index}",
+                    session_id="BASELINE_SESSION",
+                    tenant_id="default",
+                )
+                record = kv.adapter.prefill(
+                    [index + 1] * 18, manifest, f"BASELINE_KEY_{index}_{time.time_ns()}"
+                )
+                recompute.append(
+                    {
+                        "prefill_tokens": record.get("prefill_tokens", 18),
+                        "latency_ms": record.get("latency_ms", (time.perf_counter() - started) * 1000.0),
+                    }
+                )
+            return {
+                "scenario": "baseline_comparison",
+                "cmu_managed": managed,
+                "recompute_only": {
+                    "trials": recompute,
+                    "prefill_tokens_total": sum(r["prefill_tokens"] for r in recompute),
+                    "latency_ms_total": round(sum(r["latency_ms"] for r in recompute), 3),
+                },
+                "note": "Recompute baseline performs direct adapter prefill with no cache lookup.",
+            }
+        if scenario == "long_horizon":
+            outcomes = []
+            messages = [
+                {"role": "system", "content": "You are a long-horizon agent."},
+                {"role": "user", "content": "Investigate the authentication failure."},
+            ]
+            for index in range(trials + 2):
+                execution = asyncio.run(
+                    runner.prepare(messages, ["PAGE_000001"], "LH_SESSION", f"LH_TASK_{index}")
+                )
+                outcomes.append(execution.to_dict())
+                messages.append(
+                    {"role": "assistant", "content": f"Continuing investigation step {index}."}
+                )
+                if index == 0:
+                    prefetch = asyncio.run(
+                        kv.prefetch_caches(
+                            ["PAGE_000001"], active_manifest=None,
+                            benefit_by_page={"PAGE_000001": 0.9},
+                        )
+                    )
+                else:
+                    prefetch = []
+            return {
+                "scenario": "long_horizon",
+                "turns": outcomes,
+                "cache_hits": sum(1 for o in outcomes if o["cache_hit"]),
+                "prefill_tokens_total": sum(o["prefill_tokens"] for o in outcomes),
+                "prefill_tokens_avoided": sum(o["prefill_tokens_avoided"] for o in outcomes),
+                "predictive_kv_prefetch": prefetch,
+            }
         if scenario == "hierarchy":
             execution = _register_one(kv, runner, "H_SESSION", "H_TASK")
             address = execution.cache_address
@@ -165,7 +259,8 @@ def run_all_cache_benchmarks(settings: Settings, store: PageStore | None = None)
     """Run all scenarios in isolated temporary storage directories."""
     results = []
     for scenario in (
-        "exact_prefix", "hierarchy", "semantic_materialization", "integrity", "memory_pressure"
+        "exact_prefix", "baseline_comparison", "hierarchy",
+        "semantic_materialization", "long_horizon", "integrity", "memory_pressure",
     ):
         with tempfile.TemporaryDirectory(prefix="cmmu_kv_v3_") as temporary:
             root = Path(temporary)
@@ -193,6 +288,13 @@ def run_all_cache_benchmarks(settings: Settings, store: PageStore | None = None)
                 "as hardware latency."
             ),
             "runtime": settings.kv_runtime,
+            "hardware": {
+                "platform": platform.platform(),
+                "python": platform.python_version(),
+                "cuda_available": _cuda_available(),
+                "source": "detected locally; no GPU capacity is invented",
+            },
+            "native_baselines": _native_baseline_status(),
         },
         "scenarios": results,
     }

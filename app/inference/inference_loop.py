@@ -41,6 +41,7 @@ class InferenceResult:
     context_allocation: dict[str, Any] = field(default_factory=dict)
     source_pages: list[dict[str, Any]] = field(default_factory=list)
     execution_results: list[dict[str, Any]] = field(default_factory=list)
+    kv_prefetch_outcomes: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -65,6 +66,7 @@ class InferenceResult:
             "context_allocation": self.context_allocation,
             "source_pages": self.source_pages,
             "execution_results": self.execution_results,
+            "kv_prefetch_outcomes": self.kv_prefetch_outcomes,
         }
 
 
@@ -123,6 +125,8 @@ class InferenceLoop:
         prefetch_ms = 0.0
         prefetch_rounds = 0
         search_queries = list(parsed_task.search_queries)
+        candidates: list[Any] = []
+        kv_prefetch_outcomes: list[dict[str, Any]] = []
         if prefetch and self.prefetcher.mode != "disabled":
             candidates = self.prefetcher.predict_next_pages(
                 representation,
@@ -137,6 +141,18 @@ class InferenceLoop:
                 )
                 await self.prefetcher.drain()
                 prefetch_rounds += 1
+        if (
+            candidates
+            and self.cache_runner is not None
+            and self.settings.kv_prefetch_enabled
+            and self.settings.kv_prefetch_mode != "disabled"
+        ):
+            # Semantic predictions drive exact-materialization KV restoration.
+            kv_prefetch_outcomes = await self.cache_runner.kv.prefetch_caches(
+                [p.page_id for p in candidates],
+                active_manifest=None,
+                benefit_by_page={p.page_id: p.prediction_score for p in candidates},
+            )
         prefetch_ms += (time.perf_counter() - prediction_started) * 1000.0
 
         history: list[dict[str, str]] = list(conversation or [])
@@ -355,4 +371,5 @@ class InferenceLoop:
             context_allocation=allocation,
             source_pages=source_pages,
             execution_results=execution_results,
+            kv_prefetch_outcomes=kv_prefetch_outcomes,
         )

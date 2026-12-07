@@ -26,6 +26,27 @@ def build_cache_markdown(report: dict[str, Any]) -> str:
                 f"- Prefill tokens recomputed: {scenario.get('prefill_tokens_total', 0)}; "
                 f"avoided: {scenario.get('prefill_tokens_avoided', 0)}"
             )
+        elif name == "baseline_comparison":
+            cmu = scenario["cmu_managed"]
+            recompute = scenario["recompute_only"]
+            lines.append(
+                f"- CMMU managed: hits {cmu.get('cache_hits', 0)}, "
+                f"prefill avoided {cmu.get('prefill_tokens_avoided', 0)}, "
+                f"latency {cmu.get('prefill_latency_ms_total', 0)} ms"
+            )
+            lines.append(
+                f"- Recompute only: tokens {recompute['prefill_tokens_total']}, "
+                f"latency {recompute['latency_ms_total']} ms"
+            )
+        elif name == "long_horizon":
+            lines.append(
+                f"- Turns: {len(scenario.get('turns', []))}; hits: {scenario.get('cache_hits', 0)}"
+            )
+            lines.append(
+                f"- Prefill tokens: {scenario.get('prefill_tokens_total', 0)}; "
+                f"avoided: {scenario.get('prefill_tokens_avoided', 0)}"
+            )
+            lines.append(f"- Predictive KV prefetch: {scenario.get('predictive_kv_prefetch')}")
         elif name == "hierarchy":
             for key in ("gpu_to_cpu", "cpu_to_gpu", "cpu_to_nvme", "nvme_to_cpu"):
                 value = scenario.get(key)

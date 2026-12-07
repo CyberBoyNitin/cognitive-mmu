@@ -40,7 +40,9 @@ storage; no hardware latency is invented.
 - `CacheTransferEngine` — offload/restore with integrity checks, duplicate
   suppression and real byte/timing records.
 - `CacheResidencyPolicy` / `CacheAdmissionController` — placement and
-  predictive admission. Scores never bypass compatibility.
+  predictive admission. Scores never bypass compatibility. Semantic page
+  predictions from v0.2 are passed to `prefetch_caches()` at inference
+  boundaries; only caches with validated exact materializations are restored.
 - `KVCacheAdapter` — runtime boundary. Mock, Transformers, vLLM and LMCache
   implementations report capabilities explicitly.
 - `CacheAwareRunner` — materializes exact prompts, looks up compatible caches,

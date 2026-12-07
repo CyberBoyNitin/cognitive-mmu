@@ -27,6 +27,8 @@ class TransformersCacheState:
     token_count: int
     position_end: int
     logits_shape: tuple[int, ...]
+    offloaded: bool = False
+    offload_latency_ms: float = 0.0
 
 
 class TransformersAdapter(KVCacheAdapter):
@@ -43,7 +45,9 @@ class TransformersAdapter(KVCacheAdapter):
         self._error: str | None = None
         self._weight_fingerprint: str | None = None
         self._objects: dict[str, TransformersCacheState] = {}
-        self.stats: dict[str, int] = {"prefill": 0, "reused": 0, "released": 0}
+        self.stats: dict[str, int] = {
+            "prefill": 0, "reused": 0, "released": 0, "offloaded": 0, "restored": 0,
+        }
 
     def _dependencies(self) -> tuple[Any, Any]:
         if self._model is not None:
@@ -74,6 +78,10 @@ class TransformersAdapter(KVCacheAdapter):
         # Device is CPU by design: no GPU is required or assumed.
         self._model.to("cpu")
 
+    def _get_cache_class(self) -> Any:
+        transformers, _ = self._dependencies()
+        return transformers.cache_utils.DynamicCache
+
     def get_capabilities(self) -> CacheCapabilities:
         try:
             transformers, torch = self._dependencies()
@@ -82,12 +90,13 @@ class TransformersAdapter(KVCacheAdapter):
                 "In-process DynamicCache reuse only; cache export/import is not claimed.",
                 f"Model: {self.model_id}",
                 "CPU execution; no GPU memory statistics are synthesized.",
+                "CPU offload uses DynamicCache.offload(); prefetch() requires a CUDA stream.",
             ]
             return CacheCapabilities(
                 runtime="transformers",
                 runtime_version=version,
                 gpu_cache_access=bool(torch.cuda.is_available()),
-                cpu_offloading=False,
+                cpu_offloading=hasattr(self._get_cache_class(), "offload"),
                 nvme_offloading=False,
                 prefix_reuse=True,
                 arbitrary_block_relocation=False,
@@ -258,14 +267,28 @@ class TransformersAdapter(KVCacheAdapter):
         return self._objects.get(cache_key)
 
     def restore_cache(self, cache_key: str) -> TransformersCacheState | None:
-        """In-process restore only; no serialization is performed."""
-        return self._objects.get(cache_key)
+        """In-process restore using documented DynamicCache.prefetch() when supported."""
+        state = self._objects.get(cache_key)
+        if state is None:
+            return None
+        if state.offloaded:
+            started = time.perf_counter()
+            cache = state.cache
+            if hasattr(cache, "prefetch_stream"):
+                for index in range(len(getattr(cache, "layers", []))):
+                    cache.prefetch(index)
+            # On CPU-only hosts tensors are already addressable; no fabricated
+            # GPU stream transfer is claimed.
+            state.offloaded = False
+            self.stats["restored"] += 1
+            state.offload_latency_ms = (time.perf_counter() - started) * 1000.0
+        return state
 
     def continue_from(
         self, cache_key: str, next_token_ids: list[int]
     ) -> dict[str, Any]:
         """Verify a cache hit by continuing from the existing state."""
-        state = self._objects.get(cache_key)
+        state = self.restore_cache(cache_key)
         if state is None:
             raise BackendUnsupported("no in-process cache for this key")
         positions = list(range(state.position_end + 1, state.position_end + 1 + len(next_token_ids)))
@@ -281,10 +304,20 @@ class TransformersAdapter(KVCacheAdapter):
         }
 
     def offload_cache(self, cache_key: str, tier: str) -> bool:
-        raise BackendUnsupported(
-            "Transformers adapter does not implement supported cache export; "
-            "use in-process reuse or the mock storage tier."
-        )
+        """Offload through the documented DynamicCache.offload(layer_idx) API."""
+        state = self._objects.get(cache_key)
+        if state is None:
+            return False
+        if tier not in {"L2_CPU", "cpu", "CPU"}:
+            return False
+        started = time.perf_counter()
+        cache = state.cache
+        for index in range(len(getattr(cache, "layers", []))):
+            cache.offload(index)
+        state.offloaded = True
+        state.offload_latency_ms = (time.perf_counter() - started) * 1000.0
+        self.stats["offloaded"] += 1
+        return True
 
     def release_cache(self, cache_key: str) -> bool:
         removed = self._objects.pop(cache_key, None) is not None
