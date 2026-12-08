@@ -356,6 +356,177 @@ async def kv_benchmark(request: Request, body: KVBenchmarkRequest) -> dict[str, 
     )
 
 
+# --- v0.4 cognitive memory endpoints -------------------------------------
+def _cognitive(request: Request):
+    controller = getattr(_system(request), "cognitive", None)
+    if controller is None:
+        raise HTTPException(status_code=404, detail="Cognitive memory controller unavailable")
+    return controller
+
+
+class CognitiveEventRequest(BaseModel):
+    event_type: str = Field(min_length=1)
+    content: str = Field(min_length=1)
+    task_id: str | None = None
+    source_reference: str = ""
+
+
+class MemoryDecisionRequest(BaseModel):
+    candidate_id: str
+    memory_id: str = ""
+    reason: str = ""
+
+
+class ConflictResolveRequest(BaseModel):
+    fact_a: str
+    fact_b: str
+    action: str = "supersede"
+    reason: str = ""
+
+
+class SessionRequest(BaseModel):
+    user_id: str = ""
+    project_id: str = ""
+    tenant_id: str = "default"
+
+
+class SnapshotRequest(BaseModel):
+    reason: str = ""
+
+
+@router.post("/cognitive/events")
+async def cognitive_event(request: Request, body: CognitiveEventRequest) -> dict[str, Any]:
+    return _cognitive(request).ingest_event(
+        body.event_type, body.content,
+        task_id=body.task_id, source_reference=body.source_reference,
+    )
+
+
+@router.get("/cognitive/state")
+async def cognitive_state(request: Request) -> dict[str, Any]:
+    return _cognitive(request).get_cognitive_state()
+
+
+@router.get("/cognitive/health")
+async def cognitive_health(request: Request) -> dict[str, Any]:
+    return _cognitive(request).get_memory_health()
+
+
+@router.post("/memory/consolidate")
+async def consolidate(request: Request, task_id: str | None = None) -> dict[str, Any]:
+    return {"candidates": _cognitive(request).consolidate_memory(task_id)}
+
+
+@router.get("/memory/consolidation/candidates")
+async def consolidation_candidates(request: Request) -> dict[str, Any]:
+    return {"candidates": _cognitive(request).consolidation.candidates()}
+
+
+@router.get("/memory/consolidation/history")
+async def consolidation_history(request: Request) -> dict[str, Any]:
+    return {"events": _system(request).store.rows("audit_events", limit=200)}
+
+
+@router.get("/memory/episodic")
+async def episodic(request: Request, session_id: str | None = None) -> dict[str, Any]:
+    return {"episodes": _cognitive(request).episodic.list_episodes(session_id)}
+
+
+@router.get("/memory/semantic")
+async def semantic(request: Request, subject: str | None = None) -> dict[str, Any]:
+    return {"facts": _cognitive(request).semantic.list_facts(**({"subject": subject} if subject else {}))}
+
+
+@router.get("/memory/procedural")
+async def procedural(request: Request, state: str | None = None) -> dict[str, Any]:
+    return {"procedures": _cognitive(request).procedural.list_procedures(state)}
+
+
+@router.post("/memory/validate")
+async def memory_validate(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    controller = _cognitive(request)
+    result = controller.promotion.evaluate(
+        {"source_refs": ["api"], "source_type": "USER_ASSERTED"},
+        {"evidence": True, "utility": 0.8, "scope": True, "reversible": True},
+    )
+    return {"valid": result[0], "gates": [g.__dict__ for g in result[1]]}
+
+
+@router.post("/memory/approve")
+async def memory_approve(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    return {"approved": _cognitive(request).approve_memory(body.candidate_id, body.memory_id)}
+
+
+@router.post("/memory/reject")
+async def memory_reject(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    return {"rejected": _cognitive(request).reject_memory(body.candidate_id, body.reason)}
+
+
+@router.post("/memory/forget")
+async def memory_forget(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    return {"forgotten": _cognitive(request).forget_memory(body.memory_id, body.reason)}
+
+
+@router.post("/memory/archive")
+async def memory_archive(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    return {"archived": _cognitive(request).archive_memory(body.memory_id, body.reason)}
+
+
+@router.post("/memory/restore")
+async def memory_restore(request: Request, body: MemoryDecisionRequest) -> dict[str, Any]:
+    return {"restored": _cognitive(request).restore_memory(body.memory_id)}
+
+
+@router.get("/memory/conflicts")
+async def conflicts(request: Request) -> dict[str, Any]:
+    return {"conflicts": _cognitive(request).conflict.get_conflict_history()}
+
+
+@router.post("/memory/conflicts/{conflict_id}/resolve")
+async def resolve_conflict(request: Request, conflict_id: str, body: ConflictResolveRequest) -> dict[str, Any]:
+    return _cognitive(request).resolve_conflict(body.fact_a, body.fact_b, body.action, body.reason)
+
+
+@router.get("/memory/lineage/{memory_id}")
+async def lineage(request: Request, memory_id: str) -> dict[str, Any]:
+    return _cognitive(request).lineage.get_lineage(memory_id)
+
+
+@router.get("/memory/snapshots")
+async def snapshots(request: Request) -> dict[str, Any]:
+    return {"snapshots": _system(request).store.rows("snapshots", order="created_at DESC", limit=100)}
+
+
+@router.post("/memory/snapshots")
+async def create_snapshot(request: Request, body: SnapshotRequest) -> dict[str, Any]:
+    return _cognitive(request).snapshots.create_snapshot(body.reason)
+
+
+@router.post("/memory/snapshots/{snapshot_id}/restore")
+async def restore_snapshot(request: Request, snapshot_id: str) -> dict[str, Any]:
+    return {"restored": _cognitive(request).snapshots.restore_snapshot(snapshot_id)}
+
+
+@router.post("/memory/sessions")
+async def create_session(request: Request, body: SessionRequest) -> dict[str, Any]:
+    return _cognitive(request).sessions.create_session(body.user_id, body.project_id, body.tenant_id)
+
+
+@router.get("/memory/sessions/{session_id}")
+async def get_session(request: Request, session_id: str) -> dict[str, Any]:
+    return _cognitive(request).sessions.restore_session_context(session_id)
+
+
+@router.post("/memory/sessions/{session_id}/restore")
+async def restore_session(request: Request, session_id: str) -> dict[str, Any]:
+    return _cognitive(request).sessions.restore_session_context(session_id)
+
+
+@router.get("/memory/governance/audit")
+async def governance_audit(request: Request) -> dict[str, Any]:
+    return {"audit": _system(request).store.rows("audit_events", order="id DESC", limit=200)}
+
+
 def create_app(system: CognitiveMMUSystem) -> FastAPI:
     app = FastAPI(title="Cognitive MMU v0.1", version="0.1.0")
     app.state.system = system

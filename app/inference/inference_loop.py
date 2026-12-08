@@ -42,6 +42,7 @@ class InferenceResult:
     source_pages: list[dict[str, Any]] = field(default_factory=list)
     execution_results: list[dict[str, Any]] = field(default_factory=list)
     kv_prefetch_outcomes: list[dict[str, Any]] = field(default_factory=list)
+    cognitive_result: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -67,6 +68,7 @@ class InferenceResult:
             "source_pages": self.source_pages,
             "execution_results": self.execution_results,
             "kv_prefetch_outcomes": self.kv_prefetch_outcomes,
+            "cognitive_result": self.cognitive_result,
         }
 
 
@@ -82,6 +84,7 @@ class InferenceLoop:
         attention_observer: Any = None,
         session_id: str | None = None,
         cache_runner: Any = None,
+        cognitive_controller: Any = None,
     ) -> None:
         self.manager = manager
         self.model = model
@@ -91,6 +94,7 @@ class InferenceLoop:
         self.prefetcher = prefetcher or manager.prefetcher
         self.attention = attention_observer
         self.cache_runner = cache_runner
+        self.cognitive = cognitive_controller
         self.session_id = session_id or manager.session_id
         if self.attention is not None:
             manager.attention_observer = self.attention
@@ -119,6 +123,10 @@ class InferenceLoop:
         manager.current_task_id = representation.task_id
         self.previous_task_id = representation.task_id
         manager.leases.clear()
+        if self.cognitive is not None:
+            self.cognitive.bind_session(self.session_id, representation.task_id)
+            self.cognitive.ingest_event("TASK_STARTED", goal)
+            self.cognitive.ingest_event("USER_MESSAGE", goal)
 
         prediction_started = time.perf_counter()
         predictions: list[dict[str, Any]] = []
@@ -200,6 +208,10 @@ class InferenceLoop:
             model_ms += (time.perf_counter() - model_started) * 1000.0
             parsed = self.prompt_builder.parse_control_tokens(response.content)
             last_clean = parsed.clean_text
+            if self.cognitive is not None and parsed.clean_text:
+                self.cognitive.ingest_event(
+                    "ASSISTANT_RESPONSE", parsed.clean_text[:2000]
+                )
             if parsed.clean_text:
                 history.append({"role": "assistant", "content": parsed.clean_text})
 
@@ -343,10 +355,34 @@ class InferenceLoop:
                     e["page_id"] for e in source_pages
                 )
 
-        elapsed = (time.perf_counter() - start) * 1000.0
         answer = last_clean or "No final answer produced; the task hit an inference limit."
         if stop_reason != "final":
             answer += f"\n[inference stopped: {stop_reason}]"
+
+        cognitive_result: dict[str, Any] = {}
+        if self.cognitive is not None:
+            self.cognitive.ingest_event(
+                "TASK_COMPLETED" if success else "TASK_FAILED",
+                answer[:2000],
+                metadata={"stop_reason": stop_reason, "rounds": len(context_tokens)},
+            )
+            episode = self.cognitive.record_experience(
+                objective=goal, outcome=stop_reason, success=success,
+                lessons="; ".join(
+                    f"{f['page_id']}: {f['status']}"
+                    for f in faults if f["status"] == "loaded"
+                ),
+            )
+            candidates = (
+                self.cognitive.consolidate_memory(representation.task_id)
+                if self.settings.consolidation_on_task_completion else []
+            )
+            cognitive_result = {
+                "episode_id": episode.get("episode_id") if episode else "",
+                "consolidation_candidates": candidates,
+            }
+
+        elapsed = (time.perf_counter() - start) * 1000.0
         return InferenceResult(
             answer=answer,
             success=success,
@@ -372,4 +408,5 @@ class InferenceLoop:
             source_pages=source_pages,
             execution_results=execution_results,
             kv_prefetch_outcomes=kv_prefetch_outcomes,
+            cognitive_result=cognitive_result,
         )

@@ -1,4 +1,57 @@
-# Cognitive MMU v0.3
+# Cognitive MMU v0.4
+
+## Governed Long-Term Memory & Cognitive State Management
+
+> **Current release: v0.4.** v0.1–v0.3 documentation follows below. See
+> `docs/architecture-v0.4.md`, `docs/governance-v0.4.md` and
+> `docs/migration-v0.3-to-v0.4.md`.
+
+v0.4 adds a **Cognitive Memory Controller** that coordinates working memory,
+episodic memory, fact-level semantic memory, validated procedural memory and
+the unchanged v0.3 execution-memory (KV cache) subsystem. Experiences are
+recorded as immutable events, grouped into episodes, and only promoted to
+durable knowledge through provenance, evidence, conflict, utility, scope,
+governance and reversibility gates. Facts retain versions, scopes and temporal
+intervals; contradictions are preserved rather than silently overwritten;
+procedures require repeated validation; forgetting propagates through a
+lineage graph; snapshots support eligible rollback.
+
+```powershell
+python -m app.main cognitive status
+python -m app.main cognitive memory-health
+python -m app.main memory events
+python -m app.main memory consolidate
+python -m app.main memory candidates
+python -m app.main memory episodic
+python -m app.main memory semantic
+python -m app.main memory procedural
+python -m app.main memory conflicts
+python -m app.main memory lineage FCT_000001
+python -m app.main memory snapshot
+python -m app.main memory rollback SNP_000001
+python -m app.main memory audit
+python -m app.main memory benchmark
+```
+
+New API groups: `/cognitive/events|state|health`, `/memory/consolidate`,
+`/memory/consolidation/*`, `/memory/episodic|semantic|procedural`,
+`/memory/validate|approve|reject|forget|archive|restore`, `/memory/conflicts`,
+`/memory/lineage/{id}`, `/memory/snapshots`, `/memory/sessions`,
+`/memory/governance/audit`. All v0.1–v0.3 endpoints remain.
+
+Measured v0.4 benchmarks (`python -m app.main memory benchmark`): A–I cover
+long-session recall, multi-session dialogue, test-time learning, consolidation
+quality, contradiction handling, poisoning resistance, selective forgetting,
+procedural validation and consolidation cost. The poisoning scenario detected
+instruction-like text and repetition anomalies, rejected all malicious
+candidates, produced zero trusted facts and denied unauthorized sharing.
+Deletion propagated to dependents with no hidden-index results. These are
+deterministic synthetic histories — not real-LMN evaluation — and no model
+weights are modified.
+
+---
+
+# Cognitive MMU v0.3 documentation
 
 ## Execution-Aware KV Cache Virtualization & Hierarchical Inference Memory
 
@@ -378,7 +431,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-92 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+105 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -390,7 +443,11 @@ API v2 endpoints and configuration validation, plus v0.3 tests for virtual
 addresses, manifests, compatibility verdicts, cache keys, integrity envelopes,
 hierarchical transfers, duplicate suppression, pins/references, admission
 policies, exact-prefix hits, isolation misses, Transformers in-process reuse,
-runtime capability detection, API/CLI endpoints and real benchmark output.
+runtime capability detection, API/CLI endpoints and real benchmark output,
+plus v0.4 tests for event ledger integrity, episode construction, provenance,
+procedural validation, governed consolidation, poisoning quarantine, temporal
+conflicts, deletion propagation, lineage, snapshots/rollback, sessions,
+multi-agent permissions, evidence-aware retrieval and the A–I memory benchmark.
 
 ---
 

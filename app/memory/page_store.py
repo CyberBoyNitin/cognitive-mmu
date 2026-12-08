@@ -182,6 +182,175 @@ CREATE TABLE IF NOT EXISTS kv_events (
     payload    TEXT NOT NULL,
     timestamp  TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS memory_events (
+    event_id          TEXT PRIMARY KEY,
+    session_id        TEXT NOT NULL,
+    task_id           TEXT NOT NULL,
+    agent_id          TEXT NOT NULL,
+    tenant_id         TEXT NOT NULL,
+    event_type        TEXT NOT NULL,
+    content_reference TEXT NOT NULL DEFAULT '',
+    source_reference  TEXT NOT NULL DEFAULT '',
+    timestamp         TEXT NOT NULL,
+    privacy_class     TEXT NOT NULL DEFAULT 'internal',
+    integrity_hash    TEXT NOT NULL DEFAULT '',
+    payload_json      TEXT NOT NULL DEFAULT '{}',
+    metadata_json     TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS episodes (
+    episode_id       TEXT PRIMARY KEY,
+    session_id       TEXT NOT NULL,
+    task_id          TEXT NOT NULL,
+    objective        TEXT NOT NULL DEFAULT '',
+    summary          TEXT NOT NULL DEFAULT '',
+    entities_json    TEXT NOT NULL DEFAULT '[]',
+    event_ids_json   TEXT NOT NULL DEFAULT '[]',
+    outcome          TEXT NOT NULL DEFAULT '',
+    success          INTEGER NOT NULL DEFAULT 0,
+    lessons          TEXT NOT NULL DEFAULT '',
+    source_refs_json TEXT NOT NULL DEFAULT '[]',
+    created_at       TEXT NOT NULL,
+    completed_at     TEXT NOT NULL DEFAULT '',
+    lifecycle_state  TEXT NOT NULL DEFAULT 'OBSERVED',
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS semantic_facts (
+    fact_id                    TEXT PRIMARY KEY,
+    subject                    TEXT NOT NULL,
+    predicate                  TEXT NOT NULL,
+    object                     TEXT NOT NULL,
+    statement                  TEXT NOT NULL,
+    supporting_event_ids_json  TEXT NOT NULL DEFAULT '[]',
+    supporting_document_ids_json TEXT NOT NULL DEFAULT '[]',
+    evidence_status            TEXT NOT NULL DEFAULT 'SOURCE_UNVERIFIED',
+    source_type                TEXT NOT NULL DEFAULT 'MODEL_INFERRED',
+    confidence_json            TEXT NOT NULL DEFAULT '{}',
+    valid_from                 TEXT NOT NULL DEFAULT '',
+    valid_until                TEXT NOT NULL DEFAULT '',
+    observed_at                TEXT NOT NULL DEFAULT '',
+    recorded_at                TEXT NOT NULL,
+    scope                      TEXT NOT NULL DEFAULT 'session',
+    privacy_class              TEXT NOT NULL DEFAULT 'internal',
+    version                    INTEGER NOT NULL DEFAULT 1,
+    lifecycle_state            TEXT NOT NULL DEFAULT 'CANDIDATE',
+    superseded_by              TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS procedures (
+    procedure_id         TEXT PRIMARY KEY,
+    name                 TEXT NOT NULL,
+    purpose              TEXT NOT NULL DEFAULT '',
+    context_json         TEXT NOT NULL DEFAULT '[]',
+    preconditions_json   TEXT NOT NULL DEFAULT '[]',
+    permissions_json     TEXT NOT NULL DEFAULT '[]',
+    steps_json           TEXT NOT NULL DEFAULT '[]',
+    expected_result      TEXT NOT NULL DEFAULT '',
+    failure_modes_json   TEXT NOT NULL DEFAULT '[]',
+    supporting_episodes_json TEXT NOT NULL DEFAULT '[]',
+    validations_json     TEXT NOT NULL DEFAULT '[]',
+    version              INTEGER NOT NULL DEFAULT 1,
+    last_success         TEXT NOT NULL DEFAULT '',
+    success_count        INTEGER NOT NULL DEFAULT 0,
+    failure_count        INTEGER NOT NULL DEFAULT 0,
+    lifecycle_state      TEXT NOT NULL DEFAULT 'CANDIDATE',
+    created_at           TEXT NOT NULL,
+    metadata_json        TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS consolidation_candidates (
+    candidate_id         TEXT PRIMARY KEY,
+    source_event_ids_json TEXT NOT NULL DEFAULT '[]',
+    episode_id           TEXT NOT NULL DEFAULT '',
+    proposed_type        TEXT NOT NULL,
+    content_json         TEXT NOT NULL DEFAULT '{}',
+    signals_json         TEXT NOT NULL DEFAULT '{}',
+    utility              REAL NOT NULL DEFAULT 0,
+    decision             TEXT NOT NULL DEFAULT 'PENDING',
+    reason               TEXT NOT NULL DEFAULT '',
+    policy_version       TEXT NOT NULL DEFAULT 'v1',
+    created_at           TEXT NOT NULL,
+    reviewed_at          TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS conflicts (
+    conflict_id   TEXT PRIMARY KEY,
+    fact_a        TEXT NOT NULL,
+    fact_b        TEXT NOT NULL,
+    category      TEXT NOT NULL,
+    resolution    TEXT NOT NULL DEFAULT 'UNRESOLVED',
+    reason        TEXT NOT NULL DEFAULT '',
+    created_at    TEXT NOT NULL,
+    resolved_at   TEXT NOT NULL DEFAULT '',
+    metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS memory_lineage (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    parent_id    TEXT NOT NULL,
+    child_id     TEXT NOT NULL,
+    relation     TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    created_at   TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS memory_states (
+    memory_id      TEXT PRIMARY KEY,
+    memory_type    TEXT NOT NULL,
+    lifecycle_state TEXT NOT NULL,
+    scope          TEXT NOT NULL DEFAULT 'session',
+    owner_id       TEXT NOT NULL DEFAULT '',
+    version        INTEGER NOT NULL DEFAULT 1,
+    updated_at     TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS snapshots (
+    snapshot_id   TEXT PRIMARY KEY,
+    payload_json  TEXT NOT NULL,
+    checksum      TEXT NOT NULL,
+    policy_version TEXT NOT NULL DEFAULT 'v1',
+    created_at    TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    session_id   TEXT PRIMARY KEY,
+    user_id      TEXT NOT NULL DEFAULT '',
+    project_id   TEXT NOT NULL DEFAULT '',
+    tenant_id    TEXT NOT NULL DEFAULT 'default',
+    started_at   TEXT NOT NULL,
+    closed_at    TEXT NOT NULL DEFAULT '',
+    context_json TEXT NOT NULL DEFAULT '{}',
+    status       TEXT NOT NULL DEFAULT 'ACTIVE'
+);
+CREATE TABLE IF NOT EXISTS agents (
+    agent_id      TEXT PRIMARY KEY,
+    owner_id      TEXT NOT NULL DEFAULT '',
+    tenant_id     TEXT NOT NULL DEFAULT 'default',
+    permissions_json TEXT NOT NULL DEFAULT '{}',
+    scope_json    TEXT NOT NULL DEFAULT '[]',
+    created_at    TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS memory_access (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    memory_id  TEXT NOT NULL,
+    agent_id   TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    action     TEXT NOT NULL,
+    allowed    INTEGER NOT NULL,
+    reason     TEXT NOT NULL DEFAULT '',
+    timestamp  TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS audit_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type  TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    timestamp   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_mem_events_session ON memory_events(session_id);
+CREATE INDEX IF NOT EXISTS idx_mem_events_task ON memory_events(task_id);
+CREATE INDEX IF NOT EXISTS idx_mem_events_agent ON memory_events(agent_id);
+CREATE INDEX IF NOT EXISTS idx_mem_events_type ON memory_events(event_type);
+CREATE INDEX IF NOT EXISTS idx_episodes_session ON episodes(session_id);
+CREATE INDEX IF NOT EXISTS idx_facts_scope ON semantic_facts(scope);
+CREATE INDEX IF NOT EXISTS idx_facts_state ON semantic_facts(lifecycle_state);
+CREATE INDEX IF NOT EXISTS idx_facts_valid ON semantic_facts(valid_from, valid_until);
+CREATE INDEX IF NOT EXISTS idx_facts_subject ON semantic_facts(subject);
+CREATE INDEX IF NOT EXISTS idx_procedures_state ON procedures(lifecycle_state);
+CREATE INDEX IF NOT EXISTS idx_lineage_child ON memory_lineage(child_id);
+CREATE INDEX IF NOT EXISTS idx_access_memory ON memory_access(memory_id);
 CREATE TABLE IF NOT EXISTS kv_transfers (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     transfer_id   TEXT NOT NULL UNIQUE,

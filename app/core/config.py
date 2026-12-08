@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.3")
+    version: str = _env_str(("CMMU_VERSION",), "0.4")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -190,6 +190,72 @@ class Settings:
         ("CMMU_TRANSFORMERS_MODEL",), "sshleifer/tiny-gpt2"
     )
 
+    # --- v0.4 governed cognitive memory -----------------------------------
+    enable_episodic_memory: bool = _env_bool(
+        ("CMMU_ENABLE_EPISODIC_MEMORY", "ENABLE_EPISODIC_MEMORY"), True
+    )
+    enable_semantic_memory: bool = _env_bool(
+        ("CMMU_ENABLE_SEMANTIC_MEMORY", "ENABLE_SEMANTIC_MEMORY"), True
+    )
+    enable_procedural_memory: bool = _env_bool(
+        ("CMMU_ENABLE_PROCEDURAL_MEMORY", "ENABLE_PROCEDURAL_MEMORY"), True
+    )
+    enable_event_ledger: bool = _env_bool(
+        ("CMMU_ENABLE_EVENT_LEDGER", "ENABLE_EVENT_LEDGER"), True
+    )
+    enable_consolidation: bool = _env_bool(
+        ("CMMU_ENABLE_CONSOLIDATION", "ENABLE_CONSOLIDATION"), True
+    )
+    enable_memory_governance: bool = _env_bool(
+        ("CMMU_ENABLE_MEMORY_GOVERNANCE", "ENABLE_MEMORY_GOVERNANCE"), True
+    )
+    enable_conflict_resolution: bool = _env_bool(
+        ("CMMU_ENABLE_CONFLICT_RESOLUTION", "ENABLE_CONFLICT_RESOLUTION"), True
+    )
+    enable_selective_forgetting: bool = _env_bool(
+        ("CMMU_ENABLE_SELECTIVE_FORGETTING", "ENABLE_SELECTIVE_FORGETTING"), True
+    )
+    enable_memory_lineage: bool = _env_bool(
+        ("CMMU_ENABLE_MEMORY_LINEAGE", "ENABLE_MEMORY_LINEAGE"), True
+    )
+    enable_memory_snapshots: bool = _env_bool(
+        ("CMMU_ENABLE_MEMORY_SNAPSHOTS", "ENABLE_MEMORY_SNAPSHOTS"), True
+    )
+    enable_cross_session_memory: bool = _env_bool(
+        ("CMMU_ENABLE_CROSS_SESSION_MEMORY", "ENABLE_CROSS_SESSION_MEMORY"), True
+    )
+    enable_multi_agent_memory: bool = _env_bool(
+        ("CMMU_ENABLE_MULTI_AGENT_MEMORY", "ENABLE_MULTI_AGENT_MEMORY"), False
+    )
+    consolidation_mode: str = _env_str(
+        ("CMMU_CONSOLIDATION_MODE", "CONSOLIDATION_MODE"), "hybrid"
+    )
+    consolidation_on_task_completion: bool = _env_bool(
+        ("CMMU_CONSOLIDATION_ON_TASK_COMPLETION", "CONSOLIDATION_ON_TASK_COMPLETION"), True
+    )
+    consolidation_on_recurrence: bool = _env_bool(
+        ("CMMU_CONSOLIDATION_ON_RECURRENCE", "CONSOLIDATION_ON_RECURRENCE"), True
+    )
+    memory_require_provenance: bool = _env_bool(
+        ("CMMU_MEMORY_REQUIRE_PROVENANCE", "MEMORY_REQUIRE_PROVENANCE"), True
+    )
+    memory_require_approval_for_high_risk: bool = _env_bool(
+        ("CMMU_MEMORY_REQUIRE_APPROVAL_FOR_HIGH_RISK", "MEMORY_REQUIRE_APPROVAL_FOR_HIGH_RISK"),
+        True,
+    )
+    memory_default_scope: str = _env_str(
+        ("CMMU_MEMORY_DEFAULT_SCOPE", "MEMORY_DEFAULT_SCOPE"), "session"
+    )
+    memory_private_by_default: bool = _env_bool(
+        ("CMMU_MEMORY_PRIVATE_BY_DEFAULT", "MEMORY_PRIVATE_BY_DEFAULT"), True
+    )
+    memory_auto_delete_expired: bool = _env_bool(
+        ("CMMU_MEMORY_AUTO_DELETE_EXPIRED", "MEMORY_AUTO_DELETE_EXPIRED"), False
+    )
+    memory_rollback_enabled: bool = _env_bool(
+        ("CMMU_MEMORY_ROLLBACK_ENABLED", "MEMORY_ROLLBACK_ENABLED"), True
+    )
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -230,6 +296,17 @@ class Settings:
             raise ValueError("kv_gpu_cache_bytes must be positive when set")
         if self.kv_cache_retention_hours <= 0:
             raise ValueError("kv_cache_retention_hours must be positive")
+        if self.consolidation_mode not in {
+            "immediate", "deferred", "recurrence", "hybrid"
+        }:
+            raise ValueError(f"Invalid consolidation_mode: {self.consolidation_mode}")
+        if self.memory_default_scope == "session":
+            self.memory_default_scope = "private_session"
+        if self.memory_default_scope not in {
+            "private_session", "user_private", "project_shared", "agent_private",
+            "agent_group", "tenant_shared", "global_system",
+        }:
+            raise ValueError(f"Invalid memory_default_scope: {self.memory_default_scope}")
 
     @classmethod
     def from_env(cls) -> "Settings":

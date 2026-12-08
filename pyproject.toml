@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cognitive-mmu"
-version = "0.3.0"
-description = "Execution-aware KV cache virtualization for LLM inference"
+version = "0.4.0"
+description = "Governed long-term memory and cognitive state management for LLM agents"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",

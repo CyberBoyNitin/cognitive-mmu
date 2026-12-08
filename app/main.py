@@ -26,10 +26,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     memory = sub.add_parser("memory", help="Inspect or control memory")
     memory.add_argument(
-        "action", nargs="?", choices=["predict", "prefetch", "graph", "stats"],
-        help="Optional v0.2 action",
+        "action", nargs="?", choices=[
+            "predict", "prefetch", "graph", "stats", "events", "consolidate",
+            "candidates", "episodic", "semantic", "procedural", "conflicts",
+            "lineage", "snapshot", "rollback", "audit", "benchmark",
+        ],
+        help="Optional memory action",
     )
     memory.add_argument("value", nargs="?", help="Task text or page id for the action")
+
+    cognitive = sub.add_parser("cognitive", help="Inspect governed cognitive memory")
+    cognitive.add_argument("action", choices=["status", "memory-health"])
 
     bench = sub.add_parser("benchmark", help="Run synthetic benchmarks")
     bench.add_argument("--out", default=None, help="Output JSON path")
@@ -157,7 +164,61 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
             "context_allocation": manager.last_allocation_report,
         }, indent=2, ensure_ascii=False))
         return 0
+    controller = system.cognitive
+    if action == "events":
+        print(json.dumps(controller.events.query_events(limit=50), indent=2, ensure_ascii=False))
+        return 0
+    if action == "consolidate":
+        print(json.dumps(controller.consolidate_memory(value or controller.task_id), indent=2, ensure_ascii=False))
+        return 0
+    if action == "candidates":
+        print(json.dumps(controller.consolidation.candidates(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "episodic":
+        print(json.dumps(controller.episodic.list_episodes(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "semantic":
+        print(json.dumps(controller.semantic.list_facts(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "procedural":
+        print(json.dumps(controller.procedural.list_procedures(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "conflicts":
+        print(json.dumps(controller.conflict.get_conflict_history(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "lineage":
+        if not value:
+            print("usage: python -m app.main memory lineage MEMORY_ID", file=sys.stderr)
+            return 1
+        print(json.dumps(controller.lineage.get_lineage(value), indent=2, ensure_ascii=False))
+        return 0
+    if action == "snapshot":
+        print(json.dumps(controller.snapshots.create_snapshot("cli"), indent=2))
+        return 0
+    if action == "rollback":
+        if not value:
+            print("usage: python -m app.main memory rollback SNAPSHOT_ID", file=sys.stderr)
+            return 1
+        print(json.dumps({"restored": controller.snapshots.restore_snapshot(value)}, indent=2))
+        return 0
+    if action == "audit":
+        print(json.dumps(system.store.rows("audit_events", order="id DESC", limit=100), indent=2, ensure_ascii=False))
+        return 0
+    if action == "benchmark":
+        from .evaluation.memory_benchmark import run_all_memory_benchmarks
+
+        print(json.dumps(run_all_memory_benchmarks(system.settings, system.store), indent=2, ensure_ascii=False))
+        return 0
     return 1
+
+
+def cmd_cognitive(system: CognitiveMMUSystem, action: str) -> int:
+    controller = system.cognitive
+    if action == "status":
+        print(controller.format_status())
+        return 0
+    print(json.dumps(controller.get_memory_health(), indent=2, ensure_ascii=False))
+    return 0
 
 
 def cmd_kv(system: CognitiveMMUSystem, action: str, address: str | None, tier: str) -> int:
@@ -232,6 +293,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_memory(system, args.action, args.value)
         if args.command == "kv":
             return cmd_kv(system, args.action, args.address, args.tier)
+        if args.command == "cognitive":
+            return cmd_cognitive(system, args.action)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

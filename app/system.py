@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from .cognitive.controller import CognitiveMemoryController
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
 from .inference.attention_observer import AttentionObserver, HuggingFaceAttentionAdapter
@@ -15,7 +16,7 @@ from .inference.model_interface import ChatModel
 from .inference.openai_compatible import OpenAICompatibleModel
 from .kv.cache_manager import KVCacheManager
 from .memory.memory_manager import SemanticMemoryManager
-from .memory.page_store import PageStore
+from .memory_lifecycle.store import LifecycleStore
 from .memory.page_table import SemanticPageTable
 
 _ACTIVE_RE = re.compile(
@@ -75,8 +76,9 @@ class OfflineMockAgent:
 class CognitiveMMUSystem:
     settings: Settings
     tokenizer: Tokenizer
-    store: PageStore
+    store: LifecycleStore
     manager: SemanticMemoryManager
+    cognitive: CognitiveMemoryController
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
@@ -92,7 +94,7 @@ class CognitiveMMUSystem:
         settings = settings or Settings.from_env()
         settings.ensure_directories()
         tokenizer = Tokenizer(settings.tokenizer_backend, settings.tokenizer_model)
-        store = PageStore(settings.db_path)
+        store = LifecycleStore(settings.db_path)
         manager = SemanticMemoryManager(settings=settings, store=store, tokenizer=tokenizer)
         if model is None:
             if settings.model_name.lower() in {"mock", ""}:
@@ -114,16 +116,21 @@ class CognitiveMMUSystem:
         cache_runner = (
             CacheAwareRunner(kv, tokenizer, settings) if kv is not None else None
         )
+        cognitive = CognitiveMemoryController(
+            store, settings, semantic_manager=manager, kv_manager=kv
+        )
         inference = InferenceLoop(
             manager, model, settings,
             attention_observer=attention if settings.enable_attention_observer else None,
             cache_runner=cache_runner,
+            cognitive_controller=cognitive,
         )
         return cls(
             settings=settings,
             tokenizer=tokenizer,
             store=store,
             manager=manager,
+            cognitive=cognitive,
             model=model,
             inference=inference,
             attention=attention,
