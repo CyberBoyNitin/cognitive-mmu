@@ -42,9 +42,17 @@ class MemoryRetrievalResult:
 
 
 class MemoryRetrievalV3:
-    def __init__(self, store: LifecycleStore, settings: Settings | None = None) -> None:
+    def __init__(
+        self,
+        store: LifecycleStore,
+        settings: Settings | None = None,
+        hybrid: Any = None,
+        page_graph: Any = None,
+    ) -> None:
         self.store = store
         self.settings = settings or Settings()
+        self.hybrid = hybrid
+        self.page_graph = page_graph
         self.calls = 0
 
     def _score(self, query: str, text: str, row: dict[str, Any]) -> tuple[float, dict[str, float]]:
@@ -148,10 +156,57 @@ class MemoryRetrievalV3:
         return self.retrieve_semantic_facts(query, top_k=top_k)
 
     def retrieve_with_provenance(self, query: str, top_k: int = 8) -> list[dict[str, Any]]:
-        results = (
-            self.retrieve_semantic_facts(query, top_k)
-            + self.retrieve_episodes(query, top_k)
-            + self.retrieve_procedures(query, top_k)
-        )
-        results.sort(key=lambda r: (-r.score, r.memory_id))
-        return [r.to_dict() for r in results[:top_k]]
+        """RRF fusion over semantic/episodic/procedural/page signals.
+
+        Similarity never overrides provenance or scope: candidates are filtered
+        by the same visibility rules before fusion.
+        """
+        lists = [
+            self.retrieve_semantic_facts(query, top_k * 2),
+            self.retrieve_episodes(query, top_k * 2),
+            self.retrieve_procedures(query, top_k * 2),
+        ]
+        if self.hybrid is not None and self.settings.enable_hybrid_retrieval:
+            try:
+                pages = self.hybrid.hybrid_search(query, top_k=top_k * 2)
+            except Exception:
+                pages = []
+            page_results = []
+            for page in pages:
+                page_results.append(
+                    MemoryRetrievalResult(
+                        memory_id=page.page_id, memory_type="SEMANTIC_PAGE",
+                        content=page.descriptor, source_refs=[page.document_id],
+                        evidence_status="SOURCE_UNVERIFIED", validity={},
+                        scope="project_shared", reason=page.reason,
+                        ranking_signals=dict(page.signals), lifecycle_state="ACTIVE",
+                        score=page.score,
+                    )
+                )
+            lists.append(page_results)
+        fused: dict[str, tuple[float, MemoryRetrievalResult]] = {}
+        for results in lists:
+            for rank, result in enumerate(results):
+                if not self._visible({"lifecycle_state": result.lifecycle_state,
+                                      "scope": result.scope}, None, None):
+                    continue
+                contribution = 1.0 / (60 + rank + 1)
+                previous_score, best = fused.get(result.memory_id, (0.0, result))
+                signals = dict(best.ranking_signals)
+                entities = {t.lower() for t in _TOKEN_RE.findall(query)}
+                overlaps = entities & {t.lower() for t in _TOKEN_RE.findall(result.content)}
+                signals["entity"] = len(overlaps) / max(1, len(entities))
+                signals["temporal"] = 1.0 if (
+                    result.validity.get("valid_until") == ""
+                    or result.validity.get("valid_until", "9999") >= "2026"
+                ) else 0.5
+                if self.page_graph is not None:
+                    try:
+                        neighbors = self.page_graph.get_page_neighbors(result.memory_id)
+                        signals["graph"] = 1.0 if neighbors else 0.0
+                    except Exception:
+                        signals["graph"] = 0.0
+                result.ranking_signals = signals
+                fused[result.memory_id] = (previous_score + contribution, result)
+        ranked = sorted(fused.values(), key=lambda item: (-item[0], item[1].memory_id))
+        return [result.to_dict() for _, result in ranked[:top_k]]

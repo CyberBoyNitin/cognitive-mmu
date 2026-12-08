@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from ..core.exceptions import CognitiveMMUError, InvalidPageIdError, PageNotFoundError
@@ -482,6 +483,13 @@ async def conflicts(request: Request) -> dict[str, Any]:
     return {"conflicts": _cognitive(request).conflict.get_conflict_history()}
 
 
+@router.post("/memory/conflicts/resolve")
+async def resolve_conflict_alias(request: Request, body: ConflictResolveRequest) -> dict[str, Any]:
+    return _cognitive(request).resolve_conflict(
+        body.fact_a, body.fact_b, body.action, body.reason
+    )
+
+
 @router.post("/memory/conflicts/{conflict_id}/resolve")
 async def resolve_conflict(request: Request, conflict_id: str, body: ConflictResolveRequest) -> dict[str, Any]:
     return _cognitive(request).resolve_conflict(body.fact_a, body.fact_b, body.action, body.reason)
@@ -527,8 +535,15 @@ async def governance_audit(request: Request) -> dict[str, Any]:
     return {"audit": _system(request).store.rows("audit_events", order="id DESC", limit=200)}
 
 
+@router.get("/inspector", response_class=HTMLResponse)
+async def inspector() -> str:
+    from .inspector import INSPECTOR_HTML
+
+    return INSPECTOR_HTML
+
+
 def create_app(system: CognitiveMMUSystem) -> FastAPI:
-    app = FastAPI(title="Cognitive MMU v0.1", version="0.1.0")
+    app = FastAPI(title="Cognitive MMU v0.4", version="0.4.0")
     app.state.system = system
     app.include_router(router)
     return app

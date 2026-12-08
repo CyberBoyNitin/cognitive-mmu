@@ -39,6 +39,15 @@ Deletion propagates through the lineage graph to dependents and invalidates
 eligible execution-cache materializations; the payload is not retained in audit
 logs. Archival and deletion are distinct operations.
 
+## Inspector and retrieval fusion
+
+A local operator UI at `/inspector` exposes the ten required sections and calls
+only live endpoints (approve/reject, conflict resolution, lineage, snapshots).
+`MemoryRetrievalV3.retrieve_with_provenance()` applies RRF fusion over semantic
+facts, episodes, validated procedures and v0.2 hybrid page candidates, with
+entity, temporal, trust, graph and lifecycle signals. Provenance and scope
+filters run before fusion, so similarity never grants access.
+
 ## Boundaries
 
 No model fine-tuning, no human-like memory claim, no recurrence-only trust,

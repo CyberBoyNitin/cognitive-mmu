@@ -26,3 +26,11 @@ def test_cognitive_api_endpoints(system: CognitiveMMUSystem) -> None:
     assert client.get(f"/memory/sessions/{session['session_id']}").status_code == 200
     assert "audit" in client.get("/memory/governance/audit").json()
     assert "events" in client.get("/memory/consolidation/history").json()
+    inspector = client.get("/inspector")
+    assert inspector.status_code == 200
+    assert "Memory Inspector" in inspector.text
+    a = system.cognitive.semantic.create_fact("X", "uses", "A")
+    b = system.cognitive.semantic.create_fact("X", "uses", "B")
+    assert client.post("/memory/conflicts/resolve", json={
+        "fact_a": a.fact_id, "fact_b": b.fact_id, "action": "preserve"
+    }).status_code == 200

@@ -31,6 +31,9 @@ def test_retrieval_respects_evidence_scope_and_lifecycle(tmp_path) -> None:
     assert all("ranking_signals" in r and "reason" in r for r in results)
     controller.forget_memory(weak.fact_id, "delete")
     assert not any(r["memory_id"] == weak.fact_id for r in controller.retrieve_memory("MySQL"))
+    fused = controller.retrieval.retrieve_with_provenance("PostgreSQL")
+    assert fused and all("ranking_signals" in r for r in fused)
+    assert any("entity" in r["ranking_signals"] for r in fused)
     store.close()
 
 

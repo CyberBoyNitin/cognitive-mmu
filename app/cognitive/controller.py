@@ -54,7 +54,11 @@ class CognitiveMemoryController:
         self.conflict = ConflictResolution(store, self.semantic, self.settings)
         self.lineage = MemoryLineage(store, self.settings)
         self.forgetting = SelectiveForgetting(store, self.settings)
-        self.retrieval = MemoryRetrievalV3(store, self.settings)
+        self.retrieval = MemoryRetrievalV3(
+            store, self.settings,
+            hybrid=getattr(semantic_manager, "hybrid", None),
+            page_graph=getattr(semantic_manager, "page_graph", None),
+        )
         self.sessions = SessionManager(store, self.events, self.episodic, self.settings)
         self.agents = AgentMemory(store, self.settings, self.governance)
         self.snapshots = MemorySnapshots(store, self.settings)

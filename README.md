@@ -33,6 +33,9 @@ python -m app.main memory audit
 python -m app.main memory benchmark
 ```
 
+A local operator memory inspector is served at **`/inspector`** with all ten
+required sections; every control calls a live endpoint.
+
 New API groups: `/cognitive/events|state|health`, `/memory/consolidate`,
 `/memory/consolidation/*`, `/memory/episodic|semantic|procedural`,
 `/memory/validate|approve|reject|forget|archive|restore`, `/memory/conflicts`,
