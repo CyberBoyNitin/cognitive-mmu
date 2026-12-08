@@ -189,6 +189,9 @@ class Settings:
     transformers_model: str = _env_str(
         ("CMMU_TRANSFORMERS_MODEL",), "sshleifer/tiny-gpt2"
     )
+    consolidation_model: str = _env_str(
+        ("CMMU_CONSOLIDATION_MODEL",), "google/flan-t5-small"
+    )
 
     # --- v0.4 governed cognitive memory -----------------------------------
     enable_episodic_memory: bool = _env_bool(
@@ -255,6 +258,15 @@ class Settings:
     memory_rollback_enabled: bool = _env_bool(
         ("CMMU_MEMORY_ROLLBACK_ENABLED", "MEMORY_ROLLBACK_ENABLED"), True
     )
+    enable_llm_consolidation: bool = _env_bool(
+        ("CMMU_ENABLE_LLM_CONSOLIDATION", "ENABLE_LLM_CONSOLIDATION"), True
+    )
+    use_public_benchmarks: bool = _env_bool(
+        ("CMMU_USE_PUBLIC_BENCHMARKS", "USE_PUBLIC_BENCHMARKS"), True
+    )
+    public_dataset_examples: int = _env_int(
+        ("CMMU_PUBLIC_DATASET_EXAMPLES", "PUBLIC_DATASET_EXAMPLES"), 5
+    )
 
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
@@ -300,6 +312,8 @@ class Settings:
             "immediate", "deferred", "recurrence", "hybrid"
         }:
             raise ValueError(f"Invalid consolidation_mode: {self.consolidation_mode}")
+        if self.public_dataset_examples <= 0:
+            raise ValueError("public_dataset_examples must be positive")
         if self.memory_default_scope == "session":
             self.memory_default_scope = "private_session"
         if self.memory_default_scope not in {

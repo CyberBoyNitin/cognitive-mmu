@@ -14,6 +14,7 @@ from ..memory_lifecycle.episodic_memory import EpisodicMemory
 from ..memory_lifecycle.event_store import EventStore
 from ..memory_lifecycle.forgetting import SelectiveForgetting
 from ..memory_lifecycle.governance import GovernanceEngine
+from ..memory_lifecycle.llm_proposer import LLMConsolidationProposer
 from ..memory_lifecycle.memory_lineage import MemoryLineage
 from ..memory_lifecycle.policy_optimizer import PolicyOptimizer
 from ..memory_lifecycle.promotion import PromotionController
@@ -62,9 +63,13 @@ class CognitiveMemoryController:
         self.sessions = SessionManager(store, self.events, self.episodic, self.settings)
         self.agents = AgentMemory(store, self.settings, self.governance)
         self.snapshots = MemorySnapshots(store, self.settings)
+        self.proposer = (
+            LLMConsolidationProposer(self.settings)
+            if self.settings.enable_llm_consolidation else None
+        )
         self.consolidation = MemoryConsolidationEngine(
             store, self.settings, self.policy, self.governance, self.promotion,
-            self.semantic, self.procedural, self.episodic,
+            self.semantic, self.procedural, self.episodic, self.proposer,
         )
 
     def bind_session(self, session_id: str, task_id: str = "", agent_id: str = "agent") -> None:

@@ -44,7 +44,7 @@ def test_memory_benchmarks_are_measured_and_serializable() -> None:
     assert names == {
         "A_longmem", "B_locomo", "C_memoryagentbench", "D_consolidation_quality",
         "E_contradiction", "F_poisoning", "G_selective_forgetting",
-        "H_procedural_learning", "I_consolidation_cost",
+        "H_procedural_learning", "I_consolidation_cost", "J_llm_consolidation",
     }
     poisoning = next(s for s in result["scenarios"] if s["scenario"] == "F_poisoning")
     assert poisoning["trusted_facts"] == 0
@@ -54,4 +54,11 @@ def test_memory_benchmarks_are_measured_and_serializable() -> None:
     assert forgetting["hidden_index_results"] == 0
     cost = next(s for s in result["scenarios"] if s["scenario"] == "I_consolidation_cost")
     assert len(cost["modes"]) == 5
+    llm = next(s for s in result["scenarios"] if s["scenario"] == "J_llm_consolidation")
+    assert llm["proposer_available"] is True
+    assert llm["llm_proposals"] >= 1
+    assert llm["prompt_tokens"] > 0
+    for public in ("A_longmem", "B_locomo", "C_memoryagentbench"):
+        row = next(s for s in result["scenarios"] if s["scenario"] == public)
+        assert row.get("dataset") not in {None, "synthetic_fallback"}
     assert "report_markdown" in result

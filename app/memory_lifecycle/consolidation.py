@@ -31,6 +31,7 @@ class MemoryConsolidationEngine:
         semantic: SemanticMemoryV2 | None = None,
         procedural: ProceduralMemory | None = None,
         episodic: EpisodicMemory | None = None,
+        proposer: Any = None,
     ) -> None:
         self.store = store
         self.settings = settings or Settings()
@@ -40,8 +41,10 @@ class MemoryConsolidationEngine:
         self.semantic = semantic or SemanticMemoryV2(store, self.settings)
         self.procedural = procedural or ProceduralMemory(store, self.settings)
         self.episodic = episodic or EpisodicMemory(store, self.settings)
+        self.proposer = proposer
         self.stats: dict[str, int] = {
             "triggered": 0, "candidates": 0, "approved": 0, "rejected": 0,
+            "llm_proposals": 0, "llm_prompt_tokens": 0, "llm_completion_tokens": 0,
         }
 
     def _recurrence(self, episodes: list[dict[str, Any]]) -> float:
@@ -133,6 +136,23 @@ class MemoryConsolidationEngine:
                             },
                             "source_refs": episode.get("event_ids", []),
                             "source_type": "MODEL_INFERRED",
+                        }
+                    )
+            if (
+                self.proposer is not None
+                and trigger in {"explicit", "explicit_llm", "scheduled", "recurrence"}
+            ):
+                proposal = self.proposer.propose(episode)
+                if proposal is not None:
+                    self.stats["llm_proposals"] += 1
+                    self.stats["llm_prompt_tokens"] += proposal.prompt_tokens
+                    self.stats["llm_completion_tokens"] += proposal.completion_tokens
+                    candidates.append(
+                        {
+                            "proposed_type": proposal.proposed_type,
+                            "content": proposal.content,
+                            "source_refs": proposal.source_refs,
+                            "source_type": proposal.source_type,
                         }
                     )
             for candidate in candidates:

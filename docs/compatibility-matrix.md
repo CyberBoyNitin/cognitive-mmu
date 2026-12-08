@@ -2,8 +2,10 @@
 
 Environment used for this build: Python 3.14, PyTorch 2.14.0+cpu,
 Transformers 5.26.0, CPU-only (`torch.cuda.is_available() == False`).
-vLLM and LMCache were not installed; their adapters perform capability
-detection only and report `unavailable`.
+vLLM and LMCache installation was attempted with
+`pip install --only-binary=:all: vllm lmcache`; no binary wheels exist for this
+Windows/Python 3.14 host, so their adapters perform capability detection only
+and report `unavailable`. This is a platform limitation, not a missing adapter.
 
 | Runtime / model | Prefill | In-process cache reuse | CPU offload (supported API) | NVMe offload | Export/import | Notes |
 |---|---|---|---|---|---|---|

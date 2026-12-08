@@ -42,15 +42,17 @@ New API groups: `/cognitive/events|state|health`, `/memory/consolidate`,
 `/memory/lineage/{id}`, `/memory/snapshots`, `/memory/sessions`,
 `/memory/governance/audit`. All v0.1–v0.3 endpoints remain.
 
-Measured v0.4 benchmarks (`python -m app.main memory benchmark`): A–I cover
-long-session recall, multi-session dialogue, test-time learning, consolidation
+Measured v0.4 benchmarks (`python -m app.main memory benchmark`): A–J load real
+public datasets (LongMemEval-S, LoCoMo, MemoryAgentBench) and add a real
+local LLM consolidation proposer (`google/flan-t5-small`) whose output remains
+an untrusted proposal subject to all governance gates. Scenarios cover
+cross-session recall, dialogue memory, test-time learning, consolidation
 quality, contradiction handling, poisoning resistance, selective forgetting,
-procedural validation and consolidation cost. The poisoning scenario detected
-instruction-like text and repetition anomalies, rejected all malicious
-candidates, produced zero trusted facts and denied unauthorized sharing.
-Deletion propagated to dependents with no hidden-index results. These are
-deterministic synthetic histories — not real-LMN evaluation — and no model
-weights are modified.
+procedural validation, consolidation cost and measured LLM proposal tokens.
+The suite records dataset sources, URLs and licenses. No model weights are
+modified. GPU/vLLM/LMCache hardware paths remain unavailable on this host and
+are reported as capability-detection-only rather than measured (install
+attempted; no binary wheels exist for Windows/Python 3.14).
 
 ---
 

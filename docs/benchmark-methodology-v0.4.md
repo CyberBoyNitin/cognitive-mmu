@@ -14,10 +14,14 @@ temporary LifecycleStores per scenario and measures real controller state.
 | G Selective forgetting | deletion, dependent propagation, hidden-index results, audit payload minimization |
 | H Procedural learning | validation gate, reference availability, unsafe automation blocking |
 | I Consolidation cost | candidates, approvals, latency and fact counts across five policies |
+| J LLM consolidation | real local instruction-model proposals, prompt/completion tokens and governance outcome |
 
-Results are JSON with a markdown summary. The suite does not download public
-benchmark datasets (LongMemEval/LoCoMo/MemoryAgentBench) in this environment;
-the scenarios are synthetic analogues with known structure. No real LLM
-consolidation is invoked — consolidation is deterministic policy evaluation.
-Report task accuracy separately from memory efficiency; do not claim
-human-like memory or perfect poison resistance.
+A/B/C now load real upstream files from HuggingFace (`longmemeval_s_cleaned`,
+`Aman279/Locomo`, `MemoryAgentBench/Accurate_Retrieval`) and record dataset
+repo, URL and license in the report. Only small deterministic subsets are used.
+J uses a real local instruction model (`google/flan-t5-small`) to generate
+untrusted consolidation proposals with measured prompt/completion tokens;
+governance gates still decide approval. All other consolidation remains
+deterministic policy evaluation. Public dataset licenses and citations must be
+honored by downstream users. Report task accuracy separately from memory
+efficiency; do not claim human-like memory or perfect poison resistance.

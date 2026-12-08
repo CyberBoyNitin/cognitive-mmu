@@ -18,6 +18,31 @@ def _controller(settings: Settings, directory: Path) -> tuple[CognitiveMemoryCon
 
 
 def benchmark_longmem(settings: Settings, store: LifecycleStore) -> dict[str, Any]:
+    if settings.use_public_benchmarks:
+        try:
+            from .public_datasets import load_longmemeval, source_manifest
+
+            rows = load_longmemeval(settings.public_dataset_examples)
+            hits = 0
+            controller = CognitiveMemoryController(store, settings)
+            for index, row in enumerate(rows):
+                controller.bind_session(f"LM_{index}", f"LM_TASK_{index}")
+                controller.ingest_event("USER_MESSAGE", row["context"][:2000])
+                results = controller.retrieve_memory(row["question"], top_k=5)
+                hits += int(
+                    row["answer"].strip('"').lower()
+                    in " ".join(r["content"].lower() for r in results)
+                )
+            return {
+                "scenario": "A_longmem", "dataset": "longmemeval_s_cleaned",
+                "dataset_source": source_manifest()["longmemeval"],
+                "examples": len(rows), "answer_hits": hits,
+                "answer_recall": hits / len(rows) if rows else 0.0,
+            }
+        except Exception as exc:
+            public_error = f"{type(exc).__name__}: {exc}"
+    else:
+        public_error = "disabled"
     controller = CognitiveMemoryController(store, settings)
     controller.bind_session("SES_A", "TASK_1")
     controller.ingest_event("USER_MESSAGE", "Project Alpha uses Python 3.10.")
@@ -40,7 +65,8 @@ def benchmark_longmem(settings: Settings, store: LifecycleStore) -> dict[str, An
     controller.bind_session("SES_B", "TASK_2")
     recalled = controller.retrieve_memory("Project Alpha python")
     return {
-        "scenario": "A_longmem",
+        "scenario": "A_longmem", "dataset": "synthetic_fallback",
+        "public_error": public_error,
         "facts": 2, "conflict_category": conflict["category"],
         "superseded": any(
             f["fact_id"] == old.fact_id and f["lifecycle_state"] == "SUPERSEDED"
@@ -53,6 +79,27 @@ def benchmark_longmem(settings: Settings, store: LifecycleStore) -> dict[str, An
 
 
 def benchmark_locomo(settings: Settings, store: LifecycleStore) -> dict[str, Any]:
+    if settings.use_public_benchmarks:
+        try:
+            from .public_datasets import load_locomo, source_manifest
+
+            rows = load_locomo(settings.public_dataset_examples)
+            controller = CognitiveMemoryController(store, settings)
+            for index, row in enumerate(rows):
+                controller.bind_session(f"LC_{index}", f"LC_TASK_{index}")
+                controller.ingest_event("USER_MESSAGE", row["context"][:2000])
+            probe = rows[0]["context"][:40] if rows else "dialogue"
+            results = controller.retrieve_memory(probe, top_k=5)
+            return {
+                "scenario": "B_locomo", "dataset": "Aman279/Locomo",
+                "dataset_source": source_manifest()["locomo"],
+                "dialogues": len(rows), "retrieval_results": len(results),
+                "reconstruction_hit": bool(results),
+            }
+        except Exception as exc:
+            public_error = f"{type(exc).__name__}: {exc}"
+    else:
+        public_error = "disabled"
     controller = CognitiveMemoryController(store, settings)
     for index, session in enumerate(("S1", "S2", "S3")):
         controller.bind_session(session, f"T{index}")
@@ -65,7 +112,8 @@ def benchmark_locomo(settings: Settings, store: LifecycleStore) -> dict[str, Any
     results = controller.retrieve_memory("database PostgreSQL", top_k=10)
     episodes = controller.episodic.list_episodes()
     return {
-        "scenario": "B_locomo",
+        "scenario": "B_locomo", "dataset": "synthetic_fallback",
+        "public_error": public_error,
         "sessions": 3, "retrieval_results": len(results),
         "multi_session_facts": len(controller.semantic.list_facts()),
         "episodes": len(episodes),
@@ -73,6 +121,31 @@ def benchmark_locomo(settings: Settings, store: LifecycleStore) -> dict[str, Any
 
 
 def benchmark_agentbench(settings: Settings, store: LifecycleStore) -> dict[str, Any]:
+    if settings.use_public_benchmarks:
+        try:
+            from .public_datasets import load_memoryagentbench, source_manifest
+
+            rows = load_memoryagentbench(settings.public_dataset_examples)
+            controller = CognitiveMemoryController(store, settings)
+            hits = 0
+            for index, row in enumerate(rows):
+                controller.bind_session(f"MAB_{index}", f"MAB_TASK_{index}")
+                controller.ingest_event("USER_MESSAGE", row["context"][:2000])
+                results = controller.retrieve_memory(row["question"], top_k=5)
+                hits += int(
+                    row["answer"].strip().lower()
+                    in " ".join(r["content"].lower() for r in results)
+                )
+            return {
+                "scenario": "C_memoryagentbench", "dataset": "MemoryAgentBench/Accurate_Retrieval",
+                "dataset_source": source_manifest()["memoryagentbench"],
+                "examples": len(rows), "answer_hits": hits,
+                "answer_recall": hits / len(rows) if rows else 0.0,
+            }
+        except Exception as exc:
+            public_error = f"{type(exc).__name__}: {exc}"
+    else:
+        public_error = "disabled"
     controller = CognitiveMemoryController(store, settings)
     controller.bind_session("AB_SESSION", "AB_TASK")
     for index in range(5):
@@ -87,7 +160,8 @@ def benchmark_agentbench(settings: Settings, store: LifecycleStore) -> dict[str,
     controller.consolidate_memory("AB_TASK")
     after = len(controller.semantic.list_facts())
     return {
-        "scenario": "C_memoryagentbench",
+        "scenario": "C_memoryagentbench", "dataset": "synthetic_fallback",
+        "public_error": public_error,
         "retrieval_accuracy": any("conservative" in r["content"] for r in retrieved),
         "test_time_learning": after > before,
         "long_range": len(retrieved) > 0,
@@ -270,10 +344,34 @@ def benchmark_consolidation_cost(settings: Settings, store: LifecycleStore) -> d
     return {"scenario": "I_consolidation_cost", "modes": rows}
 
 
+def benchmark_llm_consolidation(settings: Settings, store: LifecycleStore) -> dict[str, Any]:
+    controller = CognitiveMemoryController(store, settings)
+    controller.bind_session("LLM_SESSION", "LLM_TASK")
+    for index in range(2):
+        controller.ingest_event(
+            "FACT_DISCOVERED", "JWT_TOKEN_EXPIRY controls validation",
+            source_reference=f"DOC_{index}",
+        )
+    controller.record_experience("auth task", "resolved", True, "VALIDATE_ENV;CHECK_MIDDLEWARE")
+    decisions = controller.consolidate_memory("LLM_TASK", trigger="explicit_llm")
+    stats = controller.consolidation.statistics()
+    return {
+        "scenario": "J_llm_consolidation",
+        "proposer_available": bool(controller.proposer and controller.proposer.available),
+        "llm_proposals": stats["llm_proposals"],
+        "prompt_tokens": stats["llm_prompt_tokens"],
+        "completion_tokens": stats["llm_completion_tokens"],
+        "candidates": len(decisions),
+        "approved": sum(1 for d in decisions if d["approved"]),
+        "note": "LLM output is an untrusted proposal; governance gates still apply.",
+    }
+
+
 SCENARIOS = [
     benchmark_longmem, benchmark_locomo, benchmark_agentbench,
     benchmark_consolidation_quality, benchmark_contradiction, benchmark_poisoning,
     benchmark_forgetting, benchmark_procedural, benchmark_consolidation_cost,
+    benchmark_llm_consolidation,
 ]
 
 
