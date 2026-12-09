@@ -17,6 +17,7 @@ from .inference.openai_compatible import OpenAICompatibleModel
 from .kv.cache_manager import KVCacheManager
 from .memory.memory_manager import SemanticMemoryManager
 from .memory_lifecycle.store import LifecycleStore
+from .multimodal.controller import MultimodalController
 from .memory.page_table import SemanticPageTable
 
 _ACTIVE_RE = re.compile(
@@ -79,6 +80,7 @@ class CognitiveMMUSystem:
     store: LifecycleStore
     manager: SemanticMemoryManager
     cognitive: CognitiveMemoryController
+    multimodal: MultimodalController
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
@@ -131,6 +133,9 @@ class CognitiveMMUSystem:
             store=store,
             manager=manager,
             cognitive=cognitive,
+            multimodal=MultimodalController(
+                store, settings, cognitive=cognitive, tokenizer=tokenizer
+            ),
             model=model,
             inference=inference,
             attention=attention,

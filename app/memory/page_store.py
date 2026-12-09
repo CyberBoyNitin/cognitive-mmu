@@ -141,6 +141,95 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V6_SCHEMA = """
+CREATE TABLE IF NOT EXISTS media_assets (
+    asset_id             TEXT PRIMARY KEY,
+    tenant_id            TEXT NOT NULL DEFAULT 'default',
+    session_id           TEXT NOT NULL DEFAULT '',
+    source_type          TEXT NOT NULL,
+    media_type           TEXT NOT NULL,
+    mime_type            TEXT NOT NULL DEFAULT '',
+    file_size            INTEGER NOT NULL DEFAULT 0,
+    checksum             TEXT NOT NULL,
+    storage_location     TEXT NOT NULL,
+    original_filename    TEXT NOT NULL DEFAULT '',
+    created_at           TEXT NOT NULL,
+    captured_at          TEXT NOT NULL DEFAULT '',
+    ingestion_status     TEXT NOT NULL DEFAULT 'REGISTERED',
+    retention_policy     TEXT NOT NULL DEFAULT 'inherit',
+    access_permissions_json TEXT NOT NULL DEFAULT '{}',
+    metadata_json        TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS evidence_units (
+    evidence_id       TEXT PRIMARY KEY,
+    asset_id          TEXT NOT NULL,
+    modality          TEXT NOT NULL,
+    representation_type TEXT NOT NULL,
+    source_hash       TEXT NOT NULL DEFAULT '',
+    parent_evidence_id TEXT NOT NULL DEFAULT '',
+    session_id        TEXT NOT NULL DEFAULT '',
+    task_id           TEXT NOT NULL DEFAULT '',
+    agent_id          TEXT NOT NULL DEFAULT '',
+    tenant_id         TEXT NOT NULL DEFAULT 'default',
+    source_reference  TEXT NOT NULL DEFAULT '',
+    source_location   TEXT NOT NULL DEFAULT '',
+    timestamp_start   REAL NOT NULL DEFAULT -1,
+    timestamp_end     REAL NOT NULL DEFAULT -1,
+    document_page     INTEGER NOT NULL DEFAULT -1,
+    bounding_box_json TEXT NOT NULL DEFAULT '{}',
+    sequence_index    INTEGER NOT NULL DEFAULT 0,
+    content_reference TEXT NOT NULL DEFAULT '',
+    embedding_reference TEXT NOT NULL DEFAULT '',
+    encoder_fingerprint TEXT NOT NULL DEFAULT '',
+    extraction_method TEXT NOT NULL DEFAULT '',
+    extraction_status TEXT NOT NULL DEFAULT 'PENDING',
+    evidence_quality  REAL NOT NULL DEFAULT 0,
+    provenance_json   TEXT NOT NULL DEFAULT '{}',
+    access_scope      TEXT NOT NULL DEFAULT 'session',
+    created_at        TEXT NOT NULL,
+    version           INTEGER NOT NULL DEFAULT 1,
+    metadata_json     TEXT NOT NULL DEFAULT '{}',
+    modality_fields_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS cross_modal_relationships (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_node       TEXT NOT NULL,
+    target_node       TEXT NOT NULL,
+    relation_type     TEXT NOT NULL,
+    evidence_refs_json TEXT NOT NULL DEFAULT '[]',
+    origin            TEXT NOT NULL DEFAULT '',
+    confidence        REAL NOT NULL DEFAULT 0,
+    verification_state TEXT NOT NULL DEFAULT 'UNVERIFIED',
+    created_at        TEXT NOT NULL,
+    metadata_json     TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS multimodal_embeddings (
+    embedding_id        TEXT PRIMARY KEY,
+    evidence_id         TEXT NOT NULL,
+    modality            TEXT NOT NULL,
+    encoder_id          TEXT NOT NULL,
+    encoder_version     TEXT NOT NULL,
+    dimension           INTEGER NOT NULL,
+    normalization       TEXT NOT NULL DEFAULT 'l2',
+    similarity_metric   TEXT NOT NULL DEFAULT 'cosine',
+    vector_json         TEXT NOT NULL DEFAULT '[]',
+    shared_space        INTEGER NOT NULL DEFAULT 0,
+    created_at          TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS multimodal_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type  TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    timestamp   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_assets_tenant ON media_assets(tenant_id);
+CREATE INDEX IF NOT EXISTS idx_assets_session ON media_assets(session_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_asset ON evidence_units(asset_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_modality ON evidence_units(modality);
+CREATE INDEX IF NOT EXISTS idx_evidence_time ON evidence_units(timestamp_start, timestamp_end);
+CREATE INDEX IF NOT EXISTS idx_cm_source ON cross_modal_relationships(source_node);
+CREATE INDEX IF NOT EXISTS idx_cm_target ON cross_modal_relationships(target_node);
+"""
 _V3_SCHEMA = """
 CREATE TABLE IF NOT EXISTS kv_cache_objects (
     cache_address   TEXT PRIMARY KEY,
@@ -377,7 +466,8 @@ class PageStore:
         self._conn.row_factory = sqlite3.Row
         with self._lock:
             self._conn.executescript(
-                _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA + _V3_SCHEMA
+                _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
+                + _V3_SCHEMA + _V6_SCHEMA
             )
             self._conn.commit()
 

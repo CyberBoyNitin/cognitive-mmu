@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.4")
+    version: str = _env_str(("CMMU_VERSION",), "0.6")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -268,6 +268,69 @@ class Settings:
         ("CMMU_PUBLIC_DATASET_EXAMPLES", "PUBLIC_DATASET_EXAMPLES"), 5
     )
 
+    # --- v0.6 multimodal temporal memory ----------------------------------
+    enable_multimodal_memory: bool = _env_bool(
+        ("CMMU_ENABLE_MULTIMODAL_MEMORY", "ENABLE_MULTIMODAL_MEMORY"), True
+    )
+    enable_image_memory: bool = _env_bool(
+        ("CMMU_ENABLE_IMAGE_MEMORY", "ENABLE_IMAGE_MEMORY"), True
+    )
+    enable_audio_memory: bool = _env_bool(
+        ("CMMU_ENABLE_AUDIO_MEMORY", "ENABLE_AUDIO_MEMORY"), True
+    )
+    enable_video_memory: bool = _env_bool(
+        ("CMMU_ENABLE_VIDEO_MEMORY", "ENABLE_VIDEO_MEMORY"), True
+    )
+    enable_document_memory: bool = _env_bool(
+        ("CMMU_ENABLE_DOCUMENT_MEMORY", "ENABLE_DOCUMENT_MEMORY"), True
+    )
+    enable_structured_memory: bool = _env_bool(
+        ("CMMU_ENABLE_STRUCTURED_MEMORY", "ENABLE_STRUCTURED_MEMORY"), True
+    )
+    enable_cross_modal_graph: bool = _env_bool(
+        ("CMMU_ENABLE_CROSS_MODAL_GRAPH", "ENABLE_CROSS_MODAL_GRAPH"), True
+    )
+    enable_temporal_memory: bool = _env_bool(
+        ("CMMU_ENABLE_TEMPORAL_MEMORY", "ENABLE_TEMPORAL_MEMORY"), True
+    )
+    enable_evidence_fusion: bool = _env_bool(
+        ("CMMU_ENABLE_EVIDENCE_FUSION", "ENABLE_EVIDENCE_FUSION"), True
+    )
+    enable_image_embeddings: bool = _env_bool(
+        ("CMMU_ENABLE_IMAGE_EMBEDDINGS", "ENABLE_IMAGE_EMBEDDINGS"), True
+    )
+    enable_audio_embeddings: bool = _env_bool(
+        ("CMMU_ENABLE_AUDIO_EMBEDDINGS", "ENABLE_AUDIO_EMBEDDINGS"), True
+    )
+    enable_video_embeddings: bool = _env_bool(
+        ("CMMU_ENABLE_VIDEO_EMBEDDINGS", "ENABLE_VIDEO_EMBEDDINGS"), True
+    )
+    enable_ocr: bool = _env_bool(("CMMU_ENABLE_OCR", "ENABLE_OCR"), True)
+    enable_audio_transcription: bool = _env_bool(
+        ("CMMU_ENABLE_AUDIO_TRANSCRIPTION", "ENABLE_AUDIO_TRANSCRIPTION"), True
+    )
+    enable_video_frame_extraction: bool = _env_bool(
+        ("CMMU_ENABLE_VIDEO_FRAME_EXTRACTION", "ENABLE_VIDEO_FRAME_EXTRACTION"), True
+    )
+    enable_multimodal_prefetch: bool = _env_bool(
+        ("CMMU_ENABLE_MULTIMODAL_PREFETCH", "ENABLE_MULTIMODAL_PREFETCH"), True
+    )
+    max_image_size_mb: int = _env_int(("CMMU_MAX_IMAGE_SIZE_MB", "MAX_IMAGE_SIZE_MB"), 20)
+    max_audio_size_mb: int = _env_int(("CMMU_MAX_AUDIO_SIZE_MB", "MAX_AUDIO_SIZE_MB"), 100)
+    max_video_size_mb: int = _env_int(("CMMU_MAX_VIDEO_SIZE_MB", "MAX_VIDEO_SIZE_MB"), 500)
+    max_video_frames_per_ingest: int = _env_int(("CMMU_MAX_VIDEO_FRAMES_PER_INGEST",), 16)
+    max_audio_segment_seconds: int = _env_int(("CMMU_MAX_AUDIO_SEGMENT_SECONDS",), 30)
+    media_storage_quota_gb: int = _env_int(("CMMU_MEDIA_STORAGE_QUOTA_GB",), 5)
+    media_default_retention_policy: str = _env_str(
+        ("CMMU_MEDIA_DEFAULT_RETENTION_POLICY", "MEDIA_DEFAULT_RETENTION_POLICY"), "inherit"
+    )
+    multimodal_retrieval_mode: str = _env_str(
+        ("CMMU_MULTIMODAL_RETRIEVAL_MODE", "MULTIMODAL_RETRIEVAL_MODE"), "hybrid"
+    )
+    media_storage_path: Path = Path(
+        _env_str(("CMMU_MEDIA_STORAGE_PATH",), str(_ROOT / "data" / "media"))
+    )
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -314,6 +377,17 @@ class Settings:
             raise ValueError(f"Invalid consolidation_mode: {self.consolidation_mode}")
         if self.public_dataset_examples <= 0:
             raise ValueError("public_dataset_examples must be positive")
+        for name in (
+            "max_image_size_mb", "max_audio_size_mb", "max_video_size_mb",
+            "max_video_frames_per_ingest", "max_audio_segment_seconds",
+            "media_storage_quota_gb",
+        ):
+            if getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be positive")
+        if self.multimodal_retrieval_mode not in {"hybrid", "lexical", "vector"}:
+            raise ValueError(f"Invalid multimodal_retrieval_mode: {self.multimodal_retrieval_mode}")
+        if self.media_default_retention_policy not in {"inherit", "session", "short", "long"}:
+            raise ValueError("Invalid media_default_retention_policy")
         if self.memory_default_scope == "session":
             self.memory_default_scope = "private_session"
         if self.memory_default_scope not in {

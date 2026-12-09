@@ -535,6 +535,135 @@ async def governance_audit(request: Request) -> dict[str, Any]:
     return {"audit": _system(request).store.rows("audit_events", order="id DESC", limit=200)}
 
 
+# --- v0.6 multimodal endpoints -------------------------------------------
+def _multimodal(request: Request):
+    controller = getattr(_system(request), "multimodal", None)
+    if controller is None:
+        raise HTTPException(status_code=404, detail="Multimodal memory unavailable")
+    return controller
+
+
+def _public_asset(asset: dict[str, Any]) -> dict[str, Any]:
+    data = dict(asset)
+    data.pop("storage_location", None)
+    return data
+
+
+class MultimodalSearchRequest(BaseModel):
+    query: str = Field(min_length=1)
+    top_k: int = Field(default=8, ge=1, le=50)
+
+
+@router.post("/multimodal/ingest")
+async def multimodal_ingest(
+    request: Request,
+    file: UploadFile = File(...),
+    media_type: str | None = None,
+    duration_hint: float | None = None,
+    audio_asset_id: str = "",
+) -> dict[str, Any]:
+    controller = _multimodal(request)
+    data = await file.read()
+    try:
+        result = controller.ingest(
+            data, file.filename or "upload", media_type=media_type,
+            duration_hint=duration_hint, audio_asset_id=audio_asset_id,
+        )
+    except CognitiveMMUError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {
+        "asset": _public_asset(result["asset"]),
+        "evidence_units": result["evidence_units"],
+    }
+
+
+@router.get("/multimodal/assets")
+async def multimodal_assets(request: Request, limit: int = 100) -> dict[str, Any]:
+    return {
+        "assets": [
+            _public_asset(a) for a in _multimodal(request).assets.list_assets(limit=limit)
+        ]
+    }
+
+
+@router.get("/multimodal/assets/{asset_id}")
+async def multimodal_asset(asset_id: str, request: Request) -> dict[str, Any]:
+    asset = _multimodal(request).assets.get_asset(asset_id)
+    if asset is None:
+        raise HTTPException(status_code=404, detail=f"Unknown asset: {asset_id}")
+    return _public_asset(asset.to_dict())
+
+
+@router.delete("/multimodal/assets/{asset_id}")
+async def multimodal_delete_asset(asset_id: str, request: Request) -> dict[str, Any]:
+    return {"asset_id": asset_id, "deleted": _multimodal(request).assets.delete_asset(asset_id)}
+
+
+@router.get("/multimodal/evidence/{evidence_id}")
+async def multimodal_evidence(evidence_id: str, request: Request) -> dict[str, Any]:
+    row = _multimodal(request).store.get("evidence_units", "evidence_id", evidence_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"Unknown evidence: {evidence_id}")
+    return row
+
+
+@router.get("/multimodal/evidence/{evidence_id}/lineage")
+async def multimodal_evidence_lineage(evidence_id: str, request: Request) -> dict[str, Any]:
+    result = _multimodal(request).lineage(evidence_id)
+    if not result:
+        raise HTTPException(status_code=404, detail=f"Unknown evidence: {evidence_id}")
+    if isinstance(result.get("asset_lineage"), dict):
+        asset = result["asset_lineage"].get("asset", {})
+        asset.pop("storage_location", None)
+    return result
+
+
+@router.post("/multimodal/search/{kind}")
+async def multimodal_search(kind: str, request: Request, body: MultimodalSearchRequest) -> dict[str, Any]:
+    controller = _multimodal(request)
+    dispatch = {
+        "text": controller.retrieval.search_by_text,
+        "image": controller.retrieval.search_by_image,
+        "audio": controller.retrieval.search_by_audio,
+        "video": controller.retrieval.search_by_video,
+        "cross-modal": controller.retrieval.search_cross_modal,
+    }
+    if kind not in dispatch:
+        raise HTTPException(status_code=400, detail=f"Unsupported search kind: {kind}")
+    results = dispatch[kind](body.query, body.top_k)
+    return {"kind": kind, "results": [r.to_dict() for r in results]}
+
+
+@router.get("/multimodal/graph/{entity_id}")
+async def multimodal_graph(entity_id: str, request: Request) -> dict[str, Any]:
+    controller = _multimodal(request)
+    return {
+        "entity_id": entity_id,
+        "neighbors": controller.graph.get_cross_modal_neighbors(entity_id),
+        "lineage": controller.graph.trace_cross_modal_lineage(entity_id),
+    }
+
+
+@router.get("/multimodal/timeline/{asset_id}")
+async def multimodal_timeline(asset_id: str, request: Request) -> dict[str, Any]:
+    return {"events": _multimodal(request).timeline(asset_id)}
+
+
+@router.get("/multimodal/capabilities")
+async def multimodal_capabilities(request: Request) -> dict[str, Any]:
+    return _multimodal(request).capabilities()
+
+
+@router.get("/multimodal/statistics")
+async def multimodal_statistics(request: Request) -> dict[str, Any]:
+    return _multimodal(request).statistics()
+
+
+@router.get("/multimodal/events")
+async def multimodal_events(request: Request, limit: int = 100) -> dict[str, Any]:
+    return {"events": _system(request).store.rows("multimodal_events", order="id DESC", limit=limit)}
+
+
 @router.get("/inspector", response_class=HTMLResponse)
 async def inspector() -> str:
     from .inspector import INSPECTOR_HTML

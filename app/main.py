@@ -35,6 +35,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     memory.add_argument("value", nargs="?", help="Task text or page id for the action")
 
+    multimodal = sub.add_parser("multimodal", help="Inspect multimodal memory")
+    multimodal.add_argument(
+        "action",
+        choices=[
+            "status", "ingest", "assets", "search", "search-video",
+            "timeline", "evidence", "benchmark",
+        ],
+    )
+    multimodal.add_argument("value", nargs="?", help="Path, query or id")
+    multimodal.add_argument("--tier", default="", help="Unused compatibility flag")
+
     cognitive = sub.add_parser("cognitive", help="Inspect governed cognitive memory")
     cognitive.add_argument("action", choices=["status", "memory-health"])
 
@@ -212,6 +223,65 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
     return 1
 
 
+def cmd_multimodal(system: CognitiveMMUSystem, action: str, value: str | None) -> int:
+    controller = system.multimodal
+    if action == "status":
+        print(controller.format_status())
+        return 0
+    if action == "assets":
+        print(json.dumps(
+            [{k: v for k, v in a.items() if k != "storage_location"}
+             for a in controller.assets.list_assets()],
+            indent=2, ensure_ascii=False,
+        ))
+        return 0
+    if action == "ingest":
+        if not value:
+            print("usage: python -m app.main multimodal ingest ./media", file=sys.stderr)
+            return 1
+        source = Path(value)
+        paths = sorted(p for p in source.rglob("*") if p.is_file()) if source.is_dir() else [source]
+        for path in paths:
+            try:
+                result = controller.ingest(path.read_bytes(), path.name)
+                print(json.dumps({
+                    "asset_id": result["asset"]["asset_id"],
+                    "evidence_units": len(result["evidence_units"]),
+                }))
+            except Exception as exc:
+                print(f"SKIPPED {path.name}: {exc}", file=sys.stderr)
+        return 0
+    if action in {"search", "search-video"}:
+        if not value:
+            print("usage: python -m app.main multimodal search 'query'", file=sys.stderr)
+            return 1
+        if action == "search-video":
+            results = controller.retrieval.search_by_video(value)
+        else:
+            results = controller.retrieval.search_cross_modal(value)
+        print(json.dumps([r.to_dict() for r in results], indent=2, ensure_ascii=False))
+        return 0
+    if action == "timeline":
+        if not value:
+            print("usage: python -m app.main multimodal timeline ASSET_ID", file=sys.stderr)
+            return 1
+        print(json.dumps(controller.timeline(value), indent=2, ensure_ascii=False))
+        return 0
+    if action == "evidence":
+        if not value:
+            print("usage: python -m app.main multimodal evidence EVIDENCE_ID", file=sys.stderr)
+            return 1
+        print(json.dumps(controller.lineage(value), indent=2, ensure_ascii=False))
+        return 0
+    if action == "benchmark":
+        from .evaluation.multimodal_benchmark import run_all_multimodal_benchmarks
+
+        result = run_all_multimodal_benchmarks(system.settings)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+    return 1
+
+
 def cmd_cognitive(system: CognitiveMMUSystem, action: str) -> int:
     controller = system.cognitive
     if action == "status":
@@ -295,6 +365,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_kv(system, args.action, args.address, args.tier)
         if args.command == "cognitive":
             return cmd_cognitive(system, args.action)
+        if args.command == "multimodal":
+            return cmd_multimodal(system, args.action, args.value)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

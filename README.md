@@ -1,4 +1,40 @@
-# Cognitive MMU v0.4
+# Cognitive MMU v0.6
+
+## Multimodal & Temporal Cognitive Memory
+
+> **Current release: v0.6.** v0.1–v0.4 documentation follows below. See
+> `docs/architecture-v0.6.md`, `docs/multimodal-lifecycle.md` and
+> `docs/migration-v0.4-to-v0.6.md`.
+
+v0.6 adds a **Multimodal Cognitive Memory Controller** that stores original
+media as immutable assets and derives traceable **Evidence Units** for images,
+audio, video, documents and structured records. It connects them through a
+cross-modal graph, preserves distinct event/capture/ingestion/observation
+timestamps, retrieves with hybrid lexical+temporal+graph signals, and produces
+source-grounded answers that separate direct observation from transcripts,
+document assertions and model inference.
+
+```powershell
+python -m app.main multimodal status
+python -m app.main multimodal ingest ./media
+python -m app.main multimodal assets
+python -m app.main multimodal search "Find the event in the video"
+python -m app.main multimodal search-video "device repair"
+python -m app.main multimodal timeline ASSET_ID
+python -m app.main multimodal evidence EVIDENCE_ID
+python -m app.main multimodal benchmark
+```
+
+API: `/multimodal/ingest|assets|evidence|search/{kind}|graph|timeline|capabilities|statistics|events`.
+The vertical-slice benchmark ingests a PDF, two photos, a video and audio,
+then answers a cross-modal question with visible evidence roles. Media
+extraction adapters are mock and labelled unverified; originals are always
+recoverable. No real vision/speech model, universal embedding space or
+hardware GPU timing is claimed.
+
+---
+
+# Cognitive MMU v0.4 documentation
 
 ## Governed Long-Term Memory & Cognitive State Management
 
@@ -436,7 +472,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-105 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+115 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -452,7 +488,10 @@ runtime capability detection, API/CLI endpoints and real benchmark output,
 plus v0.4 tests for event ledger integrity, episode construction, provenance,
 procedural validation, governed consolidation, poisoning quarantine, temporal
 conflicts, deletion propagation, lineage, snapshots/rollback, sessions,
-multi-agent permissions, evidence-aware retrieval and the A–I memory benchmark.
+multi-agent permissions, evidence-aware retrieval and the A–J memory benchmark,
+plus v0.6 tests for asset dedup/verification/deletion, image/audio/video/document
+evidence, cross-modal graph and security, evidence-role separation, context
+budget, grounded answers, API endpoints and the vertical-slice benchmark.
 
 ---
 

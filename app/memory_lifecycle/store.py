@@ -14,6 +14,8 @@ _TABLES = {
     "memory_events", "episodes", "semantic_facts", "procedures",
     "consolidation_candidates", "conflicts", "memory_lineage", "memory_states",
     "snapshots", "sessions", "agents", "memory_access", "audit_events",
+    "media_assets", "evidence_units", "cross_modal_relationships", "multimodal_events",
+    "multimodal_embeddings",
 }
 
 
