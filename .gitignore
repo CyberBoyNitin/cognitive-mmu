@@ -8,4 +8,5 @@ venv/
 *.db-journal
 test_output.txt
 data/*.db
+data/media/
 .mypy_cache/
