@@ -15,7 +15,7 @@ Repository inspected at HEAD `30e5991`. Classification:
 | Multimodal | asset registry, evidence units, temporal graph, retrieval | S | `app/multimodal/*` |
 | Multimodal | real vision/speech/video understanding | E | deterministic mock adapters, labelled unverified |
 | Adaptive | telemetry, utility, policy selection, rollback, scheduler | S | `app/adaptive/*` |
-| Adaptive | contextual bandit / learned policy | N | designed in ROADMAP, not implemented |
+| Adaptive | contextual bandit / learned policy | N | designed but not implemented |
 | Distributed | namespaces, RBAC, exchange protocol, sync, conflicts | S (local) | `app/distributed/*`; deterministic local fabric |
 | Distributed | network transport, CRDTs, multi-node DB | U/N | not implemented |
 | Integrity | evidence verification, trust states, temporal, quarantine | S | `app/integrity/*` |

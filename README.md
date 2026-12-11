@@ -90,7 +90,8 @@ Synchronous applications can use `CognitiveRuntimeSync`.
 
 Experimental or unsupported on this host: GPU hardware metrics, vLLM/LMCache
 native paths, real vision/speech models, LLM-assisted verification (advisory),
-contextual bandits, real network transport/CRDTs. See `V10_CAPABILITY_MATRIX.md`.
+contextual bandits, real network transport/CRDTs. See
+`benchmarks/design/CAPABILITY_MATRIX.md`.
 
 ---
 
@@ -109,7 +110,8 @@ contextual bandits, real network transport/CRDTs. See `V10_CAPABILITY_MATRIX.md`
 ```
 
 The dependency direction is SDK → runtime → subsystem adapters → store. No
-subsystem imports the SDK. See `ARCHITECTURE.md` and `V10_ARCHITECTURE.md`.
+subsystem imports the SDK. See the Architecture section above and
+`benchmarks/design/CAPABILITY_MATRIX.md`.
 
 ---
 
@@ -187,17 +189,17 @@ config = RuntimeConfig.from_file("cognitive_mmu.json")
 print(config.version, config.schema_version, config.trust_retrieval_policy)
 ```
 
-See `CONFIGURATION.md` and `.env.example`.
+See `.env.example` for every supported environment variable.
 
 ---
 
 ## Documentation
 
-- `GETTING_STARTED.md`, `INSTALLATION.md`, `CONFIGURATION.md`, `SDK_REFERENCE.md`
-- `ARCHITECTURE.md`, `MEMORY_MODEL.md`, `RETRIEVAL_GUIDE.md`, `KV_CACHE_INTEGRATION.md`
-- `DISTRIBUTED_MEMORY.md`, `VERIFICATION_GUIDE.md`, `SECURITY.md`
-- `BENCHMARKS.md`, `MIGRATION_GUIDE.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `ROADMAP.md`
-- Version audits: `V10_*.md`; subsystem histories: `docs/*.md`, `V08_*.md`, `V09_*.md`
+- This README: installation, SDK quick start, CLI, architecture, capabilities, limits.
+- `BENCHMARKS.md`: reproducible benchmark commands and measured results.
+- `CHANGELOG.md`: release history.
+- `benchmarks/design/`: scientific benchmark design, baselines, metrics and protocol.
+- `data/*_benchmark_report.md`: generated reports from actual runs.
 
 ---
 
