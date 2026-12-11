@@ -16,6 +16,7 @@ _TABLES = {
     "snapshots", "sessions", "agents", "memory_access", "audit_events",
     "media_assets", "evidence_units", "cross_modal_relationships", "multimodal_events",
     "multimodal_embeddings",
+    "telemetry_events", "policy_versions", "policy_stats", "memory_decisions", "experiments",
 }
 
 

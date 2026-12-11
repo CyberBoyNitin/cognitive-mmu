@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v0.7",
+    "generated_at": "2026-12-10T05:33:49",
+    "methodology": "Deterministic synthetic workloads; real telemetry, event and policy state."
+  },
+  "scenarios": [
+    {
+      "scenario": "A_retrieval_efficiency",
+      "queries": 3,
+      "precision_at_3": 0.333333,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "avg_latency_ms": 56.14,
+      "strategies": {
+        "baseline": "hybrid",
+        "strategies": {
+          "hybrid": {
+            "samples": 3,
+            "hit_rate": 1.0,
+            "avg_latency_ms": 56.14
+          },
+          "bm25": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "dense": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "temporal": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "graph": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "multimodal": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          },
+          "rerank": {
+            "samples": 0,
+            "hit_rate": 0.0,
+            "avg_latency_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "B_predictive_paging",
+      "policy": "rule",
+      "useful_prefetch_ratio": 0.6,
+      "wasted_prefetch_ratio": 0.4,
+      "avg_latency_ms": 3.0,
+      "adapted_threshold": 0.702,
+      "telemetry": {
+        "total": 5,
+        "by_operation": {
+          "TASK_COMPLETED": 3,
+          "TASK_FAILED": 2
+        },
+        "by_outcome": {
+          "failure": 2,
+          "success": 3
+        },
+        "avg_latency_ms": 3.0,
+        "bytes_tracked": 0
+      }
+    },
+    {
+      "scenario": "C_cache_management",
+      "experiment_id": "EXP_000001",
+      "name": "cache_policy_comparison",
+      "seed": 11,
+      "trials": 3,
+      "results": [
+        {
+          "policy": "lru",
+          "trials": 3,
+          "mean_evictions": 8.0,
+          "protected_violations": 0,
+          "raw": [
+            {
+              "policy": "lru",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "lru",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "lru",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            }
+          ]
+        },
+        {
+          "policy": "lfu",
+          "trials": 3,
+          "mean_evictions": 8.0,
+          "protected_violations": 0,
+          "raw": [
+            {
+              "policy": "lfu",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "lfu",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "lfu",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            }
+          ]
+        },
+        {
+          "policy": "cost_aware",
+          "trials": 3,
+          "mean_evictions": 8.0,
+          "protected_violations": 0,
+          "raw": [
+            {
+              "policy": "cost_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "cost_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "cost_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            }
+          ]
+        },
+        {
+          "policy": "task_aware",
+          "trials": 3,
+          "mean_evictions": 8.0,
+          "protected_violations": 0,
+          "raw": [
+            {
+              "policy": "task_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "task_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "task_aware",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            }
+          ]
+        },
+        {
+          "policy": "hybrid",
+          "trials": 3,
+          "mean_evictions": 8.0,
+          "protected_violations": 0,
+          "raw": [
+            {
+              "policy": "hybrid",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "hybrid",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            },
+            {
+              "policy": "hybrid",
+              "workloads": 8,
+              "evictions": 8,
+              "protected_violations": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "D_long_horizon",
+      "tasks": 8,
+      "completion_rate": 0.75,
+      "policy_versions": 9,
+      "decisions": 8
+    },
+    {
+      "scenario": "E_resource_efficiency",
+      "plans": [
+        {
+          "enabled": true,
+          "admit": true,
+          "reasons": [
+            "within_budget"
+          ],
+          "placement": "L1",
+          "retrieval_depth": 8,
+          "prefetch_budget": 2,
+          "allow_consolidation": true,
+          "timestamp": "2026-12-10T05:33:48.960+00:00",
+          "task_id": "TASK_E_0"
+        },
+        {
+          "enabled": true,
+          "admit": true,
+          "reasons": [
+            "within_budget"
+          ],
+          "placement": "L1",
+          "retrieval_depth": 8,
+          "prefetch_budget": 2,
+          "allow_consolidation": true,
+          "timestamp": "2026-12-10T05:33:48.987+00:00",
+          "task_id": "TASK_E_1"
+        },
+        {
+          "enabled": true,
+          "admit": true,
+          "reasons": [
+            "within_budget"
+          ],
+          "placement": "L1",
+          "retrieval_depth": 8,
+          "prefetch_budget": 2,
+          "allow_consolidation": true,
+          "timestamp": "2026-12-10T05:33:49.013+00:00",
+          "task_id": "TASK_E_2"
+        },
+        {
+          "enabled": true,
+          "admit": true,
+          "reasons": [
+            "within_budget"
+          ],
+          "placement": "L1",
+          "retrieval_depth": 8,
+          "prefetch_budget": 2,
+          "allow_consolidation": true,
+          "timestamp": "2026-12-10T05:33:49.038+00:00",
+          "task_id": "TASK_E_3"
+        },
+        {
+          "enabled": true,
+          "admit": false,
+          "reasons": [
+            "concurrency_limit"
+          ],
+          "placement": "L1",
+          "retrieval_depth": 8,
+          "prefetch_budget": 0,
+          "allow_consolidation": false,
+          "timestamp": "2026-12-10T05:33:49.065+00:00",
+          "task_id": "TASK_E_4"
+        }
+      ],
+      "admitted": 4,
+      "scheduler": {
+        "enabled": true,
+        "allocated_bytes": 10000000,
+        "cpu_budget_bytes": 1073741824,
+        "storage_budget_bytes": 10737418240,
+        "active_tasks": 4,
+        "max_concurrent_sessions": 4,
+        "decisions": 5
+      },
+      "note": "CPU/scheduler decisions are simulated budgets; no GPU memory is measured."
+    }
+  ],
+  "report_markdown": "# Cognitive MMU v0.7 Adaptive Benchmarks\n\n- A_retrieval_efficiency: queries=3, precision_at_3=0.333333, recall_at_3=1.0, mrr=1.0, ndcg=1.0, avg_latency_ms=56.14, strategies={'baseline': 'hybrid', 'strategies': {'hybrid': {'samples': 3, 'hit_rate': 1.0, 'avg_latency_ms': 56.14}, 'bm25': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'dense': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'temporal': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'graph': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'multimodal': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'rerank': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}}}\n- B_predictive_paging: policy=rule, useful_prefetch_ratio=0.6, wasted_prefetch_ratio=0.4, avg_latency_ms=3.0, adapted_threshold=0.702, telemetry={'total': 5, 'by_operation': {'TASK_COMPLETED': 3, 'TASK_FAILED': 2}, 'by_outcome': {'failure': 2, 'success': 3}, 'avg_latency_ms': 3.0, 'bytes_tracked': 0}\n- C_cache_management: experiment_id=EXP_000001, name=cache_policy_comparison, seed=11, trials=3, results=[{'policy': 'lru', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'lfu', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'cost_aware', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'task_aware', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'hybrid', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}]\n- D_long_horizon: tasks=8, completion_rate=0.75, policy_versions=9, decisions=8\n- E_resource_efficiency: plans=[{'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:48.960+00:00', 'task_id': 'TASK_E_0'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:48.987+00:00', 'task_id': 'TASK_E_1'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:49.013+00:00', 'task_id': 'TASK_E_2'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:49.038+00:00', 'task_id': 'TASK_E_3'}, {'enabled': True, 'admit': False, 'reasons': ['concurrency_limit'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 0, 'allow_consolidation': False, 'timestamp': '2026-12-10T05:33:49.065+00:00', 'task_id': 'TASK_E_4'}], admitted=4, scheduler={'enabled': True, 'allocated_bytes': 10000000, 'cpu_budget_bytes': 1073741824, 'storage_budget_bytes': 10737418240, 'active_tasks': 4, 'max_concurrent_sessions': 4, 'decisions': 5}, note=CPU/scheduler decisions are simulated budgets; no GPU memory is measured."
+}

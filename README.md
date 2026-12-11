@@ -1,4 +1,37 @@
-# Cognitive MMU v0.6
+# Cognitive MMU v0.7
+
+## Adaptive Cognitive Memory Optimization & Self-Tuning Runtime
+
+> **Current release: v0.7.** v0.1–v0.6 documentation follows below. See
+> `docs/adaptive-architecture.md`, `docs/policy-experiments.md` and
+> `docs/migration-v0.6-to-v0.7.md`.
+
+v0.7 adds an **Adaptive Memory Controller** that learns memory-management policy
+from measured events: telemetry, explainable utility scores, adaptive retrieval
+strategy selection, predictive paging feedback, comparable cache eviction
+policies, resource-aware scheduling, versioned policy rollback and a decision
+inspector. It never changes security rules, pinned memory or v0.3 KV-cache
+compatibility checks.
+
+```powershell
+python -m app.main cognitive policy-status
+python -m app.main cognitive policy-inspect DECISION_ID
+python -m app.main cognitive policy-compare
+python -m app.main cognitive memory-utility MEMORY_ID
+python -m app.main cognitive telemetry-stats
+python -m app.main cognitive benchmark-run
+python -m app.main cognitive experiment-replay
+python -m app.main cognitive policy-rollback VERSION
+```
+
+API: `/adaptive/status|retrieval|utility|feedback|experiments|telemetry|decisions/{id}|rollback|benchmark`.
+Benchmarks A–E and ablation studies report measured retrieval, prediction,
+cache, long-horizon and resource outcomes separately. Adaptive policies are
+not claimed superior unless the measurements show it.
+
+---
+
+# Cognitive MMU v0.6 documentation
 
 ## Multimodal & Temporal Cognitive Memory
 
@@ -472,7 +505,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-115 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+125 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -491,7 +524,11 @@ conflicts, deletion propagation, lineage, snapshots/rollback, sessions,
 multi-agent permissions, evidence-aware retrieval and the A–J memory benchmark,
 plus v0.6 tests for asset dedup/verification/deletion, image/audio/video/document
 evidence, cross-modal graph and security, evidence-role separation, context
-budget, grounded answers, API endpoints and the vertical-slice benchmark.
+budget, grounded answers, API endpoints and the vertical-slice benchmark,
+plus v0.7 tests for telemetry sanitization, explainable utility, adaptive
+retrieval/prediction learning, comparable cache policies, scheduler limits,
+feedback versioning/rollback, decision explanations, API endpoints, benchmarks
+and ablations.
 
 ---
 

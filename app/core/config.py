@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.6")
+    version: str = _env_str(("CMMU_VERSION",), "0.7")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -331,6 +331,26 @@ class Settings:
         _env_str(("CMMU_MEDIA_STORAGE_PATH",), str(_ROOT / "data" / "media"))
     )
 
+    # --- v0.7 adaptive optimization ---------------------------------------
+    enable_adaptive_optimization: bool = _env_bool(
+        ("CMMU_ENABLE_ADAPTIVE_OPTIMIZATION", "ENABLE_ADAPTIVE_OPTIMIZATION"), True
+    )
+    adaptive_policy: str = _env_str(("CMMU_ADAPTIVE_POLICY", "ADAPTIVE_POLICY"), "hybrid")
+    telemetry_retention_days: int = _env_int(("CMMU_TELEMETRY_RETENTION_DAYS",), 30)
+    feedback_learning_rate: float = _env_float(("CMMU_FEEDBACK_LEARNING_RATE",), 0.02)
+    retrieval_adaptation_enabled: bool = _env_bool(("CMMU_RETRIEVAL_ADAPTATION",), True)
+    predictive_adaptation_enabled: bool = _env_bool(("CMMU_PREDICTIVE_ADAPTATION",), True)
+    cache_adaptation_enabled: bool = _env_bool(("CMMU_CACHE_ADAPTATION",), True)
+    scheduler_enabled: bool = _env_bool(("CMMU_SCHEDULER_ENABLED",), True)
+    max_concurrent_sessions: int = _env_int(("CMMU_MAX_CONCURRENT_SESSIONS",), 4)
+    cpu_memory_budget_bytes: int = _env_int(
+        ("CMMU_CPU_MEMORY_BUDGET_BYTES",), 1_073_741_824
+    )
+    storage_budget_bytes: int = _env_int(
+        ("CMMU_STORAGE_BUDGET_BYTES",), 10_737_418_240
+    )
+    telemetry_max_events: int = _env_int(("CMMU_TELEMETRY_MAX_EVENTS",), 10000)
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -388,6 +408,18 @@ class Settings:
             raise ValueError(f"Invalid multimodal_retrieval_mode: {self.multimodal_retrieval_mode}")
         if self.media_default_retention_policy not in {"inherit", "session", "short", "long"}:
             raise ValueError("Invalid media_default_retention_policy")
+        if self.adaptive_policy not in {
+            "static", "lru", "lfu", "cost_aware", "task_aware", "hybrid", "v06", "adaptive"
+        }:
+            raise ValueError(f"Invalid adaptive_policy: {self.adaptive_policy}")
+        for name in (
+            "telemetry_retention_days", "max_concurrent_sessions",
+            "cpu_memory_budget_bytes", "storage_budget_bytes", "telemetry_max_events",
+        ):
+            if getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be positive")
+        if not 0 <= self.feedback_learning_rate <= 1:
+            raise ValueError("feedback_learning_rate must be in [0, 1]")
         if self.memory_default_scope == "session":
             self.memory_default_scope = "private_session"
         if self.memory_default_scope not in {

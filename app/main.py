@@ -47,7 +47,15 @@ def build_parser() -> argparse.ArgumentParser:
     multimodal.add_argument("--tier", default="", help="Unused compatibility flag")
 
     cognitive = sub.add_parser("cognitive", help="Inspect governed cognitive memory")
-    cognitive.add_argument("action", choices=["status", "memory-health"])
+    cognitive.add_argument(
+        "action",
+        choices=[
+            "status", "memory-health", "policy-status", "policy-inspect",
+            "policy-compare", "memory-utility", "telemetry-stats",
+            "benchmark-run", "experiment-replay", "policy-rollback",
+        ],
+    )
+    cognitive.add_argument("value", nargs="?", help="Decision id, policy version or memory id")
 
     bench = sub.add_parser("benchmark", help="Run synthetic benchmarks")
     bench.add_argument("--out", default=None, help="Output JSON path")
@@ -282,13 +290,64 @@ def cmd_multimodal(system: CognitiveMMUSystem, action: str, value: str | None) -
     return 1
 
 
-def cmd_cognitive(system: CognitiveMMUSystem, action: str) -> int:
+def cmd_cognitive(system: CognitiveMMUSystem, action: str, value: str | None) -> int:
     controller = system.cognitive
     if action == "status":
         print(controller.format_status())
         return 0
-    print(json.dumps(controller.get_memory_health(), indent=2, ensure_ascii=False))
-    return 0
+    if action == "memory-health":
+        print(json.dumps(controller.get_memory_health(), indent=2, ensure_ascii=False))
+        return 0
+    adaptive = system.adaptive
+    if action == "policy-status":
+        print(json.dumps(adaptive.status(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "policy-inspect":
+        if not value:
+            print("usage: python -m app.main cognitive policy-inspect DECISION_ID", file=sys.stderr)
+            return 1
+        print(adaptive.explain(value))
+        return 0
+    if action == "policy-compare":
+        from .adaptive.experiments import ExperimentEngine
+
+        engine = ExperimentEngine(adaptive.store, adaptive.settings)
+        print(json.dumps(engine.compare_policies(seed=7, trials=2), indent=2))
+        return 0
+    if action == "memory-utility":
+        memory_id = value or "MEMORY_000001"
+        print(json.dumps(
+            adaptive.score(
+                memory_id,
+                {
+                    "access_popularity": 0.8, "semantic_relevance": 0.9,
+                    "task_contribution": 0.7, "evidence_reliability": 1.0,
+                    "resource_efficiency": 0.6,
+                },
+            ), indent=2,
+        ))
+        return 0
+    if action == "telemetry-stats":
+        print(json.dumps(adaptive.telemetry.stats(), indent=2))
+        return 0
+    if action == "benchmark-run":
+        from .evaluation.adaptive_benchmark import run_all_adaptive_benchmarks
+
+        print(json.dumps(run_all_adaptive_benchmarks(adaptive.settings, adaptive.store), indent=2, ensure_ascii=False))
+        return 0
+    if action == "experiment-replay":
+        from .adaptive.experiments import ExperimentEngine
+
+        engine = ExperimentEngine(adaptive.store, adaptive.settings)
+        print(json.dumps(engine.list_experiments(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "policy-rollback":
+        if not value:
+            print("usage: python -m app.main cognitive policy-rollback VERSION", file=sys.stderr)
+            return 1
+        print(json.dumps({"rolled_back": adaptive.rollback(value)}, indent=2))
+        return 0
+    return 1
 
 
 def cmd_kv(system: CognitiveMMUSystem, action: str, address: str | None, tier: str) -> int:
@@ -364,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "kv":
             return cmd_kv(system, args.action, args.address, args.tier)
         if args.command == "cognitive":
-            return cmd_cognitive(system, args.action)
+            return cmd_cognitive(system, args.action, args.value)
         if args.command == "multimodal":
             return cmd_multimodal(system, args.action, args.value)
         if args.command == "benchmark":

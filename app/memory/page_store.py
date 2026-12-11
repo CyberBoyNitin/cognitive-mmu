@@ -141,6 +141,65 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V7_SCHEMA = """
+CREATE TABLE IF NOT EXISTS telemetry_events (
+    event_id       TEXT PRIMARY KEY,
+    timestamp      TEXT NOT NULL,
+    session_id     TEXT NOT NULL DEFAULT '',
+    task_id        TEXT NOT NULL DEFAULT '',
+    memory_id      TEXT NOT NULL DEFAULT '',
+    operation      TEXT NOT NULL,
+    resource_bytes INTEGER NOT NULL DEFAULT 0,
+    latency_ms     REAL NOT NULL DEFAULT 0,
+    outcome        TEXT NOT NULL DEFAULT '',
+    policy_version TEXT NOT NULL DEFAULT '',
+    payload_json   TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_telemetry_type ON telemetry_events(operation);
+CREATE INDEX IF NOT EXISTS idx_telemetry_task ON telemetry_events(task_id);
+CREATE TABLE IF NOT EXISTS policy_versions (
+    version     TEXT PRIMARY KEY,
+    policy_type TEXT NOT NULL,
+    config_json TEXT NOT NULL DEFAULT '{}',
+    created_at  TEXT NOT NULL,
+    active      INTEGER NOT NULL DEFAULT 0,
+    rollback_of TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS policy_stats (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    version    TEXT NOT NULL,
+    signal     TEXT NOT NULL,
+    value      REAL NOT NULL DEFAULT 0,
+    samples    INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS memory_decisions (
+    decision_id     TEXT PRIMARY KEY,
+    timestamp       TEXT NOT NULL,
+    session_id      TEXT NOT NULL DEFAULT '',
+    task_id         TEXT NOT NULL DEFAULT '',
+    action          TEXT NOT NULL,
+    policy_version  TEXT NOT NULL DEFAULT '',
+    reason          TEXT NOT NULL DEFAULT '',
+    alternatives_json TEXT NOT NULL DEFAULT '[]',
+    estimated_cost  REAL NOT NULL DEFAULT 0,
+    actual_cost     REAL NOT NULL DEFAULT -1,
+    expected_benefit REAL NOT NULL DEFAULT 0,
+    actual_outcome  TEXT NOT NULL DEFAULT '',
+    confidence      REAL NOT NULL DEFAULT 0,
+    improved        INTEGER NOT NULL DEFAULT -1,
+    payload_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS experiments (
+    experiment_id TEXT PRIMARY KEY,
+    name          TEXT NOT NULL,
+    seed          INTEGER NOT NULL DEFAULT 0,
+    policy        TEXT NOT NULL DEFAULT '',
+    trials        INTEGER NOT NULL DEFAULT 1,
+    results_json  TEXT NOT NULL DEFAULT '{}',
+    created_at    TEXT NOT NULL
+);
+"""
 _V6_SCHEMA = """
 CREATE TABLE IF NOT EXISTS media_assets (
     asset_id             TEXT PRIMARY KEY,
@@ -467,7 +526,7 @@ class PageStore:
         with self._lock:
             self._conn.executescript(
                 _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
-                + _V3_SCHEMA + _V6_SCHEMA
+                + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA
             )
             self._conn.commit()
 

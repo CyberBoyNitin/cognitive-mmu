@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from .adaptive.controller import AdaptiveMemoryController
 from .cognitive.controller import CognitiveMemoryController
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
@@ -81,6 +82,7 @@ class CognitiveMMUSystem:
     manager: SemanticMemoryManager
     cognitive: CognitiveMemoryController
     multimodal: MultimodalController
+    adaptive: AdaptiveMemoryController
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
@@ -121,6 +123,9 @@ class CognitiveMMUSystem:
         cognitive = CognitiveMemoryController(
             store, settings, semantic_manager=manager, kv_manager=kv
         )
+        multimodal = MultimodalController(
+            store, settings, cognitive=cognitive, tokenizer=tokenizer
+        )
         inference = InferenceLoop(
             manager, model, settings,
             attention_observer=attention if settings.enable_attention_observer else None,
@@ -133,8 +138,10 @@ class CognitiveMMUSystem:
             store=store,
             manager=manager,
             cognitive=cognitive,
-            multimodal=MultimodalController(
-                store, settings, cognitive=cognitive, tokenizer=tokenizer
+            multimodal=multimodal,
+            adaptive=AdaptiveMemoryController(
+                store, settings, semantic_manager=manager, cognitive=cognitive,
+                kv=kv, multimodal=multimodal,
             ),
             model=model,
             inference=inference,

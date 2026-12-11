@@ -535,6 +535,109 @@ async def governance_audit(request: Request) -> dict[str, Any]:
     return {"audit": _system(request).store.rows("audit_events", order="id DESC", limit=200)}
 
 
+# --- v0.7 adaptive memory endpoints --------------------------------------
+def _adaptive(request: Request):
+    controller = getattr(_system(request), "adaptive", None)
+    if controller is None:
+        raise HTTPException(status_code=404, detail="Adaptive memory unavailable")
+    return controller
+
+
+class AdaptiveUtilityRequest(BaseModel):
+    memory_id: str
+    signals: dict[str, float] = Field(default_factory=dict)
+
+
+class AdaptiveExperimentRequest(BaseModel):
+    policies: list[str] = Field(default_factory=lambda: ["static", "lru", "lfu", "cost_aware", "adaptive"])
+    seed: int = 7
+    trials: int = 3
+
+
+class AdaptiveFeedbackRequest(BaseModel):
+    task_id: str = ""
+    success: bool = True
+    latency_ms: float = 0.0
+    retrieval_strategy: str = "hybrid"
+    prediction_policy: str = "rule"
+    retrieval_success: bool = True
+    retrieval_latency_ms: float = 0.0
+    prefetch_useful: bool = False
+    bytes_used: int = 0
+
+
+class AdaptiveRollbackRequest(BaseModel):
+    version: str
+
+
+@router.get("/adaptive/status")
+async def adaptive_status(request: Request) -> dict[str, Any]:
+    return _adaptive(request).status()
+
+
+@router.post("/adaptive/retrieval")
+async def adaptive_retrieval(request: Request, body: MultimodalSearchRequest) -> dict[str, Any]:
+    selected = _adaptive(request).select_retrieval(body.query)
+    return {"query": body.query, "strategy": selected}
+
+
+@router.post("/adaptive/utility")
+async def adaptive_utility(request: Request, body: AdaptiveUtilityRequest) -> dict[str, Any]:
+    return _adaptive(request).score(body.memory_id, body.signals)
+
+
+@router.post("/adaptive/feedback")
+async def adaptive_feedback(request: Request, body: AdaptiveFeedbackRequest) -> dict[str, Any]:
+    return _adaptive(request).feedback_cycle(**body.model_dump())
+
+
+@router.post("/adaptive/experiments")
+async def adaptive_experiments(request: Request, body: AdaptiveExperimentRequest) -> dict[str, Any]:
+    from ..adaptive.experiments import ExperimentEngine
+
+    adaptive = _adaptive(request)
+    engine = ExperimentEngine(adaptive.store, adaptive.settings)
+    return engine.compare_policies(body.policies, body.seed, body.trials)
+
+
+@router.get("/adaptive/experiments")
+async def adaptive_list_experiments(request: Request) -> dict[str, Any]:
+    from ..adaptive.experiments import ExperimentEngine
+
+    adaptive = _adaptive(request)
+    return {"experiments": ExperimentEngine(adaptive.store, adaptive.settings).list_experiments()}
+
+
+@router.get("/adaptive/telemetry")
+async def adaptive_telemetry(request: Request, operation: str | None = None) -> dict[str, Any]:
+    adaptive = _adaptive(request)
+    return {
+        "events": adaptive.telemetry.query(operation=operation),
+        "stats": adaptive.telemetry.stats(),
+    }
+
+
+@router.get("/adaptive/decisions/{decision_id}")
+async def adaptive_decision(decision_id: str, request: Request) -> dict[str, Any]:
+    row = _adaptive(request).decisions.get(decision_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"Unknown decision: {decision_id}")
+    return {**row, "explanation": _adaptive(request).explain(decision_id)}
+
+
+@router.post("/adaptive/rollback")
+async def adaptive_rollback(request: Request, body: AdaptiveRollbackRequest) -> dict[str, Any]:
+    return {"rolled_back": _adaptive(request).rollback(body.version)}
+
+
+@router.get("/adaptive/benchmark")
+async def adaptive_benchmark(request: Request) -> dict[str, Any]:
+    from ..evaluation.adaptive_benchmark import run_all_adaptive_benchmarks
+
+    adaptive = _adaptive(request)
+    return run_all_adaptive_benchmarks(adaptive.settings, adaptive.store)
+
+
 # --- v0.6 multimodal endpoints -------------------------------------------
 def _multimodal(request: Request):
     controller = getattr(_system(request), "multimodal", None)
