@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v0.8",
+    "generated_at": "2026-12-11T05:37:14",
+    "methodology": "Deterministic mock agents; real registry, permissions, events and sync state."
+  },
+  "scenarios": [
+    {
+      "mode": "local_only",
+      "retrieved": false,
+      "results": 0,
+      "unauthorized_prevented": true,
+      "conflict_category": null,
+      "resolution": null,
+      "sync_status": null,
+      "retrieval_ms": 29.211,
+      "coordination_ms": 112.028,
+      "status": {
+        "enabled": true,
+        "agents": 3,
+        "namespaces": 4,
+        "memories": 2,
+        "by_sync_state": {
+          "LOCAL": 2,
+          "SYNCED": 0,
+          "CONFLICTED": 0
+        },
+        "events": {
+          "total": 7,
+          "by_type": {
+            "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+            "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+            "MEMORY_PUBLISHED": 2,
+            "AGENT_REGISTERED": 3
+          }
+        },
+        "sync": {
+          "operations": 0,
+          "completed": 0,
+          "failed": 0,
+          "duplicates": 0,
+          "attempts": 0
+        },
+        "conflicts": 0,
+        "retrieval": {
+          "calls": 1,
+          "strategy": "local_only"
+        },
+        "scheduler": {
+          "decisions": 0,
+          "by_source": {}
+        }
+      }
+    },
+    {
+      "mode": "shared_no_coordination",
+      "retrieved": true,
+      "results": 1,
+      "unauthorized_prevented": true,
+      "conflict_category": null,
+      "resolution": null,
+      "sync_status": null,
+      "retrieval_ms": 28.423,
+      "coordination_ms": 147.915,
+      "status": {
+        "enabled": true,
+        "agents": 3,
+        "namespaces": 4,
+        "memories": 2,
+        "by_sync_state": {
+          "LOCAL": 2,
+          "SYNCED": 0,
+          "CONFLICTED": 0
+        },
+        "events": {
+          "total": 8,
+          "by_type": {
+            "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+            "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+            "MEMORY_SHARED": 1,
+            "MEMORY_PUBLISHED": 2,
+            "AGENT_REGISTERED": 3
+          }
+        },
+        "sync": {
+          "operations": 0,
+          "completed": 0,
+          "failed": 0,
+          "duplicates": 0,
+          "attempts": 0
+        },
+        "conflicts": 0,
+        "retrieval": {
+          "calls": 1,
+          "strategy": "shared"
+        },
+        "scheduler": {
+          "decisions": 0,
+          "by_source": {}
+        }
+      }
+    },
+    {
+      "mode": "coordinated",
+      "retrieved": true,
+      "results": 1,
+      "unauthorized_prevented": true,
+      "conflict_category": "CONTRADICTORY_FACT",
+      "resolution": "PRESERVED_BOTH",
+      "sync_status": "COMPLETED",
+      "retrieval_ms": 32.094,
+      "coordination_ms": 156.76,
+      "status": {
+        "enabled": true,
+        "agents": 3,
+        "namespaces": 4,
+        "memories": 3,
+        "by_sync_state": {
+          "LOCAL": 2,
+          "SYNCED": 1,
+          "CONFLICTED": 0
+        },
+        "events": {
+          "total": 13,
+          "by_type": {
+            "MEMORY_SYNC_COMPLETED": 1,
+            "MEMORY_SYNC_STARTED": 1,
+            "MEMORY_CONFLICT_RESOLVED": 1,
+            "MEMORY_CONFLICT_DETECTED": 1,
+            "MEMORY_PUBLISHED": 3,
+            "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+            "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+            "MEMORY_SHARED": 1,
+            "AGENT_REGISTERED": 3
+          }
+        },
+        "sync": {
+          "operations": 1,
+          "completed": 1,
+          "failed": 0,
+          "duplicates": 0,
+          "attempts": 1
+        },
+        "conflicts": 1,
+        "retrieval": {
+          "calls": 1,
+          "strategy": "hybrid"
+        },
+        "scheduler": {
+          "decisions": 0,
+          "by_source": {}
+        }
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "disabled": [
+        "governance"
+      ],
+      "authorized_read": false,
+      "events": 2
+    },
+    {
+      "disabled": [
+        "synchronization"
+      ],
+      "authorized_read": false,
+      "events": 3
+    },
+    {
+      "disabled": [
+        "conflict_resolution"
+      ],
+      "authorized_read": false,
+      "events": 3
+    },
+    {
+      "disabled": [
+        "scheduler"
+      ],
+      "authorized_read": false,
+      "events": 3
+    }
+  ],
+  "report_markdown": "# Cognitive MMU v0.8 Distributed Benchmarks\n\n- local_only: retrieved=False, unauthorized_prevented=True, conflict=None, retrieval_ms=29.211\n- shared_no_coordination: retrieved=True, unauthorized_prevented=True, conflict=None, retrieval_ms=28.423\n- coordinated: retrieved=True, unauthorized_prevented=True, conflict=CONTRADICTORY_FACT, retrieval_ms=32.094\n- ablation ['governance']: authorized_read=False\n- ablation ['synchronization']: authorized_read=False\n- ablation ['conflict_resolution']: authorized_read=False\n- ablation ['scheduler']: authorized_read=False"
+}

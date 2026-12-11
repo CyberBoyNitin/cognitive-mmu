@@ -141,6 +141,87 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V8_SCHEMA = """
+CREATE TABLE IF NOT EXISTS dist_agents (
+    agent_id         TEXT PRIMARY KEY,
+    owner_id         TEXT NOT NULL DEFAULT '',
+    role             TEXT NOT NULL DEFAULT 'worker',
+    tenant_id        TEXT NOT NULL DEFAULT 'default',
+    capabilities_json TEXT NOT NULL DEFAULT '[]',
+    joined_at        TEXT NOT NULL,
+    status           TEXT NOT NULL DEFAULT 'ACTIVE',
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS dist_namespaces (
+    namespace_id     TEXT PRIMARY KEY,
+    owner_agent_id   TEXT NOT NULL,
+    tenant_id        TEXT NOT NULL DEFAULT 'default',
+    scope            TEXT NOT NULL DEFAULT 'private_agent',
+    access_policy_json TEXT NOT NULL DEFAULT '{}',
+    created_at       TEXT NOT NULL,
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS dist_memories (
+    memory_id        TEXT PRIMARY KEY,
+    namespace_id     TEXT NOT NULL,
+    owner_agent_id   TEXT NOT NULL,
+    content_reference TEXT NOT NULL DEFAULT '',
+    semantic_descriptor TEXT NOT NULL DEFAULT '',
+    provenance_json  TEXT NOT NULL DEFAULT '{}',
+    confidence       REAL NOT NULL DEFAULT 0,
+    version          INTEGER NOT NULL DEFAULT 1,
+    timestamp        TEXT NOT NULL,
+    access_policy_json TEXT NOT NULL DEFAULT '{}',
+    sync_state       TEXT NOT NULL DEFAULT 'LOCAL',
+    integrity_hash   TEXT NOT NULL DEFAULT '',
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS dist_permissions (
+    memory_id        TEXT NOT NULL,
+    agent_id         TEXT NOT NULL,
+    permission       TEXT NOT NULL,
+    granted_by       TEXT NOT NULL DEFAULT '',
+    granted_at       TEXT NOT NULL,
+    PRIMARY KEY (memory_id, agent_id, permission)
+);
+CREATE TABLE IF NOT EXISTS dist_sync_operations (
+    op_id            TEXT PRIMARY KEY,
+    memory_id        TEXT NOT NULL,
+    source_agent     TEXT NOT NULL DEFAULT '',
+    target_agent     TEXT NOT NULL DEFAULT '',
+    operation        TEXT NOT NULL,
+    status           TEXT NOT NULL DEFAULT 'PENDING',
+    attempts         INTEGER NOT NULL DEFAULT 0,
+    idempotency_key  TEXT NOT NULL UNIQUE,
+    error            TEXT NOT NULL DEFAULT '',
+    created_at       TEXT NOT NULL,
+    completed_at     TEXT NOT NULL DEFAULT '',
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS dist_conflicts (
+    conflict_id      TEXT PRIMARY KEY,
+    memory_id        TEXT NOT NULL,
+    other_memory_id  TEXT NOT NULL DEFAULT '',
+    category         TEXT NOT NULL,
+    detected_by      TEXT NOT NULL DEFAULT '',
+    resolution_policy TEXT NOT NULL DEFAULT '',
+    resolution       TEXT NOT NULL DEFAULT 'UNRESOLVED',
+    created_at       TEXT NOT NULL,
+    resolved_at      TEXT NOT NULL DEFAULT '',
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS dist_events (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type       TEXT NOT NULL,
+    payload_json     TEXT NOT NULL DEFAULT '{}',
+    timestamp        TEXT NOT NULL,
+    idempotency_key  TEXT NOT NULL UNIQUE
+);
+CREATE INDEX IF NOT EXISTS idx_dist_mem_namespace ON dist_memories(namespace_id);
+CREATE INDEX IF NOT EXISTS idx_dist_mem_owner ON dist_memories(owner_agent_id);
+CREATE INDEX IF NOT EXISTS idx_dist_perm_agent ON dist_permissions(agent_id);
+CREATE INDEX IF NOT EXISTS idx_dist_sync_mem ON dist_sync_operations(memory_id);
+"""
 _V7_SCHEMA = """
 CREATE TABLE IF NOT EXISTS telemetry_events (
     event_id       TEXT PRIMARY KEY,
@@ -526,7 +607,7 @@ class PageStore:
         with self._lock:
             self._conn.executescript(
                 _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
-                + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA
+                + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA + _V8_SCHEMA
             )
             self._conn.commit()
 

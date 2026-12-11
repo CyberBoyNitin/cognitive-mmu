@@ -1,4 +1,37 @@
-# Cognitive MMU v0.7
+# Cognitive MMU v0.8
+
+## Distributed Cognitive Memory Fabric & Multi-Agent Memory Coordination
+
+> **Current release: v0.8.** v0.1–v0.7 documentation follows below. See the
+> `V08_*.md` files for the audit, architecture, protocol, security, consistency,
+> benchmarks, research notes, API reference and migration guide.
+
+v0.8 adds a **Distributed Memory Fabric**: independent agent-local namespaces,
+explicitly shared team/project memory, a versioned registry with integrity
+hashes, RBAC with default-private access, a typed memory-exchange protocol,
+idempotent event logging, retryable synchronization, conflict detection and
+five documented resolution policies, scope-aware distributed retrieval and a
+resource-aware source scheduler.
+
+```powershell
+python -m app.main distributed status
+python -m app.main distributed agents
+python -m app.main distributed demo
+python -m app.main distributed benchmark
+```
+
+API group: `/distributed/*`. The three-agent demo shows a research agent
+publishing a verified finding, an architecture agent retrieving and updating
+it, a testing agent detecting a conflicting/stale claim, policy-based
+resolution, revocation, and an unauthorized private-memory request being denied.
+
+No real network transport, CRDTs, multi-node database or LLM agents are used;
+the fabric is a deterministic local implementation with measured events and
+state. Security and governance from v0.4 remain enforced.
+
+---
+
+# Cognitive MMU v0.7 documentation
 
 ## Adaptive Cognitive Memory Optimization & Self-Tuning Runtime
 
@@ -505,7 +538,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-125 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+136 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -528,7 +561,10 @@ budget, grounded answers, API endpoints and the vertical-slice benchmark,
 plus v0.7 tests for telemetry sanitization, explainable utility, adaptive
 retrieval/prediction learning, comparable cache policies, scheduler limits,
 feedback versioning/rollback, decision explanations, API endpoints, benchmarks
-and ablations.
+and ablations, plus v0.8 tests for two-agent sharing, three-agent collaboration,
+private isolation, unauthorized/revoked rejection, optimistic concurrency,
+conflict preservation/resolution, idempotent events, sync recovery, REST API
+and reproducible multi-agent benchmarks.
 
 ---
 

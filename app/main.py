@@ -35,6 +35,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     memory.add_argument("value", nargs="?", help="Task text or page id for the action")
 
+    distributed = sub.add_parser("distributed", help="Distributed memory fabric")
+    distributed.add_argument(
+        "action",
+        choices=[
+            "status", "agents", "publish", "share", "search", "sync",
+            "conflicts", "demo", "benchmark",
+        ],
+    )
+    distributed.add_argument("value", nargs="?", help="Query, memory id or agent id")
+    distributed.add_argument("--agent", default="agent_a", help="Agent id")
+    distributed.add_argument("--namespace", default="team_shared", help="Namespace id")
+
     multimodal = sub.add_parser("multimodal", help="Inspect multimodal memory")
     multimodal.add_argument(
         "action",
@@ -227,6 +239,60 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
         from .evaluation.memory_benchmark import run_all_memory_benchmarks
 
         print(json.dumps(run_all_memory_benchmarks(system.settings, system.store), indent=2, ensure_ascii=False))
+        return 0
+    return 1
+
+
+def cmd_distributed(
+    system: CognitiveMMUSystem, action: str, value: str | None,
+    agent: str, namespace: str,
+) -> int:
+    fabric = system.fabric
+    if action == "status":
+        print(fabric.format_status())
+        return 0
+    if action == "agents":
+        print(json.dumps([a.to_dict() for a in fabric.registry.list_agents()] if hasattr(fabric.registry, "list_agents") else
+                         system.store.rows("dist_agents", limit=100), indent=2))
+        return 0
+    if action == "publish":
+        if not value:
+            print("usage: python -m app.main distributed publish 'content' --namespace team", file=sys.stderr)
+            return 1
+        print(json.dumps(fabric.publish(namespace, agent, value, value[:80]), indent=2))
+        return 0
+    if action == "share":
+        if not value:
+            print("usage: python -m app.main distributed share MEMORY_ID --agent TARGET", file=sys.stderr)
+            return 1
+        print(json.dumps(fabric.exchange(
+            "SHARE_MEMORY", value, agent, destination_scope=namespace, to_agent_id=agent
+        ), indent=2))
+        return 0
+    if action == "search":
+        if not value:
+            print("usage: python -m app.main distributed search 'query'", file=sys.stderr)
+            return 1
+        print(json.dumps(fabric.search(value, agent), indent=2, ensure_ascii=False))
+        return 0
+    if action == "sync":
+        if not value:
+            print("usage: python -m app.main distributed sync MEMORY_ID --agent TARGET", file=sys.stderr)
+            return 1
+        print(json.dumps(fabric.sync.sync_memory(value, agent), indent=2))
+        return 0
+    if action == "conflicts":
+        print(json.dumps(fabric.conflicts.list_conflicts(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "demo":
+        from .distributed.demo import run_three_agent_demo
+
+        print(json.dumps(run_three_agent_demo(system.settings, system.store), indent=2, ensure_ascii=False))
+        return 0
+    if action == "benchmark":
+        from .evaluation.distributed_benchmark import run_all_distributed_benchmarks
+
+        print(json.dumps(run_all_distributed_benchmarks(system.settings), indent=2, ensure_ascii=False))
         return 0
     return 1
 
@@ -426,6 +492,10 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_cognitive(system, args.action, args.value)
         if args.command == "multimodal":
             return cmd_multimodal(system, args.action, args.value)
+        if args.command == "distributed":
+            return cmd_distributed(
+                system, args.action, args.value, args.agent, args.namespace
+            )
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

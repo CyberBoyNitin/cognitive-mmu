@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cognitive-mmu"
-version = "0.7.0"
-description = "Adaptive cognitive memory optimization and self-tuning runtime"
+version = "0.8.0"
+description = "Distributed cognitive memory fabric and multi-agent memory coordination"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",

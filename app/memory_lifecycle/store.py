@@ -17,6 +17,8 @@ _TABLES = {
     "media_assets", "evidence_units", "cross_modal_relationships", "multimodal_events",
     "multimodal_embeddings",
     "telemetry_events", "policy_versions", "policy_stats", "memory_decisions", "experiments",
+    "dist_agents", "dist_namespaces", "dist_memories", "dist_permissions",
+    "dist_sync_operations", "dist_conflicts", "dist_events",
 }
 
 

@@ -7,6 +7,7 @@ from typing import Any
 
 from .adaptive.controller import AdaptiveMemoryController
 from .cognitive.controller import CognitiveMemoryController
+from .distributed.controller import DistributedMemoryFabric
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
 from .inference.attention_observer import AttentionObserver, HuggingFaceAttentionAdapter
@@ -83,6 +84,7 @@ class CognitiveMMUSystem:
     cognitive: CognitiveMemoryController
     multimodal: MultimodalController
     adaptive: AdaptiveMemoryController
+    fabric: DistributedMemoryFabric
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
@@ -143,6 +145,7 @@ class CognitiveMMUSystem:
                 store, settings, semantic_manager=manager, cognitive=cognitive,
                 kv=kv, multimodal=multimodal,
             ),
+            fabric=DistributedMemoryFabric(store, settings),
             model=model,
             inference=inference,
             attention=attention,

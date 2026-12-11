@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.7")
+    version: str = _env_str(("CMMU_VERSION",), "0.8")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -351,6 +351,24 @@ class Settings:
     )
     telemetry_max_events: int = _env_int(("CMMU_TELEMETRY_MAX_EVENTS",), 10000)
 
+    # --- v0.8 distributed memory fabric -----------------------------------
+    enable_distributed_memory: bool = _env_bool(
+        ("CMMU_ENABLE_DISTRIBUTED_MEMORY", "ENABLE_DISTRIBUTED_MEMORY"), True
+    )
+    distributed_default_scope: str = _env_str(
+        ("CMMU_DISTRIBUTED_DEFAULT_SCOPE",), "private_agent"
+    )
+    distributed_sync_retries: int = _env_int(("CMMU_DISTRIBUTED_SYNC_RETRIES",), 3)
+    distributed_sync_timeout_ms: float = _env_float(
+        ("CMMU_DISTRIBUTED_SYNC_TIMEOUT_MS",), 500.0
+    )
+    distributed_retrieval_strategy: str = _env_str(
+        ("CMMU_DISTRIBUTED_RETRIEVAL_STRATEGY",), "hybrid"
+    )
+    distributed_conflict_policy: str = _env_str(
+        ("CMMU_DISTRIBUTED_CONFLICT_POLICY",), "preserve_both"
+    )
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -420,6 +438,21 @@ class Settings:
                 raise ValueError(f"{name} must be positive")
         if not 0 <= self.feedback_learning_rate <= 1:
             raise ValueError("feedback_learning_rate must be in [0, 1]")
+        if self.distributed_sync_retries <= 0 or self.distributed_sync_timeout_ms <= 0:
+            raise ValueError("distributed sync retries and timeout must be positive")
+        if self.distributed_default_scope not in {
+            "private_agent", "team_shared", "project_shared", "task_specific"
+        }:
+            raise ValueError("Invalid distributed_default_scope")
+        if self.distributed_retrieval_strategy not in {
+            "local_only", "shared", "selected_agent", "multi_namespace", "hybrid"
+        }:
+            raise ValueError("Invalid distributed_retrieval_strategy")
+        if self.distributed_conflict_policy not in {
+            "latest_verified", "source_authority", "evidence_strength",
+            "human_approval", "preserve_both",
+        }:
+            raise ValueError("Invalid distributed_conflict_policy")
         if self.memory_default_scope == "session":
             self.memory_default_scope = "private_session"
         if self.memory_default_scope not in {

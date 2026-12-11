@@ -46,4 +46,4 @@ def test_configuration_validation() -> None:
         replace(Settings(), prediction_threshold=1.5)
     with pytest.raises(ValueError):
         replace(Settings(), page_size=0)
-    assert Settings().version == "0.7"
+    assert Settings().version == "0.8"

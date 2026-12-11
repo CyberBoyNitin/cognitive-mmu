@@ -6,6 +6,7 @@ from typing import Any
 
 from fastapi import APIRouter, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from ..core.exceptions import CognitiveMMUError, InvalidPageIdError, PageNotFoundError
@@ -765,6 +766,165 @@ async def multimodal_statistics(request: Request) -> dict[str, Any]:
 @router.get("/multimodal/events")
 async def multimodal_events(request: Request, limit: int = 100) -> dict[str, Any]:
     return {"events": _system(request).store.rows("multimodal_events", order="id DESC", limit=limit)}
+
+
+# --- v0.8 distributed memory endpoints -----------------------------------
+def _fabric(request: Request):
+    controller = getattr(_system(request), "fabric", None)
+    if controller is None:
+        raise HTTPException(status_code=404, detail="Distributed memory fabric unavailable")
+    return controller
+
+
+class AgentRegisterRequest(BaseModel):
+    agent_id: str
+    owner_id: str = ""
+    role: str = "worker"
+    tenant_id: str = "default"
+    capabilities: list[str] = Field(default_factory=list)
+
+
+class NamespaceRequest(BaseModel):
+    namespace_id: str
+    owner_agent_id: str
+    scope: str = "private_agent"
+    tenant_id: str = "default"
+
+
+class PublishMemoryRequest(BaseModel):
+    namespace_id: str
+    owner_agent_id: str
+    content_reference: str
+    semantic_descriptor: str = ""
+    confidence: float = 0.0
+    provenance: dict[str, Any] = Field(default_factory=dict)
+
+
+class MemoryOperationRequest(BaseModel):
+    operation: str
+    memory_id: str
+    source_agent_id: str
+    destination_scope: str = "team_shared"
+    requester_agent_id: str | None = None
+    to_agent_id: str | None = None
+    content_reference: str = ""
+    semantic_descriptor: str = ""
+    confidence: float = 0.0
+    version: int = 1
+
+
+class DistributedSearchRequest(BaseModel):
+    query: str = Field(min_length=1)
+    agent_id: str
+    strategy: str | None = None
+    top_k: int = Field(default=8, ge=1, le=50)
+
+
+class ConflictResolveRequestV08(BaseModel):
+    conflict_id: str
+    policy: str | None = None
+
+
+class PermissionRequest(BaseModel):
+    memory_id: str
+    agent_id: str
+    permission: str
+    granted_by: str
+
+
+@router.post("/distributed/agents")
+async def register_agent(request: Request, body: AgentRegisterRequest) -> dict[str, Any]:
+    return _fabric(request).register_agent(body.agent_id, **body.model_dump(exclude={"agent_id"}))
+
+
+@router.post("/distributed/namespaces")
+async def create_namespace(request: Request, body: NamespaceRequest) -> dict[str, Any]:
+    return _fabric(request).create_namespace(**body.model_dump())
+
+
+@router.post("/distributed/memories")
+async def publish_memory(request: Request, body: PublishMemoryRequest) -> dict[str, Any]:
+    payload = body.model_dump()
+    payload["content"] = payload.pop("content_reference")
+    return _fabric(request).publish(**payload)
+
+
+@router.get("/distributed/memories")
+async def list_memories(request: Request, namespace_id: str | None = None) -> dict[str, Any]:
+    return {"memories": [m.to_dict() for m in _fabric(request).registry.list_memories(namespace_id)]}
+
+
+@router.post("/distributed/operations")
+async def memory_operation(request: Request, body: MemoryOperationRequest) -> dict[str, Any]:
+    payload = body.model_dump(
+        exclude_none=True,
+        exclude={"operation", "memory_id", "source_agent_id"},
+    )
+    return _fabric(request).exchange(
+        body.operation, body.memory_id, body.source_agent_id, **payload
+    )
+
+
+@router.post("/distributed/search")
+async def distributed_search(request: Request, body: DistributedSearchRequest) -> dict[str, Any]:
+    results = _fabric(request).search(
+        body.query, body.agent_id, strategy=body.strategy, top_k=body.top_k
+    )
+    return {"results": results}
+
+
+@router.post("/distributed/sync/{memory_id}/{target_agent}")
+async def distributed_sync(memory_id: str, target_agent: str, request: Request) -> dict[str, Any]:
+    return _fabric(request).sync.sync_memory(memory_id, target_agent)
+
+
+@router.get("/distributed/status")
+async def distributed_status(request: Request) -> dict[str, Any]:
+    return _fabric(request).status()
+
+
+@router.get("/distributed/inspect/{memory_id}")
+async def distributed_inspect(memory_id: str, request: Request) -> dict[str, Any]:
+    result = _fabric(request).inspect(memory_id)
+    if not result:
+        raise HTTPException(status_code=404, detail=f"Unknown memory: {memory_id}")
+    return result
+
+
+@router.get("/distributed/conflicts")
+async def distributed_conflicts(request: Request) -> dict[str, Any]:
+    return {"conflicts": _fabric(request).conflicts.list_conflicts()}
+
+
+@router.post("/distributed/conflicts/resolve")
+async def distributed_resolve(request: Request, body: ConflictResolveRequestV08) -> dict[str, Any]:
+    return _fabric(request).conflicts.resolve(body.conflict_id, body.policy)
+
+
+@router.post("/distributed/permissions")
+async def distributed_grant(request: Request, body: PermissionRequest) -> dict[str, Any]:
+    ok = _fabric(request).governance.grant(
+        body.memory_id, body.agent_id, body.permission, body.granted_by
+    )
+    return {"granted": ok}
+
+
+@router.delete("/distributed/permissions/{memory_id}/{agent_id}")
+async def distributed_revoke(memory_id: str, agent_id: str, request: Request) -> dict[str, Any]:
+    return {"revoked": _fabric(request).governance.revoke(memory_id, agent_id)}
+
+
+@router.get("/distributed/events")
+async def distributed_events(request: Request, limit: int = 100) -> dict[str, Any]:
+    return {"events": _fabric(request).events.list(limit=limit)}
+
+
+@router.post("/distributed/benchmark")
+async def distributed_benchmark(request: Request) -> dict[str, Any]:
+    from ..evaluation.distributed_benchmark import run_all_distributed_benchmarks
+
+    fabric = _fabric(request)
+    return await run_in_threadpool(run_all_distributed_benchmarks, fabric.settings)
 
 
 @router.get("/inspector", response_class=HTMLResponse)
