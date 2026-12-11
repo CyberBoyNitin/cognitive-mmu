@@ -19,6 +19,9 @@ _TABLES = {
     "telemetry_events", "policy_versions", "policy_stats", "memory_decisions", "experiments",
     "dist_agents", "dist_namespaces", "dist_memories", "dist_permissions",
     "dist_sync_operations", "dist_conflicts", "dist_events",
+    "integrity_memories", "evidence_records", "verification_runs",
+    "trust_transitions", "revalidation_schedule", "quarantine_records",
+    "verification_events",
 }
 
 

@@ -35,6 +35,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     memory.add_argument("value", nargs="?", help="Task text or page id for the action")
 
+    integrity = sub.add_parser("integrity", help="Memory integrity and verification")
+    integrity.add_argument(
+        "action",
+        choices=[
+            "status", "verify", "inspect", "retrieve", "quarantine",
+            "restore", "drift", "schedule", "benchmark",
+        ],
+    )
+    integrity.add_argument("value", nargs="?", help="Memory id, query or claim")
+    integrity.add_argument("--policy", default="balanced", help="Trust retrieval policy")
+
     distributed = sub.add_parser("distributed", help="Distributed memory fabric")
     distributed.add_argument(
         "action",
@@ -239,6 +250,49 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
         from .evaluation.memory_benchmark import run_all_memory_benchmarks
 
         print(json.dumps(run_all_memory_benchmarks(system.settings, system.store), indent=2, ensure_ascii=False))
+        return 0
+    return 1
+
+
+def cmd_integrity(
+    system: CognitiveMMUSystem, action: str, value: str | None, policy: str
+) -> int:
+    controller = system.integrity
+    if action == "status":
+        print(controller.format_status())
+        return 0
+    if action == "benchmark":
+        from .evaluation.integrity_benchmark import run_all_integrity_benchmarks
+
+        print(json.dumps(run_all_integrity_benchmarks(system.settings), indent=2, ensure_ascii=False))
+        return 0
+    if not value:
+        print("usage: python -m app.main integrity VERB VALUE", file=sys.stderr)
+        return 1
+    if action == "verify":
+        print(json.dumps(controller.verify(value), indent=2, ensure_ascii=False))
+        return 0
+    if action == "inspect":
+        result = controller.inspector.inspect(value)
+        if not result:
+            print(f"Unknown memory: {value}", file=sys.stderr)
+            return 1
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0
+    if action == "retrieve":
+        print(json.dumps(controller.retrieve(value, policy), indent=2, ensure_ascii=False))
+        return 0
+    if action == "quarantine":
+        print(json.dumps({"quarantined": controller.quarantine(value, "operator request")}, indent=2))
+        return 0
+    if action == "restore":
+        print(json.dumps({"restored": controller.restore(value)}, indent=2))
+        return 0
+    if action == "drift":
+        print(json.dumps(controller.detect_drift(value.split("|")[0], value), indent=2, ensure_ascii=False))
+        return 0
+    if action == "schedule":
+        print(json.dumps(controller.schedule_revalidation(value), indent=2))
         return 0
     return 1
 
@@ -496,6 +550,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_distributed(
                 system, args.action, args.value, args.agent, args.namespace
             )
+        if args.command == "integrity":
+            return cmd_integrity(system, args.action, args.value, args.policy)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

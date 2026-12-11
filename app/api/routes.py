@@ -927,6 +927,145 @@ async def distributed_benchmark(request: Request) -> dict[str, Any]:
     return await run_in_threadpool(run_all_distributed_benchmarks, fabric.settings)
 
 
+# --- v0.9 memory integrity endpoints -------------------------------------
+def _integrity(request: Request):
+    controller = getattr(_system(request), "integrity", None)
+    if controller is None:
+        raise HTTPException(status_code=404, detail="Memory integrity subsystem unavailable")
+    return controller
+
+
+class RegisterMemoryRequest(BaseModel):
+    memory_id: str
+    content_preview: str
+    source_id: str = ""
+    source_agent_id: str = ""
+    confidence: float = 0.0
+    evidence_refs: list[str] = Field(default_factory=list)
+    temporal_validity: dict[str, Any] = Field(default_factory=dict)
+    namespace_id: str = ""
+
+
+class AddEvidenceRequest(BaseModel):
+    evidence_id: str
+    memory_id: str
+    content_preview: str
+    source_id: str = ""
+    trust_level: str = "SOURCE_UNVERIFIED"
+    valid_until: str = ""
+
+
+class VerifyRequest(BaseModel):
+    memory_id: str
+    verified_by: str = "system"
+
+
+class DriftRequest(BaseModel):
+    memory_id: str
+    new_claim: str
+    source_id: str = ""
+
+
+class TrustRetrieveRequest(BaseModel):
+    query: str = Field(min_length=1)
+    policy: str | None = None
+
+
+class QuarantineRequest(BaseModel):
+    memory_id: str
+    reason: str
+    actor: str = "system"
+
+
+class RestoreRequest(BaseModel):
+    memory_id: str
+    state: str = "VERIFIED"
+    actor: str = "system"
+
+
+@router.post("/integrity/memories")
+async def integrity_register(request: Request, body: RegisterMemoryRequest) -> dict[str, Any]:
+    return _integrity(request).register_memory(**body.model_dump()).to_dict()
+
+
+@router.get("/integrity/memories")
+async def integrity_list(request: Request) -> dict[str, Any]:
+    return {"memories": _system(request).store.rows("integrity_memories", limit=200)}
+
+
+@router.post("/integrity/evidence")
+async def integrity_evidence(request: Request, body: AddEvidenceRequest) -> dict[str, Any]:
+    payload = body.model_dump()
+    payload.pop("memory_id")
+    return _integrity(request).add_evidence(body.memory_id, **payload)
+
+
+@router.post("/integrity/verify")
+async def integrity_verify(request: Request, body: VerifyRequest) -> dict[str, Any]:
+    return _integrity(request).verify(body.memory_id, body.verified_by)
+
+
+@router.post("/integrity/drift")
+async def integrity_drift(request: Request, body: DriftRequest) -> dict[str, Any]:
+    return _integrity(request).detect_drift(body.memory_id, body.new_claim, body.source_id)
+
+
+@router.post("/integrity/retrieve")
+async def integrity_retrieve(request: Request, body: TrustRetrieveRequest) -> dict[str, Any]:
+    return {"results": _integrity(request).retrieve(body.query, body.policy)}
+
+
+@router.post("/integrity/revalidate")
+async def integrity_revalidate(request: Request, memory_id: str) -> dict[str, Any]:
+    return {"scheduled": _integrity(request).schedule_revalidation(memory_id)}
+
+
+@router.post("/integrity/process-due")
+async def integrity_process_due(request: Request) -> dict[str, Any]:
+    return {"results": _integrity(request).process_due()}
+
+
+@router.post("/integrity/quarantine")
+async def integrity_quarantine(request: Request, body: QuarantineRequest) -> dict[str, Any]:
+    return {"quarantined": _integrity(request).quarantine(
+        body.memory_id, body.reason, actor=body.actor
+    )}
+
+
+@router.post("/integrity/restore")
+async def integrity_restore(request: Request, body: RestoreRequest) -> dict[str, Any]:
+    return {"restored": _integrity(request).restore(
+        body.memory_id, body.state, body.actor
+    )}
+
+
+@router.get("/integrity/inspect/{memory_id}")
+async def integrity_inspect(memory_id: str, request: Request) -> dict[str, Any]:
+    result = _integrity(request).inspector.inspect(memory_id)
+    if not result:
+        raise HTTPException(status_code=404, detail=f"Unknown memory: {memory_id}")
+    return result
+
+
+@router.get("/integrity/status")
+async def integrity_status(request: Request) -> dict[str, Any]:
+    return _integrity(request).status()
+
+
+@router.get("/integrity/events")
+async def integrity_events(request: Request, limit: int = 100) -> dict[str, Any]:
+    return {"events": _integrity(request).telemetry.list(limit=limit)}
+
+
+@router.post("/integrity/benchmark")
+async def integrity_benchmark(request: Request) -> dict[str, Any]:
+    from ..evaluation.integrity_benchmark import run_all_integrity_benchmarks
+
+    return await run_in_threadpool(
+        run_all_integrity_benchmarks, _integrity(request).settings
+    )
+
+
 @router.get("/inspector", response_class=HTMLResponse)
 async def inspector() -> str:
     from .inspector import INSPECTOR_HTML

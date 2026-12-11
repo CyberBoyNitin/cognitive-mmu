@@ -1,4 +1,35 @@
-# Cognitive MMU v0.8
+# Cognitive MMU v0.9
+
+## Memory Integrity, Evidence Verification & Self-Validation Engine
+
+> **Current release: v0.9.** v0.1–v0.8 documentation follows below. See the
+> `V09_*.md` files for architecture, integrity model, verification engine,
+> trust policies, temporal validity, distributed verification, benchmarks,
+> research notes, API reference and migration.
+
+v0.9 adds active verification of stored memories before reuse: evidence
+records, four verification strategies (plus optional advisory LLM), a trust
+state machine, temporal validity policies, drift detection, revalidation
+scheduling, trust-aware retrieval, quarantine/restore and an explainable
+verification inspector. Semantic similarity never overrides verification
+status, and a hash proves artifact integrity — not factual truth.
+
+```powershell
+python -m app.main integrity status
+python -m app.main integrity verify MEMORY_ID
+python -m app.main integrity inspect MEMORY_ID
+python -m app.main integrity retrieve "jwt config"
+python -m app.main integrity benchmark
+```
+
+API group: `/integrity/*`. Benchmarks compare standard semantic retrieval,
+governed provenance and trust-aware verification with false-acceptance/false-
+rejection metrics and ablations. No memory is deleted merely because it cannot
+currently be verified.
+
+---
+
+# Cognitive MMU v0.8 documentation
 
 ## Distributed Cognitive Memory Fabric & Multi-Agent Memory Coordination
 
@@ -538,7 +569,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-136 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+149 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -564,7 +595,10 @@ feedback versioning/rollback, decision explanations, API endpoints, benchmarks
 and ablations, plus v0.8 tests for two-agent sharing, three-agent collaboration,
 private isolation, unauthorized/revoked rejection, optimistic concurrency,
 conflict preservation/resolution, idempotent events, sync recovery, REST API
-and reproducible multi-agent benchmarks.
+and reproducible multi-agent benchmarks, plus v0.9 tests for evidence
+verification, missing/invalid evidence, trust transitions, temporal expiry,
+drift, quarantine/restore, trust-aware retrieval, unauthorized verification
+changes, revalidation, API endpoints and measured integrity benchmarks.
 
 ---
 

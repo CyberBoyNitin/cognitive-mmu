@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.8")
+    version: str = _env_str(("CMMU_VERSION",), "0.9")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)
@@ -369,6 +369,25 @@ class Settings:
         ("CMMU_DISTRIBUTED_CONFLICT_POLICY",), "preserve_both"
     )
 
+    # --- v0.9 memory integrity and verification ----------------------------
+    enable_memory_verification: bool = _env_bool(
+        ("CMMU_ENABLE_MEMORY_VERIFICATION", "ENABLE_MEMORY_VERIFICATION"), True
+    )
+    trust_retrieval_policy: str = _env_str(
+        ("CMMU_TRUST_RETRIEVAL_POLICY",), "balanced"
+    )
+    verification_strategies: str = _env_str(
+        ("CMMU_VERIFICATION_STRATEGIES",),
+        "exact_source,structured,semantic,rule_based",
+    )
+    default_memory_ttl_hours: float = _env_float(("CMMU_DEFAULT_MEMORY_TTL_HOURS",), 720.0)
+    revalidation_interval_hours: float = _env_float(
+        ("CMMU_REVALIDATION_INTERVAL_HOURS",), 168.0
+    )
+    max_verifications_per_batch: int = _env_int(("CMMU_MAX_VERIFICATIONS_PER_BATCH",), 20)
+    verification_timeout_ms: float = _env_float(("CMMU_VERIFICATION_TIMEOUT_MS",), 250.0)
+    allow_llm_verification: bool = _env_bool(("CMMU_ALLOW_LLM_VERIFICATION",), False)
+
     def __post_init__(self) -> None:
         if self.prefetch_mode not in _VALID_MODES:
             raise ValueError(
@@ -453,6 +472,21 @@ class Settings:
             "human_approval", "preserve_both",
         }:
             raise ValueError("Invalid distributed_conflict_policy")
+        if self.trust_retrieval_policy not in {"strict", "balanced", "exploratory"}:
+            raise ValueError("Invalid trust_retrieval_policy")
+        for name in (
+            "default_memory_ttl_hours", "revalidation_interval_hours",
+            "max_verifications_per_batch", "verification_timeout_ms",
+        ):
+            if getattr(self, name) <= 0:
+                raise ValueError(f"{name} must be positive")
+        valid_strategies = {
+            "exact_source", "structured", "semantic", "rule_based", "llm_assisted"
+        }
+        if not set(
+            s.strip() for s in self.verification_strategies.split(",") if s.strip()
+        ) <= valid_strategies:
+            raise ValueError("Invalid verification strategy")
         if self.memory_default_scope == "session":
             self.memory_default_scope = "private_session"
         if self.memory_default_scope not in {

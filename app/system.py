@@ -8,6 +8,7 @@ from typing import Any
 from .adaptive.controller import AdaptiveMemoryController
 from .cognitive.controller import CognitiveMemoryController
 from .distributed.controller import DistributedMemoryFabric
+from .integrity.controller import MemoryIntegrityController
 from .core.config import Settings
 from .core.tokenizer import Tokenizer
 from .inference.attention_observer import AttentionObserver, HuggingFaceAttentionAdapter
@@ -85,6 +86,7 @@ class CognitiveMMUSystem:
     multimodal: MultimodalController
     adaptive: AdaptiveMemoryController
     fabric: DistributedMemoryFabric
+    integrity: MemoryIntegrityController
     model: ChatModel
     inference: InferenceLoop
     attention: AttentionObserver
@@ -146,6 +148,7 @@ class CognitiveMMUSystem:
                 kv=kv, multimodal=multimodal,
             ),
             fabric=DistributedMemoryFabric(store, settings),
+            integrity=MemoryIntegrityController(store, settings),
             model=model,
             inference=inference,
             attention=attention,

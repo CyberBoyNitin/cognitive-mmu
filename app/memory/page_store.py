@@ -141,6 +141,87 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V9_SCHEMA = """
+CREATE TABLE IF NOT EXISTS integrity_memories (
+    memory_id          TEXT PRIMARY KEY,
+    source_id          TEXT NOT NULL DEFAULT '',
+    source_agent_id    TEXT NOT NULL DEFAULT '',
+    content_preview    TEXT NOT NULL DEFAULT '',
+    creation_timestamp TEXT NOT NULL,
+    last_verified_timestamp TEXT NOT NULL DEFAULT '',
+    evidence_refs_json TEXT NOT NULL DEFAULT '[]',
+    confidence         REAL NOT NULL DEFAULT 0,
+    verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED',
+    temporal_validity_json TEXT NOT NULL DEFAULT '{}',
+    provenance_json    TEXT NOT NULL DEFAULT '{}',
+    version            INTEGER NOT NULL DEFAULT 1,
+    integrity_score    REAL NOT NULL DEFAULT 0,
+    namespace_id       TEXT NOT NULL DEFAULT '',
+    metadata_json      TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS evidence_records (
+    evidence_id      TEXT PRIMARY KEY,
+    memory_id        TEXT NOT NULL,
+    source_id        TEXT NOT NULL DEFAULT '',
+    evidence_type    TEXT NOT NULL DEFAULT 'DOCUMENT',
+    content_preview  TEXT NOT NULL DEFAULT '',
+    integrity_hash   TEXT NOT NULL DEFAULT '',
+    valid_from       TEXT NOT NULL DEFAULT '',
+    valid_until      TEXT NOT NULL DEFAULT '',
+    trust_level      TEXT NOT NULL DEFAULT 'SOURCE_UNVERIFIED',
+    created_at       TEXT NOT NULL,
+    metadata_json    TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS verification_runs (
+    run_id           TEXT PRIMARY KEY,
+    memory_id        TEXT NOT NULL,
+    strategy         TEXT NOT NULL,
+    result           TEXT NOT NULL DEFAULT 'FAILED',
+    score            REAL NOT NULL DEFAULT 0,
+    reasons_json     TEXT NOT NULL DEFAULT '[]',
+    evidence_json    TEXT NOT NULL DEFAULT '{}',
+    latency_ms       REAL NOT NULL DEFAULT 0,
+    verified_by      TEXT NOT NULL DEFAULT '',
+    timestamp        TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS trust_transitions (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    memory_id        TEXT NOT NULL,
+    from_state       TEXT NOT NULL,
+    to_state         TEXT NOT NULL,
+    reason           TEXT NOT NULL DEFAULT '',
+    actor            TEXT NOT NULL DEFAULT '',
+    policy_version   TEXT NOT NULL DEFAULT '',
+    timestamp        TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS revalidation_schedule (
+    memory_id        TEXT PRIMARY KEY,
+    priority         REAL NOT NULL DEFAULT 0,
+    due_at           TEXT NOT NULL,
+    reason           TEXT NOT NULL DEFAULT '',
+    attempts         INTEGER NOT NULL DEFAULT 0,
+    status           TEXT NOT NULL DEFAULT 'PENDING'
+);
+CREATE TABLE IF NOT EXISTS quarantine_records (
+    memory_id        TEXT PRIMARY KEY,
+    reason           TEXT NOT NULL DEFAULT '',
+    evidence_json    TEXT NOT NULL DEFAULT '{}',
+    quarantined_by   TEXT NOT NULL DEFAULT '',
+    quarantined_at   TEXT NOT NULL,
+    restored_at      TEXT NOT NULL DEFAULT '',
+    status           TEXT NOT NULL DEFAULT 'QUARANTINED'
+);
+CREATE TABLE IF NOT EXISTS verification_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type  TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    timestamp   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_integrity_status ON integrity_memories(verification_status);
+CREATE INDEX IF NOT EXISTS idx_evidence_mem ON evidence_records(memory_id);
+CREATE INDEX IF NOT EXISTS idx_verify_mem ON verification_runs(memory_id);
+CREATE INDEX IF NOT EXISTS idx_reval_due ON revalidation_schedule(due_at);
+"""
 _V8_SCHEMA = """
 CREATE TABLE IF NOT EXISTS dist_agents (
     agent_id         TEXT PRIMARY KEY,
@@ -607,7 +688,7 @@ class PageStore:
         with self._lock:
             self._conn.executescript(
                 _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
-                + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA + _V8_SCHEMA
+                + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA + _V8_SCHEMA + _V9_SCHEMA
             )
             self._conn.commit()
 

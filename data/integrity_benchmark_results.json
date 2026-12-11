@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v0.9",
+    "generated_at": "2026-12-11T06:21:50",
+    "methodology": "Deterministic synthetic memories; real verification runs, trust transitions and telemetry."
+  },
+  "scenarios": [
+    {
+      "mode": "standard_semantic",
+      "retrieval_precision": 0.5,
+      "false_acceptance_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "outdated_detected": false,
+      "contradiction_detected": false,
+      "latency_ms": 0.013,
+      "status": {
+        "enabled": true,
+        "memories": 6,
+        "by_trust_state": {
+          "UNVERIFIED": 6
+        },
+        "evidence_records": 3,
+        "verification_runs": 0,
+        "telemetry": {
+          "total": 0,
+          "by_type": {},
+          "verification_success_rate": 0.0,
+          "quarantine_frequency": 0,
+          "stale_detected": 0,
+          "note": "Activity volume is not a quality metric."
+        },
+        "revalidation": {
+          "scheduled": 0,
+          "pending": 0,
+          "completed": 0
+        },
+        "quarantined": 0,
+        "trust_policy": "balanced"
+      },
+      "policy": "exploratory"
+    },
+    {
+      "mode": "governed_provenance",
+      "retrieval_precision": 0.5,
+      "false_acceptance_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "outdated_detected": false,
+      "contradiction_detected": false,
+      "latency_ms": 3.301,
+      "status": {
+        "enabled": true,
+        "memories": 6,
+        "by_trust_state": {
+          "UNVERIFIED": 6
+        },
+        "evidence_records": 3,
+        "verification_runs": 0,
+        "telemetry": {
+          "total": 0,
+          "by_type": {},
+          "verification_success_rate": 0.0,
+          "quarantine_frequency": 0,
+          "stale_detected": 0,
+          "note": "Activity volume is not a quality metric."
+        },
+        "revalidation": {
+          "scheduled": 0,
+          "pending": 0,
+          "completed": 0
+        },
+        "quarantined": 0,
+        "trust_policy": "balanced"
+      },
+      "policy": "exploratory"
+    },
+    {
+      "mode": "trust_aware",
+      "retrieval_precision": 1.0,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.0,
+      "outdated_detected": true,
+      "contradiction_detected": true,
+      "latency_ms": 1214.961,
+      "status": {
+        "enabled": true,
+        "memories": 6,
+        "by_trust_state": {
+          "VERIFIED": 3,
+          "OUTDATED": 1,
+          "CONFLICTED": 1,
+          "UNVERIFIED": 1
+        },
+        "evidence_records": 3,
+        "verification_runs": 30,
+        "telemetry": {
+          "total": 16,
+          "by_type": {
+            "MEMORY_CONTRADICTION_FOUND": 1,
+            "MEMORY_VERIFICATION_COMPLETED": 3,
+            "MEMORY_VERIFICATION_FAILED": 3,
+            "MEMORY_VERIFICATION_STARTED": 6,
+            "TRUST_POLICY_APPLIED": 3
+          },
+          "verification_success_rate": 0.5,
+          "quarantine_frequency": 0,
+          "stale_detected": 0,
+          "note": "Activity volume is not a quality metric."
+        },
+        "revalidation": {
+          "scheduled": 0,
+          "pending": 0,
+          "completed": 0
+        },
+        "quarantined": 0,
+        "trust_policy": "balanced"
+      },
+      "policy": "strict"
+    }
+  ],
+  "ablations": [
+    {
+      "disabled": [
+        "verification"
+      ],
+      "status": {
+        "UNVERIFIED": 5,
+        "CONFLICTED": 1
+      },
+      "events": 1
+    },
+    {
+      "disabled": [
+        "temporal"
+      ],
+      "status": {
+        "VERIFIED": 1,
+        "UNVERIFIED": 4,
+        "CONFLICTED": 1
+      },
+      "events": 3
+    },
+    {
+      "disabled": [
+        "drift"
+      ],
+      "status": {
+        "VERIFIED": 1,
+        "UNVERIFIED": 5
+      },
+      "events": 2
+    },
+    {
+      "disabled": [
+        "quarantine"
+      ],
+      "status": {
+        "VERIFIED": 1,
+        "UNVERIFIED": 4,
+        "CONFLICTED": 1
+      },
+      "events": 3
+    }
+  ],
+  "report_markdown": "# Cognitive MMU v0.9 Integrity Benchmarks\n\n- standard_semantic: precision=0.50, false_accept=1.00, outdated_detected=False, latency_ms=0.013\n- governed_provenance: precision=0.50, false_accept=1.00, outdated_detected=False, latency_ms=3.301\n- trust_aware: precision=1.00, false_accept=0.00, outdated_detected=True, latency_ms=1214.961\n- ablation ['verification']: states={'UNVERIFIED': 5, 'CONFLICTED': 1}\n- ablation ['temporal']: states={'VERIFIED': 1, 'UNVERIFIED': 4, 'CONFLICTED': 1}\n- ablation ['drift']: states={'VERIFIED': 1, 'UNVERIFIED': 5}\n- ablation ['quarantine']: states={'VERIFIED': 1, 'UNVERIFIED': 4, 'CONFLICTED': 1}"
+}
