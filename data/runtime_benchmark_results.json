@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v1.0.0",
+    "methodology": "Deterministic synthetic workload; real SQLite and runtime state.",
+    "seed": 42
+  },
+  "scenarios": [
+    {
+      "mode": "basic",
+      "queries": 3,
+      "retrieval_accuracy": 1.0,
+      "latency_ms": 54.128,
+      "unified_memories": 3,
+      "context_tokens": 0,
+      "prefetch_mode": "conservative"
+    },
+    {
+      "mode": "deterministic",
+      "queries": 3,
+      "retrieval_accuracy": 1.0,
+      "latency_ms": 56.164,
+      "unified_memories": 3,
+      "context_tokens": 0,
+      "prefetch_mode": "disabled"
+    },
+    {
+      "mode": "adaptive",
+      "queries": 3,
+      "retrieval_accuracy": 1.0,
+      "latency_ms": 52.627,
+      "unified_memories": 3,
+      "context_tokens": 0,
+      "prefetch_mode": "conservative"
+    }
+  ],
+  "report_markdown": "# Cognitive MMU v1.0 Runtime Benchmark\n\n- basic: accuracy=1.00, latency_ms=54.128, context_tokens=0\n- deterministic: accuracy=1.00, latency_ms=56.164, context_tokens=0\n- adaptive: accuracy=1.00, latency_ms=52.627, context_tokens=0"
+}

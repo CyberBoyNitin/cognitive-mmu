@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cognitive-mmu"
-version = "0.9.0"
-description = "Memory integrity, evidence verification and self-validation engine"
+version = "1.0.0"
+description = "Unified Cognitive Memory Runtime — stable major release"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",

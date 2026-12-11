@@ -21,7 +21,7 @@ _TABLES = {
     "dist_sync_operations", "dist_conflicts", "dist_events",
     "integrity_memories", "evidence_records", "verification_runs",
     "trust_transitions", "revalidation_schedule", "quarantine_records",
-    "verification_events",
+    "verification_events", "unified_memories",
 }
 
 

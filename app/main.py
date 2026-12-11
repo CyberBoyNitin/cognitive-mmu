@@ -35,6 +35,17 @@ def build_parser() -> argparse.ArgumentParser:
     )
     memory.add_argument("value", nargs="?", help="Task text or page id for the action")
 
+    runtime = sub.add_parser("runtime", help="Unified v1.0 runtime")
+    runtime.add_argument(
+        "action",
+        choices=[
+            "status", "store", "retrieve", "verify", "inspect",
+            "migrate", "benchmark", "examples",
+        ],
+    )
+    runtime.add_argument("value", nargs="?", help="Content, query or memory id")
+    runtime.add_argument("--config", default=None, help="Runtime config file")
+
     integrity = sub.add_parser("integrity", help="Memory integrity and verification")
     integrity.add_argument(
         "action",
@@ -252,6 +263,56 @@ def cmd_memory(system: CognitiveMMUSystem, action: str | None, value: str | None
         print(json.dumps(run_all_memory_benchmarks(system.settings, system.store), indent=2, ensure_ascii=False))
         return 0
     return 1
+
+
+def cmd_runtime(system: CognitiveMMUSystem, action: str, value: str | None, config: str | None) -> int:
+    from .runtime.sync import CognitiveRuntimeSync
+
+    if action == "benchmark":
+        from .runtime.benchmark import run_release_benchmark
+
+        print(json.dumps(run_release_benchmark(), indent=2, ensure_ascii=False))
+        return 0
+    if action == "examples":
+        from .runtime.examples import EXAMPLES
+
+        print(json.dumps(
+            {name: example() for name, example in EXAMPLES.items()},
+            indent=2, ensure_ascii=False,
+        ))
+        return 0
+    runtime = CognitiveRuntimeSync(config) if config else CognitiveRuntimeSync()
+    runtime.initialize()
+    try:
+        if action == "status":
+            print(json.dumps(runtime.status(), indent=2, ensure_ascii=False))
+        elif action == "store":
+            if not value:
+                print("usage: python -m app.main runtime store CONTENT", file=sys.stderr)
+                return 1
+            print(json.dumps(runtime.store(value), indent=2))
+        elif action == "retrieve":
+            if not value:
+                print("usage: python -m app.main runtime retrieve QUERY", file=sys.stderr)
+                return 1
+            print(json.dumps(runtime.retrieve(value), indent=2, ensure_ascii=False))
+        elif action == "verify":
+            if not value:
+                print("usage: python -m app.main runtime verify MEMORY_ID", file=sys.stderr)
+                return 1
+            print(json.dumps(runtime.verify(value), indent=2, ensure_ascii=False))
+        elif action == "inspect":
+            if not value:
+                print("usage: python -m app.main runtime inspect MEMORY_ID", file=sys.stderr)
+                return 1
+            print(json.dumps(runtime.runtime.system.integrity.inspector.inspect(value), indent=2, ensure_ascii=False))
+        elif action == "migrate":
+            print(json.dumps({"migrated": runtime.runtime.unified.migrate_from_v09()}, indent=2))
+        else:
+            return 1
+    finally:
+        runtime.shutdown()
+    return 0
 
 
 def cmd_integrity(
@@ -552,6 +613,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         if args.command == "integrity":
             return cmd_integrity(system, args.action, args.value, args.policy)
+        if args.command == "runtime":
+            return cmd_runtime(system, args.action, args.value, args.config)
         if args.command == "benchmark":
             from .evaluation.benchmark import run_all_benchmarks
             from .evaluation.benchmark_v2 import run_v2_benchmarks

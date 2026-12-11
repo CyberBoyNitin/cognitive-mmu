@@ -53,7 +53,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 class Settings:
     """Runtime configuration with validation of all numeric/enum values."""
 
-    version: str = _env_str(("CMMU_VERSION",), "0.9")
+    version: str = _env_str(("CMMU_VERSION",), "1.0.0")
 
     # --- v0.1 core -------------------------------------------------------
     max_l1_tokens: int = _env_int(("CMMU_MAX_L1_TOKENS", "MAX_L1_TOKENS"), 4096)

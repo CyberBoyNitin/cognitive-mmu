@@ -141,6 +141,35 @@ CREATE TABLE IF NOT EXISTS learning_counters (
     value INTEGER NOT NULL DEFAULT 0
 );
 """
+_V10_SCHEMA = """
+CREATE TABLE IF NOT EXISTS unified_memories (
+    memory_id          TEXT PRIMARY KEY,
+    namespace_id       TEXT NOT NULL DEFAULT 'default',
+    owner_id           TEXT NOT NULL DEFAULT '',
+    agent_id           TEXT NOT NULL DEFAULT '',
+    task_id            TEXT NOT NULL DEFAULT '',
+    content_reference  TEXT NOT NULL DEFAULT '',
+    semantic_descriptor TEXT NOT NULL DEFAULT '',
+    embedding_reference TEXT NOT NULL DEFAULT '',
+    memory_type        TEXT NOT NULL DEFAULT 'SEMANTIC',
+    source_id          TEXT NOT NULL DEFAULT '',
+    provenance_json    TEXT NOT NULL DEFAULT '{}',
+    creation_timestamp TEXT NOT NULL,
+    update_timestamp   TEXT NOT NULL,
+    last_accessed_timestamp TEXT NOT NULL DEFAULT '',
+    version            INTEGER NOT NULL DEFAULT 1,
+    confidence         REAL NOT NULL DEFAULT 0,
+    verification_status TEXT NOT NULL DEFAULT 'UNVERIFIED',
+    temporal_validity_json TEXT NOT NULL DEFAULT '{}',
+    access_policy_json TEXT NOT NULL DEFAULT '{}',
+    storage_location   TEXT NOT NULL DEFAULT '',
+    integrity_metadata_json TEXT NOT NULL DEFAULT '{}',
+    schema_version     INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX IF NOT EXISTS idx_unified_namespace ON unified_memories(namespace_id);
+CREATE INDEX IF NOT EXISTS idx_unified_type ON unified_memories(memory_type);
+CREATE INDEX IF NOT EXISTS idx_unified_agent ON unified_memories(agent_id);
+"""
 _V9_SCHEMA = """
 CREATE TABLE IF NOT EXISTS integrity_memories (
     memory_id          TEXT PRIMARY KEY,
@@ -689,6 +718,7 @@ class PageStore:
             self._conn.executescript(
                 _DOCUMENT_SCHEMA + _PAGE_SCHEMA + _EXTRA_SCHEMA + _V2_SCHEMA
                 + _V3_SCHEMA + _V6_SCHEMA + _V7_SCHEMA + _V8_SCHEMA + _V9_SCHEMA
+                + _V10_SCHEMA
             )
             self._conn.commit()
 

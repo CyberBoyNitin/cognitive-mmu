@@ -1066,6 +1066,84 @@ async def integrity_benchmark(request: Request) -> dict[str, Any]:
     )
 
 
+# --- v1.0 stable runtime endpoints ---------------------------------------
+async def _runtime(request: Request):
+    from ..runtime.config import RuntimeConfig
+    from ..runtime.runtime import CognitiveRuntime
+
+    app = request.app
+    runtime = getattr(app.state, "runtime", None)
+    if runtime is None:
+        system = _system(request)
+        runtime = CognitiveRuntime(RuntimeConfig.from_settings(system.settings))
+        await runtime.initialize()
+        app.state.runtime = runtime
+    return runtime
+
+
+class RuntimeStoreRequest(BaseModel):
+    content: str
+    namespace: str = "default"
+    descriptor: str = ""
+    memory_type: str = "SEMANTIC"
+    agent_id: str = ""
+    confidence: float = 0.0
+
+
+class RuntimeRetrieveRequest(BaseModel):
+    query: str = Field(min_length=1)
+    namespace: str | None = None
+    top_k: int | None = None
+    policy: str | None = None
+
+
+@router.get("/runtime/status")
+async def runtime_status(request: Request) -> dict[str, Any]:
+    return await (await _runtime(request)).status()
+
+
+@router.post("/runtime/memory")
+async def runtime_store(request: Request, body: RuntimeStoreRequest) -> dict[str, Any]:
+    return await (await _runtime(request)).memory.store(**body.model_dump())
+
+
+@router.get("/runtime/memory")
+async def runtime_list(request: Request, namespace: str | None = None) -> dict[str, Any]:
+    runtime = await _runtime(request)
+    return {"memories": await runtime.memory.list(namespace)}
+
+
+@router.post("/runtime/retrieve")
+async def runtime_retrieve(request: Request, body: RuntimeRetrieveRequest) -> dict[str, Any]:
+    results = await (await _runtime(request)).memory.retrieve(**body.model_dump())
+    return {"results": results}
+
+
+@router.post("/runtime/verify")
+async def runtime_verify(request: Request, memory_id: str) -> dict[str, Any]:
+    return await (await _runtime(request)).verify(memory_id)
+
+
+@router.get("/runtime/inspect/{memory_id}")
+async def runtime_inspect(memory_id: str, request: Request) -> dict[str, Any]:
+    result = await (await _runtime(request)).inspect(memory_id)
+    if not result.get("unified") and not result.get("integrity"):
+        raise HTTPException(status_code=404, detail=f"Unknown memory: {memory_id}")
+    return result
+
+
+@router.post("/runtime/migrate")
+async def runtime_migrate(request: Request) -> dict[str, Any]:
+    return {"migrated": await (await _runtime(request)).migrate()}
+
+
+@router.post("/runtime/benchmark")
+async def runtime_benchmark(request: Request) -> dict[str, Any]:
+    from ..runtime.benchmark import run_release_benchmark
+
+    return await run_in_threadpool(run_release_benchmark)
+
+
 @router.get("/inspector", response_class=HTMLResponse)
 async def inspector() -> str:
     from .inspector import INSPECTOR_HTML
@@ -1077,4 +1155,11 @@ def create_app(system: CognitiveMMUSystem) -> FastAPI:
     app = FastAPI(title="Cognitive MMU v0.4", version="0.4.0")
     app.state.system = system
     app.include_router(router)
+
+    @app.on_event("shutdown")
+    async def _shutdown_runtime() -> None:
+        runtime = getattr(app.state, "runtime", None)
+        if runtime is not None:
+            await runtime.shutdown()
+
     return app

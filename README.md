@@ -569,7 +569,7 @@ of the same JSON.
 python -m pytest -q
 ```
 
-149 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
+164 tests pass: all 39 v0.1 tests, v0.2 tests for prediction ranking and
 missing signals, deterministic order and stale cancellation; prefetch
 admission, duplicates, capacity, demand priority, failure recovery and
 cancellation; page graph validity, provenance, expansion and cycles; adaptive
@@ -598,7 +598,10 @@ conflict preservation/resolution, idempotent events, sync recovery, REST API
 and reproducible multi-agent benchmarks, plus v0.9 tests for evidence
 verification, missing/invalid evidence, trust transitions, temporal expiry,
 drift, quarantine/restore, trust-aware retrieval, unauthorized verification
-changes, revalidation, API endpoints and measured integrity benchmarks.
+changes, revalidation, API endpoints and measured integrity benchmarks, plus
+v1.0 tests for config validation, async/sync lifecycle, unified CRUD,
+verification/trust integration, migration, reference-agent persistence,
+examples, API, observability and the reproducible release benchmark.
 
 ---
 
