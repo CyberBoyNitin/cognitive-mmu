@@ -173,7 +173,7 @@ governed retrieval had precision 0.5 and false-acceptance 1.0; trust-aware
 retrieval had precision 1.0, false-acceptance 0.0, and detected both outdated
 and contradictory memories. See `BENCHMARKS.md`.
 
-**Tests:** 164 passing (`python -m pytest -q`, 673.5 s). CI workflow in
+**Tests:** 165 passing (`python -m pytest -q`, 673.5 s). CI workflow in
 `.github/workflows/ci.yml`.
 
 ---
@@ -197,6 +197,7 @@ See `.env.example` for every supported environment variable.
 
 - This README: installation, SDK quick start, CLI, architecture, capabilities, limits.
 - `BENCHMARKS.md`: reproducible benchmark commands and measured results.
+  `data/all_benchmark_results.json` merges all eight suites into one file.
 - `CHANGELOG.md`: release history.
 - `benchmarks/design/`: scientific benchmark design, baselines, metrics and protocol.
 - `data/*_benchmark_report.md`: generated reports from actual runs.

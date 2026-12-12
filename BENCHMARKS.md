@@ -1,5 +1,14 @@
 # Benchmarks
 
+All generated results can be merged into one evidence file:
+
+```powershell
+python scripts/gather_benchmarks.py --out data/all_benchmark_results.json
+```
+
+This copies the existing JSON results verbatim into `data/all_benchmark_results.json`
+(8 suites, 50 scenarios/ablations). It does not recompute or alter measurements.
+
 Reproducible commands:
 
 ```powershell

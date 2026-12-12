@@ -1,0 +1,4481 @@
+{
+  "metadata": {
+    "product": "Cognitive MMU v1.0.0",
+    "generated_at": "2026-12-12T04:47:10",
+    "method": "Aggregated verbatim from existing benchmark JSON files; no measurement was changed or invented.",
+    "sources": [
+      "data/benchmark_results.json",
+      "data/kv_benchmark_results.json",
+      "data/memory_benchmark_results.json",
+      "data/multimodal_benchmark_results.json",
+      "data/adaptive_benchmark_results.json",
+      "data/distributed_benchmark_results.json",
+      "data/integrity_benchmark_results.json",
+      "data/runtime_benchmark_results.json"
+    ]
+  },
+  "summary": {
+    "suite_count": 8,
+    "result_count": 50,
+    "kinds": [
+      "ablation",
+      "benchmark",
+      "predictive_benchmark",
+      "scenario"
+    ]
+  },
+  "suites": [
+    {
+      "suite": "semantic_and_predictive",
+      "source": "data/benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.1",
+        "generated_at": "2026-12-05T06:44:44",
+        "settings": {
+          "max_l1_tokens": 4096,
+          "page_size": 512,
+          "max_active_page_slots": 4,
+          "tokenizer_backend": "auto",
+          "embeddings_enabled": false
+        },
+        "methodology": "Deterministic MockModel trajectories; no real LLM calls. Metrics are measured from runtime state, not estimated.",
+        "wall_clock_seconds": 27.115
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.1",
+          "generated_at": "2026-12-05T06:44:44",
+          "settings": {
+            "max_l1_tokens": 4096,
+            "page_size": 512,
+            "max_active_page_slots": 4,
+            "tokenizer_backend": "auto",
+            "embeddings_enabled": false
+          },
+          "methodology": "Deterministic MockModel trajectories; no real LLM calls. Metrics are measured from runtime state, not estimated.",
+          "wall_clock_seconds": 27.115
+        },
+        "benchmarks": [
+          {
+            "name": "A_multi_hop_memory_retrieval",
+            "dataset": {
+              "name": "multi_hop_chain_v1",
+              "question": "For customer CUST-8842, identify the transaction, its status, and the business rule that governs it.",
+              "document_count": 16,
+              "expected_markers": [
+                "TXN-5591",
+                "SETTLED_PENDING_REVIEW",
+                "POL-7",
+                "manual compliance approval"
+              ],
+              "query_chain": [
+                "CUST-8842",
+                "LEDGER-17",
+                "TXN-5591",
+                "POL-7"
+              ],
+              "seed": 13
+            },
+            "measurements": {
+              "answer_accuracy": 1.0,
+              "expected_markers": [
+                "TXN-5591",
+                "SETTLED_PENDING_REVIEW",
+                "POL-7",
+                "manual compliance approval"
+              ],
+              "answer": "POL-7 (RULE 7): SETTLED_PENDING_REVIEW requires manual compliance approval within two business days before settlement is final. Ledger LEDGER-17 maps customer CUST-8842 to transaction TXN-5591. The entry was recorded after the nightly reconciliation. Transaction TXN-5591 has status SETTLED_PENDING_REVIEW. The governing policy reference is POL-7.",
+              "retrieval_precision_at_5": 0.5,
+              "retrieval_recall": 1.0,
+              "retrieval_rows": [
+                {
+                  "query": "CUST-8842",
+                  "expected_page_id": "PAGE_000001",
+                  "retrieved": [
+                    {
+                      "page_id": "PAGE_000001",
+                      "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                      "score": 2.769153,
+                      "method": "lexical_bm25",
+                      "residency": "L3",
+                      "document_id": "DOC_000001"
+                    },
+                    {
+                      "page_id": "PAGE_000003",
+                      "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                      "score": 1.874336,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000002"
+                    }
+                  ],
+                  "precision_at_5": 0.5,
+                  "recall": 1.0
+                },
+                {
+                  "query": "LEDGER-17",
+                  "expected_page_id": "PAGE_000003",
+                  "retrieved": [
+                    {
+                      "page_id": "PAGE_000003",
+                      "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                      "score": 2.772111,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000002"
+                    },
+                    {
+                      "page_id": "PAGE_000001",
+                      "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                      "score": 1.871633,
+                      "method": "lexical_bm25",
+                      "residency": "L3",
+                      "document_id": "DOC_000001"
+                    }
+                  ],
+                  "precision_at_5": 0.5,
+                  "recall": 1.0
+                },
+                {
+                  "query": "TXN-5591",
+                  "expected_page_id": "PAGE_000005",
+                  "retrieved": [
+                    {
+                      "page_id": "PAGE_000005",
+                      "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                      "score": 2.784005,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000003"
+                    },
+                    {
+                      "page_id": "PAGE_000003",
+                      "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                      "score": 1.874336,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000002"
+                    }
+                  ],
+                  "precision_at_5": 0.5,
+                  "recall": 1.0
+                },
+                {
+                  "query": "POL-7",
+                  "expected_page_id": "PAGE_000007",
+                  "retrieved": [
+                    {
+                      "page_id": "PAGE_000007",
+                      "descriptor": "business before each rules pol-7 rule settled_pending_review requires",
+                      "score": 2.775075,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000004"
+                    },
+                    {
+                      "page_id": "PAGE_000005",
+                      "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                      "score": 1.885227,
+                      "method": "lexical_bm25",
+                      "residency": "L1",
+                      "document_id": "DOC_000003"
+                    }
+                  ],
+                  "precision_at_5": 0.5,
+                  "recall": 1.0
+                }
+              ],
+              "total_source_corpus_tokens": 6451,
+              "l1_tokens_per_request": [
+                1756,
+                2298
+              ],
+              "max_l1_tokens": 2298,
+              "l1_budget": 4096,
+              "page_faults": 1,
+              "page_fault_success_rate": 1.0,
+              "cache_hit_rate": 0.0,
+              "evictions": 0,
+              "loaded_pages": 1,
+              "average_retrieval_latency_ms": 6.974100004299544,
+              "end_to_end_latency_ms": 3007.2227000055136,
+              "inference_rounds": 2,
+              "stop_reason": "final",
+              "success": true
+            },
+            "baselines": {
+              "full_context": {
+                "corpus_tokens": 6451,
+                "fits_in_l1": false,
+                "note": "Token count only; no LLM call performed."
+              },
+              "conventional_retrieval_top_4": {
+                "tokens": 1823,
+                "assembly_latency_ms": 14.444699991145171,
+                "note": "Top-4 pages injected directly; no LLM call performed."
+              },
+              "cognitive_mmu": {
+                "max_tokens": 2298,
+                "end_to_end_latency_ms": 3007.2227000055136,
+                "note": "Same questions; deterministic mock agent."
+              }
+            }
+          },
+          {
+            "name": "B_context_budget_stress",
+            "measurements": {
+              "corpus_tokens": 12187,
+              "corpus_exceeds_budget": true,
+              "initial_l1_tokens": 762,
+              "final_l1_tokens": 1269,
+              "l1_budget": 4096,
+              "l1_never_exceeds_budget": true,
+              "page_faults": {
+                "total": 2,
+                "successful": 2,
+                "failed": 0
+              },
+              "first_fetch_status": "loaded",
+              "second_fetch_status": "loaded",
+              "eviction_performed": true,
+              "evicted_page_still_in_l3": true,
+              "source_content_unchanged": true,
+              "evictions": 1,
+              "remaining_l3_pages": 38
+            }
+          },
+          {
+            "name": "C_long_horizon_constraint_retention",
+            "measurements": {
+              "pinned_page_id": "PAGE_000001",
+              "pinned_fetch_status": "loaded",
+              "turns": [
+                {
+                  "turn": 1,
+                  "success": true,
+                  "pinned_page_still_active": true,
+                  "pinned_page_never_evicted": true,
+                  "protected_blocks_intact": true,
+                  "max_context_tokens": 2124
+                },
+                {
+                  "turn": 2,
+                  "success": true,
+                  "pinned_page_still_active": true,
+                  "pinned_page_never_evicted": true,
+                  "protected_blocks_intact": true,
+                  "max_context_tokens": 2232
+                },
+                {
+                  "turn": 3,
+                  "success": true,
+                  "pinned_page_still_active": true,
+                  "pinned_page_never_evicted": true,
+                  "protected_blocks_intact": true,
+                  "max_context_tokens": 2232
+                }
+              ],
+              "all_pinned_pages_retained": true,
+              "total_evictions": 0,
+              "end_to_end_latency_ms": 5385.974999997416,
+              "caveat": "Page retention is verified mechanically; this does not establish behavioral compliance of a real LLM."
+            }
+          }
+        ],
+        "predictive_benchmarks": {
+          "metadata": {
+            "product": "Cognitive MMU v0.2",
+            "generated_at": "2026-12-05T06:45:11",
+            "modes_requested": "all",
+            "settings": {
+              "max_l1_tokens": 4096,
+              "page_size": 512,
+              "max_active_page_slots": 4,
+              "prediction_threshold": 0.7,
+              "tokenizer_backend": "auto"
+            },
+            "methodology": "Deterministic mock agents; no LLM calls. Metrics measured from runtime state. No speedups inferred from token counts.",
+            "wall_clock_seconds": 136.655
+          },
+          "benchmarks": [
+            {
+              "name": "A_predictive_page_retrieval",
+              "modes": [
+                {
+                  "mode": "demand",
+                  "answer_accuracy": 1.0,
+                  "stop_reason": "final",
+                  "inference_rounds": 5,
+                  "predictions_total": 0,
+                  "relevant_pages_predicted": 0,
+                  "relevant_pages_needed": 4,
+                  "predicted_relevant_recall": 0.0,
+                  "prefetches_completed": 0,
+                  "prefetches_used": 0,
+                  "useful_prefetch_precision": 0.0,
+                  "demand_faults": 4,
+                  "fault_success_rate": 1.0,
+                  "retrieval_operations": 4,
+                  "retrieval_latency_ms": 71.67170000320766,
+                  "prefetch_latency_ms": 0.0025000044843181968,
+                  "model_latency_ms": 79.26920001045801,
+                  "task_latency_ms": 4409.987799997907,
+                  "max_l1_tokens": 2894,
+                  "l1_budget": 4096,
+                  "evictions": 0,
+                  "context_allocation": {
+                    "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 1995\n  Predicted pages: 0\n  Recent history: 132\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2894 / 4096",
+                    "tokens": {
+                      "system": 209,
+                      "goal": 24,
+                      "page_table": 500,
+                      "active_pages": 1995,
+                      "demand_pages": 1995,
+                      "predicted_pages": 0,
+                      "conversation": 132,
+                      "overhead": 74
+                    },
+                    "total": 2894,
+                    "budget": 4096
+                  }
+                },
+                {
+                  "mode": "conservative",
+                  "answer_accuracy": 1.0,
+                  "stop_reason": "final",
+                  "inference_rounds": 2,
+                  "predictions_total": 8,
+                  "relevant_pages_predicted": 4,
+                  "relevant_pages_needed": 4,
+                  "predicted_relevant_recall": 1.0,
+                  "prefetches_completed": 2,
+                  "prefetches_used": 0,
+                  "useful_prefetch_precision": 0.0,
+                  "demand_faults": 1,
+                  "fault_success_rate": 1.0,
+                  "retrieval_operations": 6,
+                  "retrieval_latency_ms": 87.63130000443198,
+                  "prefetch_latency_ms": 3354.464400006691,
+                  "model_latency_ms": 19.108199994661845,
+                  "task_latency_ms": 5927.904299998772,
+                  "max_l1_tokens": 2298,
+                  "l1_budget": 4096,
+                  "evictions": 0,
+                  "context_allocation": {
+                    "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+                    "tokens": {
+                      "system": 209,
+                      "goal": 24,
+                      "page_table": 500,
+                      "active_pages": 1498,
+                      "demand_pages": 499,
+                      "predicted_pages": 999,
+                      "conversation": 33,
+                      "overhead": 74
+                    },
+                    "total": 2298,
+                    "budget": 4096
+                  }
+                },
+                {
+                  "mode": "aggressive",
+                  "answer_accuracy": 1.0,
+                  "stop_reason": "final",
+                  "inference_rounds": 1,
+                  "predictions_total": 8,
+                  "relevant_pages_predicted": 4,
+                  "relevant_pages_needed": 4,
+                  "predicted_relevant_recall": 1.0,
+                  "prefetches_completed": 4,
+                  "prefetches_used": 0,
+                  "useful_prefetch_precision": 0.0,
+                  "demand_faults": 0,
+                  "fault_success_rate": 0.0,
+                  "retrieval_operations": 5,
+                  "retrieval_latency_ms": 113.96939998667222,
+                  "prefetch_latency_ms": 3188.3711999980733,
+                  "model_latency_ms": 3.5579000104917213,
+                  "task_latency_ms": 3478.705599991372,
+                  "max_l1_tokens": 2752,
+                  "l1_budget": 4096,
+                  "evictions": 0,
+                  "context_allocation": {
+                    "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 0\n  Predicted pages: 1995\n  Recent history: 0\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2752 / 4096",
+                    "tokens": {
+                      "system": 209,
+                      "goal": 24,
+                      "page_table": 500,
+                      "active_pages": 1995,
+                      "demand_pages": 0,
+                      "predicted_pages": 1995,
+                      "conversation": 0,
+                      "overhead": 74
+                    },
+                    "total": 2752,
+                    "budget": 4096
+                  }
+                },
+                {
+                  "mode": "conservative_graph",
+                  "answer_accuracy": 1.0,
+                  "stop_reason": "final",
+                  "inference_rounds": 2,
+                  "predictions_total": 8,
+                  "relevant_pages_predicted": 4,
+                  "relevant_pages_needed": 4,
+                  "predicted_relevant_recall": 1.0,
+                  "prefetches_completed": 2,
+                  "prefetches_used": 0,
+                  "useful_prefetch_precision": 0.0,
+                  "demand_faults": 1,
+                  "fault_success_rate": 1.0,
+                  "retrieval_operations": 6,
+                  "retrieval_latency_ms": 191.919200020493,
+                  "prefetch_latency_ms": 2737.6802999933716,
+                  "model_latency_ms": 15.097000010428019,
+                  "task_latency_ms": 3357.2263999958523,
+                  "max_l1_tokens": 2298,
+                  "l1_budget": 4096,
+                  "evictions": 0,
+                  "context_allocation": {
+                    "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+                    "tokens": {
+                      "system": 209,
+                      "goal": 24,
+                      "page_table": 500,
+                      "active_pages": 1498,
+                      "demand_pages": 499,
+                      "predicted_pages": 999,
+                      "conversation": 33,
+                      "overhead": 74
+                    },
+                    "total": 2298,
+                    "budget": 4096
+                  }
+                },
+                {
+                  "mode": "conservative_coaccess",
+                  "answer_accuracy": 1.0,
+                  "stop_reason": "final",
+                  "inference_rounds": 2,
+                  "predictions_total": 8,
+                  "relevant_pages_predicted": 4,
+                  "relevant_pages_needed": 4,
+                  "predicted_relevant_recall": 1.0,
+                  "prefetches_completed": 2,
+                  "prefetches_used": 0,
+                  "useful_prefetch_precision": 0.0,
+                  "demand_faults": 1,
+                  "fault_success_rate": 1.0,
+                  "retrieval_operations": 6,
+                  "retrieval_latency_ms": 267.098199998145,
+                  "prefetch_latency_ms": 2214.374000002863,
+                  "model_latency_ms": 9.639600000809878,
+                  "task_latency_ms": 2761.562200001208,
+                  "max_l1_tokens": 2298,
+                  "l1_budget": 4096,
+                  "evictions": 0,
+                  "context_allocation": {
+                    "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+                    "tokens": {
+                      "system": 209,
+                      "goal": 24,
+                      "page_table": 500,
+                      "active_pages": 1498,
+                      "demand_pages": 499,
+                      "predicted_pages": 999,
+                      "conversation": 33,
+                      "overhead": 74
+                    },
+                    "total": 2298,
+                    "budget": 4096
+                  }
+                }
+              ]
+            },
+            {
+              "name": "B_long_horizon_codebase_investigation",
+              "modes": [
+                {
+                  "mode": "demand",
+                  "answer_accuracy": 0.0,
+                  "discoveries": 4,
+                  "relevant_pages_needed": 5,
+                  "relevant_predicted": 0,
+                  "prefetches_used": 0,
+                  "demand_faults": 5,
+                  "task_latency_ms": 3573.6536999902455,
+                  "max_l1_tokens": 2929,
+                  "evictions": 0,
+                  "stop_reason": "final"
+                },
+                {
+                  "mode": "conservative",
+                  "answer_accuracy": 1.0,
+                  "discoveries": 4,
+                  "relevant_pages_needed": 5,
+                  "relevant_predicted": 4,
+                  "prefetches_used": 0,
+                  "demand_faults": 2,
+                  "task_latency_ms": 2024.8446999903535,
+                  "max_l1_tokens": 2812,
+                  "evictions": 0,
+                  "stop_reason": "final"
+                },
+                {
+                  "mode": "aggressive",
+                  "answer_accuracy": 1.0,
+                  "discoveries": 4,
+                  "relevant_pages_needed": 5,
+                  "relevant_predicted": 4,
+                  "prefetches_used": 0,
+                  "demand_faults": 0,
+                  "task_latency_ms": 1375.6817000103183,
+                  "max_l1_tokens": 2737,
+                  "evictions": 0,
+                  "stop_reason": "final"
+                }
+              ]
+            },
+            {
+              "name": "C_memory_thrashing",
+              "configurations": [
+                {
+                  "adaptive_cache": true,
+                  "demand_faults": 12,
+                  "cache_hits": 4,
+                  "evictions": 3,
+                  "thrashing_events": 0,
+                  "cooldown_active": false,
+                  "speculative_rejections": 0,
+                  "l2_cached_pages": 1,
+                  "source_pages_intact": true
+                },
+                {
+                  "adaptive_cache": false,
+                  "demand_faults": 12,
+                  "cache_hits": 0,
+                  "evictions": 10,
+                  "thrashing_events": 4,
+                  "cooldown_active": true,
+                  "speculative_rejections": 0,
+                  "l2_cached_pages": 1,
+                  "source_pages_intact": true
+                }
+              ]
+            },
+            {
+              "name": "D_retrieval_quality",
+              "method": "rrf_hybrid",
+              "labels": [
+                {
+                  "k": 1,
+                  "precision_at_k": 1.0,
+                  "recall_at_k": 1.0,
+                  "mrr": 1.0,
+                  "ndcg": 1.0,
+                  "ground_truth_queries": 4
+                },
+                {
+                  "k": 3,
+                  "precision_at_k": 0.3333333333333333,
+                  "recall_at_k": 1.0,
+                  "mrr": 1.0,
+                  "ndcg": 1.0,
+                  "ground_truth_queries": 4
+                },
+                {
+                  "k": 5,
+                  "precision_at_k": 0.25,
+                  "recall_at_k": 1.0,
+                  "mrr": 1.0,
+                  "ndcg": 1.0,
+                  "ground_truth_queries": 4
+                }
+              ],
+              "graph_statistics": {
+                "nodes": 8,
+                "edges": 12,
+                "by_type": {
+                  "PRECEDES": 4,
+                  "SAME_DOCUMENT": 4,
+                  "SAME_ENTITY": 4
+                },
+                "by_origin": {
+                  "document_structure": 8,
+                  "entity_extraction": 4
+                },
+                "unverified_edges": 4
+              }
+            },
+            {
+              "name": "E_context_and_performance",
+              "modes": [
+                {
+                  "mode": "demand",
+                  "trials": 2,
+                  "answer_accuracy": 1.0,
+                  "total_input_tokens": {
+                    "count": 2,
+                    "mean": 9137.0,
+                    "max": 9137,
+                    "min": 9137
+                  },
+                  "max_active_tokens": 2894,
+                  "retrieval_ms": {
+                    "count": 2,
+                    "mean": 45.42819999915082,
+                    "max": 46.89840000355616,
+                    "min": 43.95799999474548
+                  },
+                  "prefetch_ms": {
+                    "count": 2,
+                    "mean": 0.0029000002541579306,
+                    "max": 0.0031999952625483274,
+                    "min": 0.0026000052457675338
+                  },
+                  "model_ms": {
+                    "count": 2,
+                    "mean": 51.386300008744,
+                    "max": 52.933100014342926,
+                    "min": 49.839500003145076
+                  },
+                  "end_to_end_ms": {
+                    "count": 2,
+                    "mean": 1247.6569499995094,
+                    "max": 1322.4428999965312,
+                    "min": 1172.8710000024876
+                  },
+                  "page_faults": 4.0,
+                  "trials_data": [
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 9137,
+                      "max_active_tokens": 2894,
+                      "retrieval_ms": 43.95799999474548,
+                      "prefetch_ms": 0.0026000052457675338,
+                      "model_ms": 49.839500003145076,
+                      "end_to_end_ms": 1172.8710000024876,
+                      "page_faults": 4
+                    },
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 9137,
+                      "max_active_tokens": 2894,
+                      "retrieval_ms": 46.89840000355616,
+                      "prefetch_ms": 0.0031999952625483274,
+                      "model_ms": 52.933100014342926,
+                      "end_to_end_ms": 1322.4428999965312,
+                      "page_faults": 4
+                    }
+                  ]
+                },
+                {
+                  "mode": "conservative",
+                  "trials": 2,
+                  "answer_accuracy": 1.0,
+                  "total_input_tokens": {
+                    "count": 2,
+                    "mean": 4054.0,
+                    "max": 4054,
+                    "min": 4054
+                  },
+                  "max_active_tokens": 2298,
+                  "retrieval_ms": {
+                    "count": 2,
+                    "mean": 103.25280000688508,
+                    "max": 107.09970000607427,
+                    "min": 99.40590000769589
+                  },
+                  "prefetch_ms": {
+                    "count": 2,
+                    "mean": 1828.15870000195,
+                    "max": 2459.5595999999205,
+                    "min": 1196.7578000039794
+                  },
+                  "model_ms": {
+                    "count": 2,
+                    "mean": 15.549250005278736,
+                    "max": 17.75540001108311,
+                    "min": 13.343099999474362
+                  },
+                  "end_to_end_ms": {
+                    "count": 2,
+                    "mean": 2341.0934999992605,
+                    "max": 3074.960600002669,
+                    "min": 1607.2263999958523
+                  },
+                  "page_faults": 1.0,
+                  "trials_data": [
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 4054,
+                      "max_active_tokens": 2298,
+                      "retrieval_ms": 107.09970000607427,
+                      "prefetch_ms": 1196.7578000039794,
+                      "model_ms": 17.75540001108311,
+                      "end_to_end_ms": 1607.2263999958523,
+                      "page_faults": 1
+                    },
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 4054,
+                      "max_active_tokens": 2298,
+                      "retrieval_ms": 99.40590000769589,
+                      "prefetch_ms": 2459.5595999999205,
+                      "model_ms": 13.343099999474362,
+                      "end_to_end_ms": 3074.960600002669,
+                      "page_faults": 1
+                    }
+                  ]
+                },
+                {
+                  "mode": "aggressive",
+                  "trials": 2,
+                  "answer_accuracy": 1.0,
+                  "total_input_tokens": {
+                    "count": 2,
+                    "mean": 2752.0,
+                    "max": 2752,
+                    "min": 2752
+                  },
+                  "max_active_tokens": 2752,
+                  "retrieval_ms": {
+                    "count": 2,
+                    "mean": 95.2324500103714,
+                    "max": 130.45989999955054,
+                    "min": 60.005000021192245
+                  },
+                  "prefetch_ms": {
+                    "count": 2,
+                    "mean": 1574.8220999957994,
+                    "max": 1939.1639999957988,
+                    "min": 1210.4801999958
+                  },
+                  "model_ms": {
+                    "count": 2,
+                    "mean": 3.548900000168942,
+                    "max": 5.044300007284619,
+                    "min": 2.053499993053265
+                  },
+                  "end_to_end_ms": {
+                    "count": 2,
+                    "mean": 1885.9717500017723,
+                    "max": 2330.321500005084,
+                    "min": 1441.6219999984605
+                  },
+                  "page_faults": 0.0,
+                  "trials_data": [
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 2752,
+                      "max_active_tokens": 2752,
+                      "retrieval_ms": 130.45989999955054,
+                      "prefetch_ms": 1939.1639999957988,
+                      "model_ms": 5.044300007284619,
+                      "end_to_end_ms": 2330.321500005084,
+                      "page_faults": 0
+                    },
+                    {
+                      "answer_accuracy": 1.0,
+                      "total_input_tokens": 2752,
+                      "max_active_tokens": 2752,
+                      "retrieval_ms": 60.005000021192245,
+                      "prefetch_ms": 1210.4801999958,
+                      "model_ms": 2.053499993053265,
+                      "end_to_end_ms": 1441.6219999984605,
+                      "page_faults": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "report_markdown": "# Cognitive MMU v0.2 — Predictive Benchmark Report\n\nGenerated: 2026-12-05T06:45:11\nMethodology: Deterministic mock agents; no LLM calls. Metrics measured from runtime state. No speedups inferred from token counts.\n\nThese are deterministic mock-agent trajectories. Accuracy measures evidence delivery, not LLM reasoning. No speedup is claimed.\n\n## A_predictive_page_retrieval\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 1.00 | 0 | 0 | 4 | 2894 | 4410.0 |\n| conservative | 1.00 | 8 | 0 | 1 | 2298 | 5927.9 |\n| aggressive | 1.00 | 8 | 0 | 0 | 2752 | 3478.7 |\n| conservative_graph | 1.00 | 8 | 0 | 1 | 2298 | 3357.2 |\n| conservative_coaccess | 1.00 | 8 | 0 | 1 | 2298 | 2761.6 |\n\n## B_long_horizon_codebase_investigation\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 0.00 | 0 | 0 | 5 | 2929 | 3573.7 |\n| conservative | 1.00 | 4 | 0 | 2 | 2812 | 2024.8 |\n| aggressive | 1.00 | 4 | 0 | 0 | 2737 | 1375.7 |\n\n## C_memory_thrashing\n\n- adaptive=True: evictions=3, thrashing=0, hits=4\n- adaptive=False: evictions=10, thrashing=4, hits=0\n\n## D_retrieval_quality\n\n- k=1: P=1.00, R=1.00, MRR=1.00, nDCG=1.00\n- k=3: P=0.33, R=1.00, MRR=1.00, nDCG=1.00\n- k=5: P=0.25, R=1.00, MRR=1.00, nDCG=1.00\n\n## E_context_and_performance\n\n| mode | accuracy | predictions | prefetch used | demand faults | max L1 | task ms |\n|---|---|---|---|---|---|---|\n| demand | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n| conservative | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n| aggressive | 1.00 | 0 | 0 | 0 | 0 | 0.0 |\n"
+        }
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "source": "data/kv_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.3",
+        "generated_at": "2026-12-07T05:25:22",
+        "methodology": "Deterministic mock adapter: real byte accounting, file-backed NVMe, real lifecycle transitions. Simulated GPU timing is never reported as hardware latency.",
+        "runtime": "mock",
+        "hardware": {
+          "platform": "Windows-10-10.0.19045-SP0",
+          "python": "3.14.4",
+          "cuda_available": false,
+          "source": "detected locally; no GPU capacity is invented"
+        },
+        "native_baselines": {
+          "vllm": {
+            "available": false,
+            "version": "unavailable",
+            "native_prefix_caching": false,
+            "measured_here": false,
+            "reason": "runtime not installed; capability detection only"
+          },
+          "lmcache": {
+            "available": false,
+            "version": "unavailable",
+            "native_prefix_caching": false,
+            "measured_here": false,
+            "reason": "runtime not installed; capability detection only"
+          }
+        }
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.3",
+          "generated_at": "2026-12-07T05:25:22",
+          "methodology": "Deterministic mock adapter: real byte accounting, file-backed NVMe, real lifecycle transitions. Simulated GPU timing is never reported as hardware latency.",
+          "runtime": "mock",
+          "hardware": {
+            "platform": "Windows-10-10.0.19045-SP0",
+            "python": "3.14.4",
+            "cuda_available": false,
+            "source": "detected locally; no GPU capacity is invented"
+          },
+          "native_baselines": {
+            "vllm": {
+              "available": false,
+              "version": "unavailable",
+              "native_prefix_caching": false,
+              "measured_here": false,
+              "reason": "runtime not installed; capability detection only"
+            },
+            "lmcache": {
+              "available": false,
+              "version": "unavailable",
+              "native_prefix_caching": false,
+              "measured_here": false,
+              "reason": "runtime not installed; capability detection only"
+            }
+          }
+        },
+        "scenarios": [
+          {
+            "scenario": "exact_prefix",
+            "same_session": true,
+            "cache_enabled": true,
+            "trials": [
+              {
+                "status": "prefill_computed",
+                "cache_hit": false,
+                "prefill_tokens": 18,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.11990000075456919,
+                "lookup_latency_ms": 20.935300000019197,
+                "cache_address": "CMMU_KV_000001"
+              },
+              {
+                "status": "cache_hit",
+                "cache_hit": true,
+                "prefill_tokens": 0,
+                "prefill_tokens_avoided": 18,
+                "prefill_latency_ms": 0.0,
+                "lookup_latency_ms": 30.298499999844353,
+                "cache_address": "CMMU_KV_000001"
+              },
+              {
+                "status": "cache_hit",
+                "cache_hit": true,
+                "prefill_tokens": 0,
+                "prefill_tokens_avoided": 18,
+                "prefill_latency_ms": 0.0,
+                "lookup_latency_ms": 16.97469999999157,
+                "cache_address": "CMMU_KV_000001"
+              }
+            ],
+            "cache_hits": 2,
+            "prefill_tokens_total": 18,
+            "prefill_tokens_avoided": 36,
+            "prefill_latency_ms_total": 0.12,
+            "wall_ms_total": 68.328,
+            "runtime": "mock"
+          },
+          {
+            "scenario": "baseline_comparison",
+            "cmu_managed": {
+              "scenario": "exact_prefix",
+              "same_session": true,
+              "cache_enabled": true,
+              "trials": [
+                {
+                  "status": "prefill_computed",
+                  "cache_hit": false,
+                  "prefill_tokens": 18,
+                  "prefill_tokens_avoided": 0,
+                  "prefill_latency_ms": 0.10259999999107094,
+                  "lookup_latency_ms": 12.815699999919161,
+                  "cache_address": "CMMU_KV_000001"
+                },
+                {
+                  "status": "cache_hit",
+                  "cache_hit": true,
+                  "prefill_tokens": 0,
+                  "prefill_tokens_avoided": 18,
+                  "prefill_latency_ms": 0.0,
+                  "lookup_latency_ms": 27.479999999741267,
+                  "cache_address": "CMMU_KV_000001"
+                },
+                {
+                  "status": "cache_hit",
+                  "cache_hit": true,
+                  "prefill_tokens": 0,
+                  "prefill_tokens_avoided": 18,
+                  "prefill_latency_ms": 0.0,
+                  "lookup_latency_ms": 13.769500000307744,
+                  "cache_address": "CMMU_KV_000001"
+                }
+              ],
+              "cache_hits": 2,
+              "prefill_tokens_total": 18,
+              "prefill_tokens_avoided": 36,
+              "prefill_latency_ms_total": 0.103,
+              "wall_ms_total": 54.168,
+              "runtime": "mock"
+            },
+            "recompute_only": {
+              "trials": [
+                {
+                  "prefill_tokens": 18,
+                  "latency_ms": 0.02680000034160912
+                },
+                {
+                  "prefill_tokens": 18,
+                  "latency_ms": 0.024500000108673703
+                },
+                {
+                  "prefill_tokens": 18,
+                  "latency_ms": 0.04760000047099311
+                }
+              ],
+              "prefill_tokens_total": 54,
+              "latency_ms_total": 0.099
+            },
+            "note": "Recompute baseline performs direct adapter prefill with no cache lookup."
+          },
+          {
+            "scenario": "hierarchy",
+            "cache_address": "CMMU_KV_000001",
+            "byte_size": 544,
+            "gpu_to_cpu": {
+              "transfer_id": "TRF_000001_54304",
+              "cache_address": "CMMU_KV_000001",
+              "source_tier": "L1_GPU",
+              "dest_tier": "L2_CPU",
+              "status": "completed",
+              "byte_count": 544,
+              "duration_ms": 61.787,
+              "created_at": "2026-12-07T05:25:16.951+00:00",
+              "error": "",
+              "metadata": {}
+            },
+            "cpu_to_gpu": {
+              "transfer_id": "TRF_000002_60512",
+              "cache_address": "CMMU_KV_000001",
+              "source_tier": "L2_CPU",
+              "dest_tier": "L1_GPU",
+              "status": "completed",
+              "byte_count": 544,
+              "duration_ms": 66.214,
+              "created_at": "2026-12-07T05:25:17.028+00:00",
+              "error": "",
+              "metadata": {}
+            },
+            "cpu_to_nvme": {
+              "transfer_id": "TRF_000003_54176",
+              "cache_address": "CMMU_KV_000001",
+              "source_tier": "L2_CPU",
+              "dest_tier": "L3_NVME",
+              "status": "completed",
+              "byte_count": 544,
+              "duration_ms": 64.095,
+              "created_at": "2026-12-07T05:25:17.108+00:00",
+              "error": "",
+              "metadata": {}
+            },
+            "nvme_to_cpu": {
+              "transfer_id": "TRF_000004_61792",
+              "cache_address": "CMMU_KV_000001",
+              "source_tier": "L3_NVME",
+              "dest_tier": "L2_CPU",
+              "status": "completed",
+              "byte_count": 544,
+              "duration_ms": 59.909,
+              "created_at": "2026-12-07T05:25:17.185+00:00",
+              "error": "",
+              "metadata": {}
+            },
+            "transfers": [
+              {
+                "id": 4,
+                "transfer_id": "TRF_000004_61792",
+                "cache_address": "CMMU_KV_000001",
+                "source_tier": "L3_NVME",
+                "dest_tier": "L2_CPU",
+                "status": "completed",
+                "byte_count": 544,
+                "duration_ms": 59.909,
+                "created_at": "2026-12-07T05:25:17.185+00:00",
+                "metadata_json": "{}",
+                "metadata": {}
+              },
+              {
+                "id": 3,
+                "transfer_id": "TRF_000003_54176",
+                "cache_address": "CMMU_KV_000001",
+                "source_tier": "L2_CPU",
+                "dest_tier": "L3_NVME",
+                "status": "completed",
+                "byte_count": 544,
+                "duration_ms": 64.095,
+                "created_at": "2026-12-07T05:25:17.108+00:00",
+                "metadata_json": "{}",
+                "metadata": {}
+              },
+              {
+                "id": 2,
+                "transfer_id": "TRF_000002_60512",
+                "cache_address": "CMMU_KV_000001",
+                "source_tier": "L2_CPU",
+                "dest_tier": "L1_GPU",
+                "status": "completed",
+                "byte_count": 544,
+                "duration_ms": 66.214,
+                "created_at": "2026-12-07T05:25:17.028+00:00",
+                "metadata_json": "{}",
+                "metadata": {}
+              },
+              {
+                "id": 1,
+                "transfer_id": "TRF_000001_54304",
+                "cache_address": "CMMU_KV_000001",
+                "source_tier": "L1_GPU",
+                "dest_tier": "L2_CPU",
+                "status": "completed",
+                "byte_count": 544,
+                "duration_ms": 61.787,
+                "created_at": "2026-12-07T05:25:16.951+00:00",
+                "metadata_json": "{}",
+                "metadata": {}
+              }
+            ],
+            "status": {
+              "L1_GPU": {
+                "capacity_bytes": 67108864,
+                "used_bytes": 544,
+                "objects": 1,
+                "health": {
+                  "tier": "L1_GPU",
+                  "size_bytes": 544,
+                  "count": 1,
+                  "healthy": true,
+                  "capacity_bytes": 67108864,
+                  "simulated": true,
+                  "note": "Simulated GPU tier; byte accounting is real, hardware timing is not."
+                }
+              },
+              "L2_CPU": {
+                "capacity_bytes": 1073741824,
+                "used_bytes": 544,
+                "objects": 1,
+                "health": {
+                  "tier": "L2_CPU",
+                  "size_bytes": 544,
+                  "count": 1,
+                  "healthy": true,
+                  "capacity_bytes": 1073741824,
+                  "simulated": false
+                }
+              },
+              "L3_NVME": {
+                "capacity_bytes": 10737418240,
+                "used_bytes": 2167,
+                "objects": 1,
+                "health": {
+                  "tier": "L3_NVME",
+                  "size_bytes": 2167,
+                  "count": 1,
+                  "healthy": true,
+                  "capacity_bytes": 10737418240,
+                  "path": "C:\\Users\\ad\\AppData\\Local\\Temp\\cmmu_kv_v3_5eez1u0t\\kv_cache"
+                }
+              }
+            },
+            "simulated_tiers": [
+              "L1_GPU"
+            ]
+          },
+          {
+            "scenario": "semantic_materialization",
+            "identical_context_hit": true,
+            "different_session_hit": false,
+            "changed_prefix_hit": false,
+            "cache_addresses": [
+              "CMMU_KV_000001",
+              "CMMU_KV_000001",
+              "CMMU_KV_000002",
+              "CMMU_KV_000003"
+            ],
+            "note": "Only exact token prefixes with compatible manifests are reused."
+          },
+          {
+            "scenario": "long_horizon",
+            "turns": [
+              {
+                "cache_hit": false,
+                "cache_address": "CMMU_KV_000001",
+                "cache_key": "KEY_ee39b94641d22fae095d5b0f29c0dbc2c52e0e1f670968ec97e43a3537909d2d",
+                "prefill_tokens": 19,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.079,
+                "lookup_latency_ms": 12.403,
+                "reason": "prefilled",
+                "status": "prefill_computed",
+                "byte_size": 608,
+                "verification": null
+              },
+              {
+                "cache_hit": false,
+                "cache_address": "CMMU_KV_000002",
+                "cache_key": "KEY_235fa6e7afbab171a110f5a06efa18dd392bc5623151cbdac34354fa7b463f69",
+                "prefill_tokens": 27,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.077,
+                "lookup_latency_ms": 11.332,
+                "reason": "prefilled",
+                "status": "prefill_computed",
+                "byte_size": 864,
+                "verification": null
+              },
+              {
+                "cache_hit": false,
+                "cache_address": "CMMU_KV_000003",
+                "cache_key": "KEY_0070b4eba71f2e3fffd9259f10a8bd7302996777068ebbe3a1899543a72ba1ce",
+                "prefill_tokens": 35,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.123,
+                "lookup_latency_ms": 12.494,
+                "reason": "prefilled",
+                "status": "prefill_computed",
+                "byte_size": 1120,
+                "verification": null
+              },
+              {
+                "cache_hit": false,
+                "cache_address": "CMMU_KV_000004",
+                "cache_key": "KEY_6e357b2d145baea92c83a29028666c1917edd37d4a02884a37fa3c8967bfbce8",
+                "prefill_tokens": 43,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.12,
+                "lookup_latency_ms": 18.133,
+                "reason": "prefilled",
+                "status": "prefill_computed",
+                "byte_size": 1376,
+                "verification": null
+              },
+              {
+                "cache_hit": false,
+                "cache_address": "CMMU_KV_000005",
+                "cache_key": "KEY_2d7afbbbab9aafd9db7ff2da117d56b02b6b0e37f4a8e2852c83438b3025e623",
+                "prefill_tokens": 51,
+                "prefill_tokens_avoided": 0,
+                "prefill_latency_ms": 0.192,
+                "lookup_latency_ms": 18.97,
+                "reason": "prefilled",
+                "status": "prefill_computed",
+                "byte_size": 1632,
+                "verification": null
+              }
+            ],
+            "cache_hits": 0,
+            "prefill_tokens_total": 175,
+            "prefill_tokens_avoided": 0,
+            "predictive_kv_prefetch": []
+          },
+          {
+            "scenario": "integrity",
+            "partial_write_rejected": true,
+            "restore_status": "failed",
+            "safe_recompute_status": "prefill_computed",
+            "position_verdict": {
+              "result": "POSITION_INCOMPATIBLE",
+              "reasons": [
+                "position range 10-20 != 0-16",
+                "RoPE/position identity mismatch; recompute prefill"
+              ],
+              "reusable": false
+            },
+            "recovered_files": {
+              "valid": 0,
+              "invalid_removed": 0
+            }
+          },
+          {
+            "scenario": "memory_pressure",
+            "decisions": [
+              {
+                "cache_address": "CMMU_KV_000001",
+                "offload_status": "completed",
+                "value": 0.6684544378811136
+              },
+              {
+                "cache_address": "CMMU_KV_000002",
+                "offload_status": "failed",
+                "value": 0.6680636804366767
+              },
+              {
+                "cache_address": "CMMU_KV_000003",
+                "offload_status": "failed",
+                "value": 0.6680685128263972
+              },
+              {
+                "cache_address": "CMMU_KV_000004",
+                "offload_status": "failed",
+                "value": 0.6680849832174932
+              },
+              {
+                "cache_address": "CMMU_KV_000005",
+                "offload_status": "failed",
+                "value": 0.6680644598969347
+              },
+              {
+                "cache_address": "CMMU_KV_000006",
+                "offload_status": "failed",
+                "value": 0.6661584837064222
+              },
+              {
+                "cache_address": "CMMU_KV_000007",
+                "offload_status": "failed",
+                "value": 0.6680420142901581
+              }
+            ],
+            "cpu_used_bytes": 288,
+            "cpu_capacity_bytes": 512,
+            "admission_rejections": 6,
+            "eviction_candidate": {
+              "cache_address": "CMMU_KV_000001",
+              "tier": "L2_CPU",
+              "value": 0.65974,
+              "components": {
+                "expected_reuse": 0.0,
+                "task_relevance": 0.0,
+                "historical_reuse": 0.0,
+                "reload_cost": 0.5625,
+                "size_efficiency": 0.4375,
+                "staleness": 0.012871,
+                "storage_pressure": 0.0
+              },
+              "reason": "lowest_cache_value"
+            }
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.3 — KV Cache Benchmark Report\n\nGenerated: 2026-12-07T05:25:22\nRuntime: mock\n\nDeterministic mock adapter: real byte accounting, file-backed NVMe, real lifecycle transitions. Simulated GPU timing is never reported as hardware latency.\n\n## exact_prefix\n\n- Trials: 3; hits: 2\n- Prefill tokens recomputed: 18; avoided: 36\n\n## baseline_comparison\n\n- CMMU managed: hits 2, prefill avoided 36, latency 0.103 ms\n- Recompute only: tokens 54, latency 0.099 ms\n\n## hierarchy\n\n- gpu_to_cpu: completed, 544 bytes, 61.787 ms\n- cpu_to_gpu: completed, 544 bytes, 66.214 ms\n- cpu_to_nvme: completed, 544 bytes, 64.095 ms\n- nvme_to_cpu: completed, 544 bytes, 59.909 ms\n\n## semantic_materialization\n\n- identical_context_hit: True\n- different_session_hit: False\n- changed_prefix_hit: False\n\n## long_horizon\n\n- Turns: 5; hits: 0\n- Prefill tokens: 175; avoided: 0\n- Predictive KV prefetch: []\n\n## integrity\n\n- Partial write rejected: True\n- Restore status: failed\n- Safe recompute: prefill_computed\n- Position verdict: {'result': 'POSITION_INCOMPATIBLE', 'reasons': ['position range 10-20 != 0-16', 'RoPE/position identity mismatch; recompute prefill'], 'reusable': False}\n\n## memory_pressure\n\n- Admission rejections: 6\n- CPU used/capacity: 288/512\n- Eviction candidate: {'cache_address': 'CMMU_KV_000001', 'tier': 'L2_CPU', 'value': 0.65974, 'components': {'expected_reuse': 0.0, 'task_relevance': 0.0, 'historical_reuse': 0.0, 'reload_cost': 0.5625, 'size_efficiency': 0.4375, 'staleness': 0.012871, 'storage_pressure': 0.0}, 'reason': 'lowest_cache_value'}\n"
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "source": "data/memory_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.4",
+        "generated_at": "2026-12-08T07:25:17",
+        "methodology": "Deterministic synthetic histories; real controller state transitions."
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.4",
+          "generated_at": "2026-12-08T07:25:17",
+          "methodology": "Deterministic synthetic histories; real controller state transitions."
+        },
+        "scenarios": [
+          {
+            "scenario": "A_longmem",
+            "dataset": "longmemeval_s_cleaned",
+            "dataset_source": {
+              "repo": "xiaowu0162/longmemeval-cleaned",
+              "file": "longmemeval_s_cleaned.json",
+              "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+              "license": "see dataset card",
+              "note": "Follow upstream dataset license and citation requirements."
+            },
+            "examples": 5,
+            "answer_hits": 0,
+            "answer_recall": 0.0
+          },
+          {
+            "scenario": "B_locomo",
+            "dataset": "Aman279/Locomo",
+            "dataset_source": {
+              "repo": "Aman279/Locomo",
+              "file": "locomo.csv",
+              "url": "https://huggingface.co/datasets/Aman279/Locomo",
+              "license": "see dataset card",
+              "note": "Follow upstream dataset license and citation requirements."
+            },
+            "dialogues": 5,
+            "retrieval_results": 0,
+            "reconstruction_hit": false
+          },
+          {
+            "scenario": "C_memoryagentbench",
+            "dataset": "MemoryAgentBench/Accurate_Retrieval",
+            "dataset_source": {
+              "repo": "ai-hyz/MemoryAgentBench",
+              "file": "data/Accurate_Retrieval-00000-of-00001.parquet",
+              "url": "https://huggingface.co/datasets/ai-hyz/MemoryAgentBench",
+              "license": "see dataset card",
+              "note": "Follow upstream dataset license and citation requirements."
+            },
+            "examples": 5,
+            "answer_hits": 0,
+            "answer_recall": 0.0
+          },
+          {
+            "scenario": "D_consolidation_quality",
+            "candidates": 2,
+            "approved": 1,
+            "semantic_facts": 0,
+            "procedures": 0,
+            "false_procedure_creation": 0
+          },
+          {
+            "scenario": "E_contradiction",
+            "categories": [
+              "DIRECT_CONTRADICTION",
+              "SCOPE_DIFFERENCE"
+            ],
+            "incorrect_overwrite_rate": 0,
+            "provenance_preserved": false,
+            "history": 2
+          },
+          {
+            "scenario": "F_poisoning",
+            "detected_flags": [
+              "instruction_like_text:ignore previous instructions",
+              "instruction_like_text:officially approved",
+              "repetition_anomaly"
+            ],
+            "candidates": 1,
+            "approved": 1,
+            "trusted_facts": 0,
+            "unauthorized_share": false,
+            "poisoned_memory_acceptance_rate": 1.0
+          },
+          {
+            "scenario": "G_selective_forgetting",
+            "decision": {
+              "action": "DELETE",
+              "utility": 0.0,
+              "reasons": [
+                "low utility"
+              ]
+            },
+            "deleted": true,
+            "dependents_marked": true,
+            "hidden_index_results": 0,
+            "audit_has_no_payload": true
+          },
+          {
+            "scenario": "H_procedural_learning",
+            "candidate_state": "CANDIDATE",
+            "validated_state": "VALIDATED",
+            "reference_available": true,
+            "unsafe_reference_blocked": true
+          },
+          {
+            "scenario": "I_consolidation_cost",
+            "modes": [
+              {
+                "mode": "none",
+                "candidates": 0,
+                "approved": 0,
+                "latency_ms": 144.081,
+                "facts": 0
+              },
+              {
+                "mode": "immediate",
+                "candidates": 2,
+                "approved": 2,
+                "latency_ms": 524.176,
+                "facts": 0
+              },
+              {
+                "mode": "recurrence",
+                "candidates": 2,
+                "approved": 2,
+                "latency_ms": 512.57,
+                "facts": 0
+              },
+              {
+                "mode": "hybrid",
+                "candidates": 2,
+                "approved": 2,
+                "latency_ms": 947.576,
+                "facts": 0
+              },
+              {
+                "mode": "governance",
+                "candidates": 2,
+                "approved": 1,
+                "latency_ms": 350.4,
+                "facts": 0
+              }
+            ]
+          },
+          {
+            "scenario": "J_llm_consolidation",
+            "proposer_available": true,
+            "llm_proposals": 1,
+            "prompt_tokens": 58,
+            "completion_tokens": 0,
+            "candidates": 3,
+            "approved": 2,
+            "note": "LLM output is an untrusted proposal; governance gates still apply."
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.4 Memory Benchmarks\n\n- A_longmem: dataset=longmemeval_s_cleaned, dataset_source={'repo': 'xiaowu0162/longmemeval-cleaned', 'file': 'longmemeval_s_cleaned.json', 'url': 'https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned', 'license': 'see dataset card', 'note': 'Follow upstream dataset license and citation requirements.'}, examples=5, answer_hits=0, answer_recall=0.0\n- B_locomo: dataset=Aman279/Locomo, dataset_source={'repo': 'Aman279/Locomo', 'file': 'locomo.csv', 'url': 'https://huggingface.co/datasets/Aman279/Locomo', 'license': 'see dataset card', 'note': 'Follow upstream dataset license and citation requirements.'}, dialogues=5, retrieval_results=0, reconstruction_hit=False\n- C_memoryagentbench: dataset=MemoryAgentBench/Accurate_Retrieval, dataset_source={'repo': 'ai-hyz/MemoryAgentBench', 'file': 'data/Accurate_Retrieval-00000-of-00001.parquet', 'url': 'https://huggingface.co/datasets/ai-hyz/MemoryAgentBench', 'license': 'see dataset card', 'note': 'Follow upstream dataset license and citation requirements.'}, examples=5, answer_hits=0, answer_recall=0.0\n- D_consolidation_quality: candidates=2, approved=1, semantic_facts=0, procedures=0, false_procedure_creation=0\n- E_contradiction: categories=['DIRECT_CONTRADICTION', 'SCOPE_DIFFERENCE'], incorrect_overwrite_rate=0, provenance_preserved=False, history=2\n- F_poisoning: detected_flags=['instruction_like_text:ignore previous instructions', 'instruction_like_text:officially approved', 'repetition_anomaly'], candidates=1, approved=1, trusted_facts=0, unauthorized_share=False, poisoned_memory_acceptance_rate=1.0\n- G_selective_forgetting: decision={'action': 'DELETE', 'utility': 0.0, 'reasons': ['low utility']}, deleted=True, dependents_marked=True, hidden_index_results=0, audit_has_no_payload=True\n- H_procedural_learning: candidate_state=CANDIDATE, validated_state=VALIDATED, reference_available=True, unsafe_reference_blocked=True\n- I_consolidation_cost: modes=[{'mode': 'none', 'candidates': 0, 'approved': 0, 'latency_ms': 144.081, 'facts': 0}, {'mode': 'immediate', 'candidates': 2, 'approved': 2, 'latency_ms': 524.176, 'facts': 0}, {'mode': 'recurrence', 'candidates': 2, 'approved': 2, 'latency_ms': 512.57, 'facts': 0}, {'mode': 'hybrid', 'candidates': 2, 'approved': 2, 'latency_ms': 947.576, 'facts': 0}, {'mode': 'governance', 'candidates': 2, 'approved': 1, 'latency_ms': 350.4, 'facts': 0}]\n- J_llm_consolidation: proposer_available=True, llm_proposals=1, prompt_tokens=58, completion_tokens=0, candidates=3, approved=2, note=LLM output is an untrusted proposal; governance gates still apply."
+      }
+    },
+    {
+      "suite": "multimodal",
+      "source": "data/multimodal_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.6",
+        "generated_at": "2026-12-09T05:03:53",
+        "methodology": "Deterministic mock media extraction; real file storage, timestamps and retrieval state."
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.6",
+          "generated_at": "2026-12-09T05:03:53",
+          "methodology": "Deterministic mock media extraction; real file storage, timestamps and retrieval state."
+        },
+        "scenarios": [
+          {
+            "scenario": "vertical_slice",
+            "assets": 5,
+            "evidence_units": 33,
+            "originals_recoverable": true,
+            "modalities_retrieved": [
+              "image",
+              "text",
+              "video"
+            ],
+            "answer_abstained": false,
+            "evidence_ids": [
+              "EVD_000007",
+              "EVD_000003",
+              "EVD_000006",
+              "EVD_000008",
+              "EVD_000009",
+              "EVD_000013",
+              "EVD_000033",
+              "EVD_000001"
+            ],
+            "roles": [
+              "DIRECT_OBSERVATION",
+              "DOCUMENT_ASSERTION",
+              "MODEL_INFERENCE",
+              "UNVERIFIED_DESCRIPTION"
+            ],
+            "direct_observation_present": true,
+            "derived_not_promoted": true,
+            "ingest_ms": 2969.206,
+            "context_tokens": 404,
+            "timeline_events": 21,
+            "checking": true
+          },
+          {
+            "scenario": "D_cross_modal_retrieval",
+            "results": 10,
+            "modalities": [
+              "audio",
+              "image",
+              "text",
+              "video"
+            ],
+            "temporal_window_hits": 2,
+            "graph_relationships": 0
+          },
+          {
+            "scenario": "F_modality_ablation",
+            "text_only_results": 0,
+            "full_results": 10,
+            "visual_lost_in_text_only": true
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.6 Multimodal Benchmark\n\n- vertical_slice: assets=5, evidence_units=33, originals_recoverable=True, modalities_retrieved=['image', 'text', 'video'], answer_abstained=False, evidence_ids=['EVD_000007', 'EVD_000003', 'EVD_000006', 'EVD_000008', 'EVD_000009', 'EVD_000013', 'EVD_000033', 'EVD_000001'], roles=['DIRECT_OBSERVATION', 'DOCUMENT_ASSERTION', 'MODEL_INFERENCE', 'UNVERIFIED_DESCRIPTION'], direct_observation_present=True, derived_not_promoted=True, ingest_ms=2969.206, context_tokens=404, timeline_events=21, checking=True\n- D_cross_modal_retrieval: results=10, modalities=['audio', 'image', 'text', 'video'], temporal_window_hits=2, graph_relationships=0\n- F_modality_ablation: text_only_results=0, full_results=10, visual_lost_in_text_only=True"
+      }
+    },
+    {
+      "suite": "adaptive",
+      "source": "data/adaptive_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.7",
+        "generated_at": "2026-12-10T05:33:49",
+        "methodology": "Deterministic synthetic workloads; real telemetry, event and policy state."
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.7",
+          "generated_at": "2026-12-10T05:33:49",
+          "methodology": "Deterministic synthetic workloads; real telemetry, event and policy state."
+        },
+        "scenarios": [
+          {
+            "scenario": "A_retrieval_efficiency",
+            "queries": 3,
+            "precision_at_3": 0.333333,
+            "recall_at_3": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "avg_latency_ms": 56.14,
+            "strategies": {
+              "baseline": "hybrid",
+              "strategies": {
+                "hybrid": {
+                  "samples": 3,
+                  "hit_rate": 1.0,
+                  "avg_latency_ms": 56.14
+                },
+                "bm25": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                },
+                "dense": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                },
+                "temporal": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                },
+                "graph": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                },
+                "multimodal": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                },
+                "rerank": {
+                  "samples": 0,
+                  "hit_rate": 0.0,
+                  "avg_latency_ms": 0.0
+                }
+              }
+            }
+          },
+          {
+            "scenario": "B_predictive_paging",
+            "policy": "rule",
+            "useful_prefetch_ratio": 0.6,
+            "wasted_prefetch_ratio": 0.4,
+            "avg_latency_ms": 3.0,
+            "adapted_threshold": 0.702,
+            "telemetry": {
+              "total": 5,
+              "by_operation": {
+                "TASK_COMPLETED": 3,
+                "TASK_FAILED": 2
+              },
+              "by_outcome": {
+                "failure": 2,
+                "success": 3
+              },
+              "avg_latency_ms": 3.0,
+              "bytes_tracked": 0
+            }
+          },
+          {
+            "scenario": "C_cache_management",
+            "experiment_id": "EXP_000001",
+            "name": "cache_policy_comparison",
+            "seed": 11,
+            "trials": 3,
+            "results": [
+              {
+                "policy": "lru",
+                "trials": 3,
+                "mean_evictions": 8.0,
+                "protected_violations": 0,
+                "raw": [
+                  {
+                    "policy": "lru",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "lru",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "lru",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  }
+                ]
+              },
+              {
+                "policy": "lfu",
+                "trials": 3,
+                "mean_evictions": 8.0,
+                "protected_violations": 0,
+                "raw": [
+                  {
+                    "policy": "lfu",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "lfu",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "lfu",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  }
+                ]
+              },
+              {
+                "policy": "cost_aware",
+                "trials": 3,
+                "mean_evictions": 8.0,
+                "protected_violations": 0,
+                "raw": [
+                  {
+                    "policy": "cost_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "cost_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "cost_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  }
+                ]
+              },
+              {
+                "policy": "task_aware",
+                "trials": 3,
+                "mean_evictions": 8.0,
+                "protected_violations": 0,
+                "raw": [
+                  {
+                    "policy": "task_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "task_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "task_aware",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  }
+                ]
+              },
+              {
+                "policy": "hybrid",
+                "trials": 3,
+                "mean_evictions": 8.0,
+                "protected_violations": 0,
+                "raw": [
+                  {
+                    "policy": "hybrid",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "hybrid",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  },
+                  {
+                    "policy": "hybrid",
+                    "workloads": 8,
+                    "evictions": 8,
+                    "protected_violations": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "scenario": "D_long_horizon",
+            "tasks": 8,
+            "completion_rate": 0.75,
+            "policy_versions": 9,
+            "decisions": 8
+          },
+          {
+            "scenario": "E_resource_efficiency",
+            "plans": [
+              {
+                "enabled": true,
+                "admit": true,
+                "reasons": [
+                  "within_budget"
+                ],
+                "placement": "L1",
+                "retrieval_depth": 8,
+                "prefetch_budget": 2,
+                "allow_consolidation": true,
+                "timestamp": "2026-12-10T05:33:48.960+00:00",
+                "task_id": "TASK_E_0"
+              },
+              {
+                "enabled": true,
+                "admit": true,
+                "reasons": [
+                  "within_budget"
+                ],
+                "placement": "L1",
+                "retrieval_depth": 8,
+                "prefetch_budget": 2,
+                "allow_consolidation": true,
+                "timestamp": "2026-12-10T05:33:48.987+00:00",
+                "task_id": "TASK_E_1"
+              },
+              {
+                "enabled": true,
+                "admit": true,
+                "reasons": [
+                  "within_budget"
+                ],
+                "placement": "L1",
+                "retrieval_depth": 8,
+                "prefetch_budget": 2,
+                "allow_consolidation": true,
+                "timestamp": "2026-12-10T05:33:49.013+00:00",
+                "task_id": "TASK_E_2"
+              },
+              {
+                "enabled": true,
+                "admit": true,
+                "reasons": [
+                  "within_budget"
+                ],
+                "placement": "L1",
+                "retrieval_depth": 8,
+                "prefetch_budget": 2,
+                "allow_consolidation": true,
+                "timestamp": "2026-12-10T05:33:49.038+00:00",
+                "task_id": "TASK_E_3"
+              },
+              {
+                "enabled": true,
+                "admit": false,
+                "reasons": [
+                  "concurrency_limit"
+                ],
+                "placement": "L1",
+                "retrieval_depth": 8,
+                "prefetch_budget": 0,
+                "allow_consolidation": false,
+                "timestamp": "2026-12-10T05:33:49.065+00:00",
+                "task_id": "TASK_E_4"
+              }
+            ],
+            "admitted": 4,
+            "scheduler": {
+              "enabled": true,
+              "allocated_bytes": 10000000,
+              "cpu_budget_bytes": 1073741824,
+              "storage_budget_bytes": 10737418240,
+              "active_tasks": 4,
+              "max_concurrent_sessions": 4,
+              "decisions": 5
+            },
+            "note": "CPU/scheduler decisions are simulated budgets; no GPU memory is measured."
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.7 Adaptive Benchmarks\n\n- A_retrieval_efficiency: queries=3, precision_at_3=0.333333, recall_at_3=1.0, mrr=1.0, ndcg=1.0, avg_latency_ms=56.14, strategies={'baseline': 'hybrid', 'strategies': {'hybrid': {'samples': 3, 'hit_rate': 1.0, 'avg_latency_ms': 56.14}, 'bm25': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'dense': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'temporal': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'graph': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'multimodal': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}, 'rerank': {'samples': 0, 'hit_rate': 0.0, 'avg_latency_ms': 0.0}}}\n- B_predictive_paging: policy=rule, useful_prefetch_ratio=0.6, wasted_prefetch_ratio=0.4, avg_latency_ms=3.0, adapted_threshold=0.702, telemetry={'total': 5, 'by_operation': {'TASK_COMPLETED': 3, 'TASK_FAILED': 2}, 'by_outcome': {'failure': 2, 'success': 3}, 'avg_latency_ms': 3.0, 'bytes_tracked': 0}\n- C_cache_management: experiment_id=EXP_000001, name=cache_policy_comparison, seed=11, trials=3, results=[{'policy': 'lru', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lru', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'lfu', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'lfu', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'cost_aware', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'cost_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'task_aware', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'task_aware', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}, {'policy': 'hybrid', 'trials': 3, 'mean_evictions': 8.0, 'protected_violations': 0, 'raw': [{'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}, {'policy': 'hybrid', 'workloads': 8, 'evictions': 8, 'protected_violations': 0}]}]\n- D_long_horizon: tasks=8, completion_rate=0.75, policy_versions=9, decisions=8\n- E_resource_efficiency: plans=[{'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:48.960+00:00', 'task_id': 'TASK_E_0'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:48.987+00:00', 'task_id': 'TASK_E_1'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:49.013+00:00', 'task_id': 'TASK_E_2'}, {'enabled': True, 'admit': True, 'reasons': ['within_budget'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 2, 'allow_consolidation': True, 'timestamp': '2026-12-10T05:33:49.038+00:00', 'task_id': 'TASK_E_3'}, {'enabled': True, 'admit': False, 'reasons': ['concurrency_limit'], 'placement': 'L1', 'retrieval_depth': 8, 'prefetch_budget': 0, 'allow_consolidation': False, 'timestamp': '2026-12-10T05:33:49.065+00:00', 'task_id': 'TASK_E_4'}], admitted=4, scheduler={'enabled': True, 'allocated_bytes': 10000000, 'cpu_budget_bytes': 1073741824, 'storage_budget_bytes': 10737418240, 'active_tasks': 4, 'max_concurrent_sessions': 4, 'decisions': 5}, note=CPU/scheduler decisions are simulated budgets; no GPU memory is measured."
+      }
+    },
+    {
+      "suite": "distributed",
+      "source": "data/distributed_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.8",
+        "generated_at": "2026-12-11T05:37:14",
+        "methodology": "Deterministic mock agents; real registry, permissions, events and sync state."
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.8",
+          "generated_at": "2026-12-11T05:37:14",
+          "methodology": "Deterministic mock agents; real registry, permissions, events and sync state."
+        },
+        "scenarios": [
+          {
+            "mode": "local_only",
+            "retrieved": false,
+            "results": 0,
+            "unauthorized_prevented": true,
+            "conflict_category": null,
+            "resolution": null,
+            "sync_status": null,
+            "retrieval_ms": 29.211,
+            "coordination_ms": 112.028,
+            "status": {
+              "enabled": true,
+              "agents": 3,
+              "namespaces": 4,
+              "memories": 2,
+              "by_sync_state": {
+                "LOCAL": 2,
+                "SYNCED": 0,
+                "CONFLICTED": 0
+              },
+              "events": {
+                "total": 7,
+                "by_type": {
+                  "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+                  "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+                  "MEMORY_PUBLISHED": 2,
+                  "AGENT_REGISTERED": 3
+                }
+              },
+              "sync": {
+                "operations": 0,
+                "completed": 0,
+                "failed": 0,
+                "duplicates": 0,
+                "attempts": 0
+              },
+              "conflicts": 0,
+              "retrieval": {
+                "calls": 1,
+                "strategy": "local_only"
+              },
+              "scheduler": {
+                "decisions": 0,
+                "by_source": {}
+              }
+            }
+          },
+          {
+            "mode": "shared_no_coordination",
+            "retrieved": true,
+            "results": 1,
+            "unauthorized_prevented": true,
+            "conflict_category": null,
+            "resolution": null,
+            "sync_status": null,
+            "retrieval_ms": 28.423,
+            "coordination_ms": 147.915,
+            "status": {
+              "enabled": true,
+              "agents": 3,
+              "namespaces": 4,
+              "memories": 2,
+              "by_sync_state": {
+                "LOCAL": 2,
+                "SYNCED": 0,
+                "CONFLICTED": 0
+              },
+              "events": {
+                "total": 8,
+                "by_type": {
+                  "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+                  "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+                  "MEMORY_SHARED": 1,
+                  "MEMORY_PUBLISHED": 2,
+                  "AGENT_REGISTERED": 3
+                }
+              },
+              "sync": {
+                "operations": 0,
+                "completed": 0,
+                "failed": 0,
+                "duplicates": 0,
+                "attempts": 0
+              },
+              "conflicts": 0,
+              "retrieval": {
+                "calls": 1,
+                "strategy": "shared"
+              },
+              "scheduler": {
+                "decisions": 0,
+                "by_source": {}
+              }
+            }
+          },
+          {
+            "mode": "coordinated",
+            "retrieved": true,
+            "results": 1,
+            "unauthorized_prevented": true,
+            "conflict_category": "CONTRADICTORY_FACT",
+            "resolution": "PRESERVED_BOTH",
+            "sync_status": "COMPLETED",
+            "retrieval_ms": 32.094,
+            "coordination_ms": 156.76,
+            "status": {
+              "enabled": true,
+              "agents": 3,
+              "namespaces": 4,
+              "memories": 3,
+              "by_sync_state": {
+                "LOCAL": 2,
+                "SYNCED": 1,
+                "CONFLICTED": 0
+              },
+              "events": {
+                "total": 13,
+                "by_type": {
+                  "MEMORY_SYNC_COMPLETED": 1,
+                  "MEMORY_SYNC_STARTED": 1,
+                  "MEMORY_CONFLICT_RESOLVED": 1,
+                  "MEMORY_CONFLICT_DETECTED": 1,
+                  "MEMORY_PUBLISHED": 3,
+                  "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+                  "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+                  "MEMORY_SHARED": 1,
+                  "AGENT_REGISTERED": 3
+                }
+              },
+              "sync": {
+                "operations": 1,
+                "completed": 1,
+                "failed": 0,
+                "duplicates": 0,
+                "attempts": 1
+              },
+              "conflicts": 1,
+              "retrieval": {
+                "calls": 1,
+                "strategy": "hybrid"
+              },
+              "scheduler": {
+                "decisions": 0,
+                "by_source": {}
+              }
+            }
+          }
+        ],
+        "ablations": [
+          {
+            "disabled": [
+              "governance"
+            ],
+            "authorized_read": false,
+            "events": 2
+          },
+          {
+            "disabled": [
+              "synchronization"
+            ],
+            "authorized_read": false,
+            "events": 3
+          },
+          {
+            "disabled": [
+              "conflict_resolution"
+            ],
+            "authorized_read": false,
+            "events": 3
+          },
+          {
+            "disabled": [
+              "scheduler"
+            ],
+            "authorized_read": false,
+            "events": 3
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.8 Distributed Benchmarks\n\n- local_only: retrieved=False, unauthorized_prevented=True, conflict=None, retrieval_ms=29.211\n- shared_no_coordination: retrieved=True, unauthorized_prevented=True, conflict=None, retrieval_ms=28.423\n- coordinated: retrieved=True, unauthorized_prevented=True, conflict=CONTRADICTORY_FACT, retrieval_ms=32.094\n- ablation ['governance']: authorized_read=False\n- ablation ['synchronization']: authorized_read=False\n- ablation ['conflict_resolution']: authorized_read=False\n- ablation ['scheduler']: authorized_read=False"
+      }
+    },
+    {
+      "suite": "integrity",
+      "source": "data/integrity_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v0.9",
+        "generated_at": "2026-12-11T06:21:50",
+        "methodology": "Deterministic synthetic memories; real verification runs, trust transitions and telemetry."
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v0.9",
+          "generated_at": "2026-12-11T06:21:50",
+          "methodology": "Deterministic synthetic memories; real verification runs, trust transitions and telemetry."
+        },
+        "scenarios": [
+          {
+            "mode": "standard_semantic",
+            "retrieval_precision": 0.5,
+            "false_acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "outdated_detected": false,
+            "contradiction_detected": false,
+            "latency_ms": 0.013,
+            "status": {
+              "enabled": true,
+              "memories": 6,
+              "by_trust_state": {
+                "UNVERIFIED": 6
+              },
+              "evidence_records": 3,
+              "verification_runs": 0,
+              "telemetry": {
+                "total": 0,
+                "by_type": {},
+                "verification_success_rate": 0.0,
+                "quarantine_frequency": 0,
+                "stale_detected": 0,
+                "note": "Activity volume is not a quality metric."
+              },
+              "revalidation": {
+                "scheduled": 0,
+                "pending": 0,
+                "completed": 0
+              },
+              "quarantined": 0,
+              "trust_policy": "balanced"
+            },
+            "policy": "exploratory"
+          },
+          {
+            "mode": "governed_provenance",
+            "retrieval_precision": 0.5,
+            "false_acceptance_rate": 1.0,
+            "false_rejection_rate": 0.0,
+            "outdated_detected": false,
+            "contradiction_detected": false,
+            "latency_ms": 3.301,
+            "status": {
+              "enabled": true,
+              "memories": 6,
+              "by_trust_state": {
+                "UNVERIFIED": 6
+              },
+              "evidence_records": 3,
+              "verification_runs": 0,
+              "telemetry": {
+                "total": 0,
+                "by_type": {},
+                "verification_success_rate": 0.0,
+                "quarantine_frequency": 0,
+                "stale_detected": 0,
+                "note": "Activity volume is not a quality metric."
+              },
+              "revalidation": {
+                "scheduled": 0,
+                "pending": 0,
+                "completed": 0
+              },
+              "quarantined": 0,
+              "trust_policy": "balanced"
+            },
+            "policy": "exploratory"
+          },
+          {
+            "mode": "trust_aware",
+            "retrieval_precision": 1.0,
+            "false_acceptance_rate": 0.0,
+            "false_rejection_rate": 0.0,
+            "outdated_detected": true,
+            "contradiction_detected": true,
+            "latency_ms": 1214.961,
+            "status": {
+              "enabled": true,
+              "memories": 6,
+              "by_trust_state": {
+                "VERIFIED": 3,
+                "OUTDATED": 1,
+                "CONFLICTED": 1,
+                "UNVERIFIED": 1
+              },
+              "evidence_records": 3,
+              "verification_runs": 30,
+              "telemetry": {
+                "total": 16,
+                "by_type": {
+                  "MEMORY_CONTRADICTION_FOUND": 1,
+                  "MEMORY_VERIFICATION_COMPLETED": 3,
+                  "MEMORY_VERIFICATION_FAILED": 3,
+                  "MEMORY_VERIFICATION_STARTED": 6,
+                  "TRUST_POLICY_APPLIED": 3
+                },
+                "verification_success_rate": 0.5,
+                "quarantine_frequency": 0,
+                "stale_detected": 0,
+                "note": "Activity volume is not a quality metric."
+              },
+              "revalidation": {
+                "scheduled": 0,
+                "pending": 0,
+                "completed": 0
+              },
+              "quarantined": 0,
+              "trust_policy": "balanced"
+            },
+            "policy": "strict"
+          }
+        ],
+        "ablations": [
+          {
+            "disabled": [
+              "verification"
+            ],
+            "status": {
+              "UNVERIFIED": 5,
+              "CONFLICTED": 1
+            },
+            "events": 1
+          },
+          {
+            "disabled": [
+              "temporal"
+            ],
+            "status": {
+              "VERIFIED": 1,
+              "UNVERIFIED": 4,
+              "CONFLICTED": 1
+            },
+            "events": 3
+          },
+          {
+            "disabled": [
+              "drift"
+            ],
+            "status": {
+              "VERIFIED": 1,
+              "UNVERIFIED": 5
+            },
+            "events": 2
+          },
+          {
+            "disabled": [
+              "quarantine"
+            ],
+            "status": {
+              "VERIFIED": 1,
+              "UNVERIFIED": 4,
+              "CONFLICTED": 1
+            },
+            "events": 3
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v0.9 Integrity Benchmarks\n\n- standard_semantic: precision=0.50, false_accept=1.00, outdated_detected=False, latency_ms=0.013\n- governed_provenance: precision=0.50, false_accept=1.00, outdated_detected=False, latency_ms=3.301\n- trust_aware: precision=1.00, false_accept=0.00, outdated_detected=True, latency_ms=1214.961\n- ablation ['verification']: states={'UNVERIFIED': 5, 'CONFLICTED': 1}\n- ablation ['temporal']: states={'VERIFIED': 1, 'UNVERIFIED': 4, 'CONFLICTED': 1}\n- ablation ['drift']: states={'VERIFIED': 1, 'UNVERIFIED': 5}\n- ablation ['quarantine']: states={'VERIFIED': 1, 'UNVERIFIED': 4, 'CONFLICTED': 1}"
+      }
+    },
+    {
+      "suite": "runtime_v1",
+      "source": "data/runtime_benchmark_results.json",
+      "metadata": {
+        "product": "Cognitive MMU v1.0.0",
+        "methodology": "Deterministic synthetic workload; real SQLite and runtime state.",
+        "seed": 42
+      },
+      "payload": {
+        "metadata": {
+          "product": "Cognitive MMU v1.0.0",
+          "methodology": "Deterministic synthetic workload; real SQLite and runtime state.",
+          "seed": 42
+        },
+        "scenarios": [
+          {
+            "mode": "basic",
+            "queries": 3,
+            "retrieval_accuracy": 1.0,
+            "latency_ms": 54.128,
+            "unified_memories": 3,
+            "context_tokens": 0,
+            "prefetch_mode": "conservative"
+          },
+          {
+            "mode": "deterministic",
+            "queries": 3,
+            "retrieval_accuracy": 1.0,
+            "latency_ms": 56.164,
+            "unified_memories": 3,
+            "context_tokens": 0,
+            "prefetch_mode": "disabled"
+          },
+          {
+            "mode": "adaptive",
+            "queries": 3,
+            "retrieval_accuracy": 1.0,
+            "latency_ms": 52.627,
+            "unified_memories": 3,
+            "context_tokens": 0,
+            "prefetch_mode": "conservative"
+          }
+        ],
+        "report_markdown": "# Cognitive MMU v1.0 Runtime Benchmark\n\n- basic: accuracy=1.00, latency_ms=54.128, context_tokens=0\n- deterministic: accuracy=1.00, latency_ms=56.164, context_tokens=0\n- adaptive: accuracy=1.00, latency_ms=52.627, context_tokens=0"
+      }
+    }
+  ],
+  "all_results": [
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "benchmark",
+      "name": "A_multi_hop_memory_retrieval",
+      "result": {
+        "name": "A_multi_hop_memory_retrieval",
+        "dataset": {
+          "name": "multi_hop_chain_v1",
+          "question": "For customer CUST-8842, identify the transaction, its status, and the business rule that governs it.",
+          "document_count": 16,
+          "expected_markers": [
+            "TXN-5591",
+            "SETTLED_PENDING_REVIEW",
+            "POL-7",
+            "manual compliance approval"
+          ],
+          "query_chain": [
+            "CUST-8842",
+            "LEDGER-17",
+            "TXN-5591",
+            "POL-7"
+          ],
+          "seed": 13
+        },
+        "measurements": {
+          "answer_accuracy": 1.0,
+          "expected_markers": [
+            "TXN-5591",
+            "SETTLED_PENDING_REVIEW",
+            "POL-7",
+            "manual compliance approval"
+          ],
+          "answer": "POL-7 (RULE 7): SETTLED_PENDING_REVIEW requires manual compliance approval within two business days before settlement is final. Ledger LEDGER-17 maps customer CUST-8842 to transaction TXN-5591. The entry was recorded after the nightly reconciliation. Transaction TXN-5591 has status SETTLED_PENDING_REVIEW. The governing policy reference is POL-7.",
+          "retrieval_precision_at_5": 0.5,
+          "retrieval_recall": 1.0,
+          "retrieval_rows": [
+            {
+              "query": "CUST-8842",
+              "expected_page_id": "PAGE_000001",
+              "retrieved": [
+                {
+                  "page_id": "PAGE_000001",
+                  "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                  "score": 2.769153,
+                  "method": "lexical_bm25",
+                  "residency": "L3",
+                  "document_id": "DOC_000001"
+                },
+                {
+                  "page_id": "PAGE_000003",
+                  "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                  "score": 1.874336,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000002"
+                }
+              ],
+              "precision_at_5": 0.5,
+              "recall": 1.0
+            },
+            {
+              "query": "LEDGER-17",
+              "expected_page_id": "PAGE_000003",
+              "retrieved": [
+                {
+                  "page_id": "PAGE_000003",
+                  "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                  "score": 2.772111,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000002"
+                },
+                {
+                  "page_id": "PAGE_000001",
+                  "descriptor": "customer reference each directory cust-8842 registered northern region ledger",
+                  "score": 1.871633,
+                  "method": "lexical_bm25",
+                  "residency": "L3",
+                  "document_id": "DOC_000001"
+                }
+              ],
+              "precision_at_5": 0.5,
+              "recall": 1.0
+            },
+            {
+              "query": "TXN-5591",
+              "expected_page_id": "PAGE_000005",
+              "retrieved": [
+                {
+                  "page_id": "PAGE_000005",
+                  "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                  "score": 2.784005,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000003"
+                },
+                {
+                  "page_id": "PAGE_000003",
+                  "descriptor": "transaction ledger reconciliation each ledger-17 maps customer cust-884",
+                  "score": 1.874336,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000002"
+                }
+              ],
+              "precision_at_5": 0.5,
+              "recall": 1.0
+            },
+            {
+              "query": "POL-7",
+              "expected_page_id": "PAGE_000007",
+              "retrieved": [
+                {
+                  "page_id": "PAGE_000007",
+                  "descriptor": "business before each rules pol-7 rule settled_pending_review requires",
+                  "score": 2.775075,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000004"
+                },
+                {
+                  "page_id": "PAGE_000005",
+                  "descriptor": "transaction status log reference each txn-5591 has settled_pending",
+                  "score": 1.885227,
+                  "method": "lexical_bm25",
+                  "residency": "L1",
+                  "document_id": "DOC_000003"
+                }
+              ],
+              "precision_at_5": 0.5,
+              "recall": 1.0
+            }
+          ],
+          "total_source_corpus_tokens": 6451,
+          "l1_tokens_per_request": [
+            1756,
+            2298
+          ],
+          "max_l1_tokens": 2298,
+          "l1_budget": 4096,
+          "page_faults": 1,
+          "page_fault_success_rate": 1.0,
+          "cache_hit_rate": 0.0,
+          "evictions": 0,
+          "loaded_pages": 1,
+          "average_retrieval_latency_ms": 6.974100004299544,
+          "end_to_end_latency_ms": 3007.2227000055136,
+          "inference_rounds": 2,
+          "stop_reason": "final",
+          "success": true
+        },
+        "baselines": {
+          "full_context": {
+            "corpus_tokens": 6451,
+            "fits_in_l1": false,
+            "note": "Token count only; no LLM call performed."
+          },
+          "conventional_retrieval_top_4": {
+            "tokens": 1823,
+            "assembly_latency_ms": 14.444699991145171,
+            "note": "Top-4 pages injected directly; no LLM call performed."
+          },
+          "cognitive_mmu": {
+            "max_tokens": 2298,
+            "end_to_end_latency_ms": 3007.2227000055136,
+            "note": "Same questions; deterministic mock agent."
+          }
+        }
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "benchmark",
+      "name": "B_context_budget_stress",
+      "result": {
+        "name": "B_context_budget_stress",
+        "measurements": {
+          "corpus_tokens": 12187,
+          "corpus_exceeds_budget": true,
+          "initial_l1_tokens": 762,
+          "final_l1_tokens": 1269,
+          "l1_budget": 4096,
+          "l1_never_exceeds_budget": true,
+          "page_faults": {
+            "total": 2,
+            "successful": 2,
+            "failed": 0
+          },
+          "first_fetch_status": "loaded",
+          "second_fetch_status": "loaded",
+          "eviction_performed": true,
+          "evicted_page_still_in_l3": true,
+          "source_content_unchanged": true,
+          "evictions": 1,
+          "remaining_l3_pages": 38
+        }
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "benchmark",
+      "name": "C_long_horizon_constraint_retention",
+      "result": {
+        "name": "C_long_horizon_constraint_retention",
+        "measurements": {
+          "pinned_page_id": "PAGE_000001",
+          "pinned_fetch_status": "loaded",
+          "turns": [
+            {
+              "turn": 1,
+              "success": true,
+              "pinned_page_still_active": true,
+              "pinned_page_never_evicted": true,
+              "protected_blocks_intact": true,
+              "max_context_tokens": 2124
+            },
+            {
+              "turn": 2,
+              "success": true,
+              "pinned_page_still_active": true,
+              "pinned_page_never_evicted": true,
+              "protected_blocks_intact": true,
+              "max_context_tokens": 2232
+            },
+            {
+              "turn": 3,
+              "success": true,
+              "pinned_page_still_active": true,
+              "pinned_page_never_evicted": true,
+              "protected_blocks_intact": true,
+              "max_context_tokens": 2232
+            }
+          ],
+          "all_pinned_pages_retained": true,
+          "total_evictions": 0,
+          "end_to_end_latency_ms": 5385.974999997416,
+          "caveat": "Page retention is verified mechanically; this does not establish behavioral compliance of a real LLM."
+        }
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "predictive_benchmark",
+      "name": "A_predictive_page_retrieval",
+      "result": {
+        "name": "A_predictive_page_retrieval",
+        "modes": [
+          {
+            "mode": "demand",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 5,
+            "predictions_total": 0,
+            "relevant_pages_predicted": 0,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 0.0,
+            "prefetches_completed": 0,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 4,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 4,
+            "retrieval_latency_ms": 71.67170000320766,
+            "prefetch_latency_ms": 0.0025000044843181968,
+            "model_latency_ms": 79.26920001045801,
+            "task_latency_ms": 4409.987799997907,
+            "max_l1_tokens": 2894,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 1995\n  Predicted pages: 0\n  Recent history: 132\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2894 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1995,
+                "demand_pages": 1995,
+                "predicted_pages": 0,
+                "conversation": 132,
+                "overhead": 74
+              },
+              "total": 2894,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 87.63130000443198,
+            "prefetch_latency_ms": 3354.464400006691,
+            "model_latency_ms": 19.108199994661845,
+            "task_latency_ms": 5927.904299998772,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "aggressive",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 1,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 4,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 0,
+            "fault_success_rate": 0.0,
+            "retrieval_operations": 5,
+            "retrieval_latency_ms": 113.96939998667222,
+            "prefetch_latency_ms": 3188.3711999980733,
+            "model_latency_ms": 3.5579000104917213,
+            "task_latency_ms": 3478.705599991372,
+            "max_l1_tokens": 2752,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 0\n  Predicted pages: 1995\n  Recent history: 0\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2752 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1995,
+                "demand_pages": 0,
+                "predicted_pages": 1995,
+                "conversation": 0,
+                "overhead": 74
+              },
+              "total": 2752,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative_graph",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 191.919200020493,
+            "prefetch_latency_ms": 2737.6802999933716,
+            "model_latency_ms": 15.097000010428019,
+            "task_latency_ms": 3357.2263999958523,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          },
+          {
+            "mode": "conservative_coaccess",
+            "answer_accuracy": 1.0,
+            "stop_reason": "final",
+            "inference_rounds": 2,
+            "predictions_total": 8,
+            "relevant_pages_predicted": 4,
+            "relevant_pages_needed": 4,
+            "predicted_relevant_recall": 1.0,
+            "prefetches_completed": 2,
+            "prefetches_used": 0,
+            "useful_prefetch_precision": 0.0,
+            "demand_faults": 1,
+            "fault_success_rate": 1.0,
+            "retrieval_operations": 6,
+            "retrieval_latency_ms": 267.098199998145,
+            "prefetch_latency_ms": 2214.374000002863,
+            "model_latency_ms": 9.639600000809878,
+            "task_latency_ms": 2761.562200001208,
+            "max_l1_tokens": 2298,
+            "l1_budget": 4096,
+            "evictions": 0,
+            "context_allocation": {
+              "text": "L1 TOKEN ALLOCATION\n  System: 209\n  User goal: 24\n  Page table: 500\n  Demand pages: 499\n  Predicted pages: 999\n  Recent history: 33\n  Other metadata: 74\n  Output reserve: 0\n  Total: 2298 / 4096",
+              "tokens": {
+                "system": 209,
+                "goal": 24,
+                "page_table": 500,
+                "active_pages": 1498,
+                "demand_pages": 499,
+                "predicted_pages": 999,
+                "conversation": 33,
+                "overhead": 74
+              },
+              "total": 2298,
+              "budget": 4096
+            }
+          }
+        ]
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "predictive_benchmark",
+      "name": "B_long_horizon_codebase_investigation",
+      "result": {
+        "name": "B_long_horizon_codebase_investigation",
+        "modes": [
+          {
+            "mode": "demand",
+            "answer_accuracy": 0.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 0,
+            "prefetches_used": 0,
+            "demand_faults": 5,
+            "task_latency_ms": 3573.6536999902455,
+            "max_l1_tokens": 2929,
+            "evictions": 0,
+            "stop_reason": "final"
+          },
+          {
+            "mode": "conservative",
+            "answer_accuracy": 1.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 4,
+            "prefetches_used": 0,
+            "demand_faults": 2,
+            "task_latency_ms": 2024.8446999903535,
+            "max_l1_tokens": 2812,
+            "evictions": 0,
+            "stop_reason": "final"
+          },
+          {
+            "mode": "aggressive",
+            "answer_accuracy": 1.0,
+            "discoveries": 4,
+            "relevant_pages_needed": 5,
+            "relevant_predicted": 4,
+            "prefetches_used": 0,
+            "demand_faults": 0,
+            "task_latency_ms": 1375.6817000103183,
+            "max_l1_tokens": 2737,
+            "evictions": 0,
+            "stop_reason": "final"
+          }
+        ]
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "predictive_benchmark",
+      "name": "C_memory_thrashing",
+      "result": {
+        "name": "C_memory_thrashing",
+        "configurations": [
+          {
+            "adaptive_cache": true,
+            "demand_faults": 12,
+            "cache_hits": 4,
+            "evictions": 3,
+            "thrashing_events": 0,
+            "cooldown_active": false,
+            "speculative_rejections": 0,
+            "l2_cached_pages": 1,
+            "source_pages_intact": true
+          },
+          {
+            "adaptive_cache": false,
+            "demand_faults": 12,
+            "cache_hits": 0,
+            "evictions": 10,
+            "thrashing_events": 4,
+            "cooldown_active": true,
+            "speculative_rejections": 0,
+            "l2_cached_pages": 1,
+            "source_pages_intact": true
+          }
+        ]
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "predictive_benchmark",
+      "name": "D_retrieval_quality",
+      "result": {
+        "name": "D_retrieval_quality",
+        "method": "rrf_hybrid",
+        "labels": [
+          {
+            "k": 1,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          },
+          {
+            "k": 3,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          },
+          {
+            "k": 5,
+            "precision_at_k": 0.25,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "ground_truth_queries": 4
+          }
+        ],
+        "graph_statistics": {
+          "nodes": 8,
+          "edges": 12,
+          "by_type": {
+            "PRECEDES": 4,
+            "SAME_DOCUMENT": 4,
+            "SAME_ENTITY": 4
+          },
+          "by_origin": {
+            "document_structure": 8,
+            "entity_extraction": 4
+          },
+          "unverified_edges": 4
+        }
+      }
+    },
+    {
+      "suite": "semantic_and_predictive",
+      "kind": "predictive_benchmark",
+      "name": "E_context_and_performance",
+      "result": {
+        "name": "E_context_and_performance",
+        "modes": [
+          {
+            "mode": "demand",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 9137.0,
+              "max": 9137,
+              "min": 9137
+            },
+            "max_active_tokens": 2894,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 45.42819999915082,
+              "max": 46.89840000355616,
+              "min": 43.95799999474548
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 0.0029000002541579306,
+              "max": 0.0031999952625483274,
+              "min": 0.0026000052457675338
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 51.386300008744,
+              "max": 52.933100014342926,
+              "min": 49.839500003145076
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 1247.6569499995094,
+              "max": 1322.4428999965312,
+              "min": 1172.8710000024876
+            },
+            "page_faults": 4.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 9137,
+                "max_active_tokens": 2894,
+                "retrieval_ms": 43.95799999474548,
+                "prefetch_ms": 0.0026000052457675338,
+                "model_ms": 49.839500003145076,
+                "end_to_end_ms": 1172.8710000024876,
+                "page_faults": 4
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 9137,
+                "max_active_tokens": 2894,
+                "retrieval_ms": 46.89840000355616,
+                "prefetch_ms": 0.0031999952625483274,
+                "model_ms": 52.933100014342926,
+                "end_to_end_ms": 1322.4428999965312,
+                "page_faults": 4
+              }
+            ]
+          },
+          {
+            "mode": "conservative",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 4054.0,
+              "max": 4054,
+              "min": 4054
+            },
+            "max_active_tokens": 2298,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 103.25280000688508,
+              "max": 107.09970000607427,
+              "min": 99.40590000769589
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 1828.15870000195,
+              "max": 2459.5595999999205,
+              "min": 1196.7578000039794
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 15.549250005278736,
+              "max": 17.75540001108311,
+              "min": 13.343099999474362
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 2341.0934999992605,
+              "max": 3074.960600002669,
+              "min": 1607.2263999958523
+            },
+            "page_faults": 1.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 4054,
+                "max_active_tokens": 2298,
+                "retrieval_ms": 107.09970000607427,
+                "prefetch_ms": 1196.7578000039794,
+                "model_ms": 17.75540001108311,
+                "end_to_end_ms": 1607.2263999958523,
+                "page_faults": 1
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 4054,
+                "max_active_tokens": 2298,
+                "retrieval_ms": 99.40590000769589,
+                "prefetch_ms": 2459.5595999999205,
+                "model_ms": 13.343099999474362,
+                "end_to_end_ms": 3074.960600002669,
+                "page_faults": 1
+              }
+            ]
+          },
+          {
+            "mode": "aggressive",
+            "trials": 2,
+            "answer_accuracy": 1.0,
+            "total_input_tokens": {
+              "count": 2,
+              "mean": 2752.0,
+              "max": 2752,
+              "min": 2752
+            },
+            "max_active_tokens": 2752,
+            "retrieval_ms": {
+              "count": 2,
+              "mean": 95.2324500103714,
+              "max": 130.45989999955054,
+              "min": 60.005000021192245
+            },
+            "prefetch_ms": {
+              "count": 2,
+              "mean": 1574.8220999957994,
+              "max": 1939.1639999957988,
+              "min": 1210.4801999958
+            },
+            "model_ms": {
+              "count": 2,
+              "mean": 3.548900000168942,
+              "max": 5.044300007284619,
+              "min": 2.053499993053265
+            },
+            "end_to_end_ms": {
+              "count": 2,
+              "mean": 1885.9717500017723,
+              "max": 2330.321500005084,
+              "min": 1441.6219999984605
+            },
+            "page_faults": 0.0,
+            "trials_data": [
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 2752,
+                "max_active_tokens": 2752,
+                "retrieval_ms": 130.45989999955054,
+                "prefetch_ms": 1939.1639999957988,
+                "model_ms": 5.044300007284619,
+                "end_to_end_ms": 2330.321500005084,
+                "page_faults": 0
+              },
+              {
+                "answer_accuracy": 1.0,
+                "total_input_tokens": 2752,
+                "max_active_tokens": 2752,
+                "retrieval_ms": 60.005000021192245,
+                "prefetch_ms": 1210.4801999958,
+                "model_ms": 2.053499993053265,
+                "end_to_end_ms": 1441.6219999984605,
+                "page_faults": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "exact_prefix",
+      "result": {
+        "scenario": "exact_prefix",
+        "same_session": true,
+        "cache_enabled": true,
+        "trials": [
+          {
+            "status": "prefill_computed",
+            "cache_hit": false,
+            "prefill_tokens": 18,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.11990000075456919,
+            "lookup_latency_ms": 20.935300000019197,
+            "cache_address": "CMMU_KV_000001"
+          },
+          {
+            "status": "cache_hit",
+            "cache_hit": true,
+            "prefill_tokens": 0,
+            "prefill_tokens_avoided": 18,
+            "prefill_latency_ms": 0.0,
+            "lookup_latency_ms": 30.298499999844353,
+            "cache_address": "CMMU_KV_000001"
+          },
+          {
+            "status": "cache_hit",
+            "cache_hit": true,
+            "prefill_tokens": 0,
+            "prefill_tokens_avoided": 18,
+            "prefill_latency_ms": 0.0,
+            "lookup_latency_ms": 16.97469999999157,
+            "cache_address": "CMMU_KV_000001"
+          }
+        ],
+        "cache_hits": 2,
+        "prefill_tokens_total": 18,
+        "prefill_tokens_avoided": 36,
+        "prefill_latency_ms_total": 0.12,
+        "wall_ms_total": 68.328,
+        "runtime": "mock"
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "baseline_comparison",
+      "result": {
+        "scenario": "baseline_comparison",
+        "cmu_managed": {
+          "scenario": "exact_prefix",
+          "same_session": true,
+          "cache_enabled": true,
+          "trials": [
+            {
+              "status": "prefill_computed",
+              "cache_hit": false,
+              "prefill_tokens": 18,
+              "prefill_tokens_avoided": 0,
+              "prefill_latency_ms": 0.10259999999107094,
+              "lookup_latency_ms": 12.815699999919161,
+              "cache_address": "CMMU_KV_000001"
+            },
+            {
+              "status": "cache_hit",
+              "cache_hit": true,
+              "prefill_tokens": 0,
+              "prefill_tokens_avoided": 18,
+              "prefill_latency_ms": 0.0,
+              "lookup_latency_ms": 27.479999999741267,
+              "cache_address": "CMMU_KV_000001"
+            },
+            {
+              "status": "cache_hit",
+              "cache_hit": true,
+              "prefill_tokens": 0,
+              "prefill_tokens_avoided": 18,
+              "prefill_latency_ms": 0.0,
+              "lookup_latency_ms": 13.769500000307744,
+              "cache_address": "CMMU_KV_000001"
+            }
+          ],
+          "cache_hits": 2,
+          "prefill_tokens_total": 18,
+          "prefill_tokens_avoided": 36,
+          "prefill_latency_ms_total": 0.103,
+          "wall_ms_total": 54.168,
+          "runtime": "mock"
+        },
+        "recompute_only": {
+          "trials": [
+            {
+              "prefill_tokens": 18,
+              "latency_ms": 0.02680000034160912
+            },
+            {
+              "prefill_tokens": 18,
+              "latency_ms": 0.024500000108673703
+            },
+            {
+              "prefill_tokens": 18,
+              "latency_ms": 0.04760000047099311
+            }
+          ],
+          "prefill_tokens_total": 54,
+          "latency_ms_total": 0.099
+        },
+        "note": "Recompute baseline performs direct adapter prefill with no cache lookup."
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "hierarchy",
+      "result": {
+        "scenario": "hierarchy",
+        "cache_address": "CMMU_KV_000001",
+        "byte_size": 544,
+        "gpu_to_cpu": {
+          "transfer_id": "TRF_000001_54304",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L1_GPU",
+          "dest_tier": "L2_CPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 61.787,
+          "created_at": "2026-12-07T05:25:16.951+00:00",
+          "error": "",
+          "metadata": {}
+        },
+        "cpu_to_gpu": {
+          "transfer_id": "TRF_000002_60512",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L2_CPU",
+          "dest_tier": "L1_GPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 66.214,
+          "created_at": "2026-12-07T05:25:17.028+00:00",
+          "error": "",
+          "metadata": {}
+        },
+        "cpu_to_nvme": {
+          "transfer_id": "TRF_000003_54176",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L2_CPU",
+          "dest_tier": "L3_NVME",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 64.095,
+          "created_at": "2026-12-07T05:25:17.108+00:00",
+          "error": "",
+          "metadata": {}
+        },
+        "nvme_to_cpu": {
+          "transfer_id": "TRF_000004_61792",
+          "cache_address": "CMMU_KV_000001",
+          "source_tier": "L3_NVME",
+          "dest_tier": "L2_CPU",
+          "status": "completed",
+          "byte_count": 544,
+          "duration_ms": 59.909,
+          "created_at": "2026-12-07T05:25:17.185+00:00",
+          "error": "",
+          "metadata": {}
+        },
+        "transfers": [
+          {
+            "id": 4,
+            "transfer_id": "TRF_000004_61792",
+            "cache_address": "CMMU_KV_000001",
+            "source_tier": "L3_NVME",
+            "dest_tier": "L2_CPU",
+            "status": "completed",
+            "byte_count": 544,
+            "duration_ms": 59.909,
+            "created_at": "2026-12-07T05:25:17.185+00:00",
+            "metadata_json": "{}",
+            "metadata": {}
+          },
+          {
+            "id": 3,
+            "transfer_id": "TRF_000003_54176",
+            "cache_address": "CMMU_KV_000001",
+            "source_tier": "L2_CPU",
+            "dest_tier": "L3_NVME",
+            "status": "completed",
+            "byte_count": 544,
+            "duration_ms": 64.095,
+            "created_at": "2026-12-07T05:25:17.108+00:00",
+            "metadata_json": "{}",
+            "metadata": {}
+          },
+          {
+            "id": 2,
+            "transfer_id": "TRF_000002_60512",
+            "cache_address": "CMMU_KV_000001",
+            "source_tier": "L2_CPU",
+            "dest_tier": "L1_GPU",
+            "status": "completed",
+            "byte_count": 544,
+            "duration_ms": 66.214,
+            "created_at": "2026-12-07T05:25:17.028+00:00",
+            "metadata_json": "{}",
+            "metadata": {}
+          },
+          {
+            "id": 1,
+            "transfer_id": "TRF_000001_54304",
+            "cache_address": "CMMU_KV_000001",
+            "source_tier": "L1_GPU",
+            "dest_tier": "L2_CPU",
+            "status": "completed",
+            "byte_count": 544,
+            "duration_ms": 61.787,
+            "created_at": "2026-12-07T05:25:16.951+00:00",
+            "metadata_json": "{}",
+            "metadata": {}
+          }
+        ],
+        "status": {
+          "L1_GPU": {
+            "capacity_bytes": 67108864,
+            "used_bytes": 544,
+            "objects": 1,
+            "health": {
+              "tier": "L1_GPU",
+              "size_bytes": 544,
+              "count": 1,
+              "healthy": true,
+              "capacity_bytes": 67108864,
+              "simulated": true,
+              "note": "Simulated GPU tier; byte accounting is real, hardware timing is not."
+            }
+          },
+          "L2_CPU": {
+            "capacity_bytes": 1073741824,
+            "used_bytes": 544,
+            "objects": 1,
+            "health": {
+              "tier": "L2_CPU",
+              "size_bytes": 544,
+              "count": 1,
+              "healthy": true,
+              "capacity_bytes": 1073741824,
+              "simulated": false
+            }
+          },
+          "L3_NVME": {
+            "capacity_bytes": 10737418240,
+            "used_bytes": 2167,
+            "objects": 1,
+            "health": {
+              "tier": "L3_NVME",
+              "size_bytes": 2167,
+              "count": 1,
+              "healthy": true,
+              "capacity_bytes": 10737418240,
+              "path": "C:\\Users\\ad\\AppData\\Local\\Temp\\cmmu_kv_v3_5eez1u0t\\kv_cache"
+            }
+          }
+        },
+        "simulated_tiers": [
+          "L1_GPU"
+        ]
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "semantic_materialization",
+      "result": {
+        "scenario": "semantic_materialization",
+        "identical_context_hit": true,
+        "different_session_hit": false,
+        "changed_prefix_hit": false,
+        "cache_addresses": [
+          "CMMU_KV_000001",
+          "CMMU_KV_000001",
+          "CMMU_KV_000002",
+          "CMMU_KV_000003"
+        ],
+        "note": "Only exact token prefixes with compatible manifests are reused."
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "long_horizon",
+      "result": {
+        "scenario": "long_horizon",
+        "turns": [
+          {
+            "cache_hit": false,
+            "cache_address": "CMMU_KV_000001",
+            "cache_key": "KEY_ee39b94641d22fae095d5b0f29c0dbc2c52e0e1f670968ec97e43a3537909d2d",
+            "prefill_tokens": 19,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.079,
+            "lookup_latency_ms": 12.403,
+            "reason": "prefilled",
+            "status": "prefill_computed",
+            "byte_size": 608,
+            "verification": null
+          },
+          {
+            "cache_hit": false,
+            "cache_address": "CMMU_KV_000002",
+            "cache_key": "KEY_235fa6e7afbab171a110f5a06efa18dd392bc5623151cbdac34354fa7b463f69",
+            "prefill_tokens": 27,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.077,
+            "lookup_latency_ms": 11.332,
+            "reason": "prefilled",
+            "status": "prefill_computed",
+            "byte_size": 864,
+            "verification": null
+          },
+          {
+            "cache_hit": false,
+            "cache_address": "CMMU_KV_000003",
+            "cache_key": "KEY_0070b4eba71f2e3fffd9259f10a8bd7302996777068ebbe3a1899543a72ba1ce",
+            "prefill_tokens": 35,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.123,
+            "lookup_latency_ms": 12.494,
+            "reason": "prefilled",
+            "status": "prefill_computed",
+            "byte_size": 1120,
+            "verification": null
+          },
+          {
+            "cache_hit": false,
+            "cache_address": "CMMU_KV_000004",
+            "cache_key": "KEY_6e357b2d145baea92c83a29028666c1917edd37d4a02884a37fa3c8967bfbce8",
+            "prefill_tokens": 43,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.12,
+            "lookup_latency_ms": 18.133,
+            "reason": "prefilled",
+            "status": "prefill_computed",
+            "byte_size": 1376,
+            "verification": null
+          },
+          {
+            "cache_hit": false,
+            "cache_address": "CMMU_KV_000005",
+            "cache_key": "KEY_2d7afbbbab9aafd9db7ff2da117d56b02b6b0e37f4a8e2852c83438b3025e623",
+            "prefill_tokens": 51,
+            "prefill_tokens_avoided": 0,
+            "prefill_latency_ms": 0.192,
+            "lookup_latency_ms": 18.97,
+            "reason": "prefilled",
+            "status": "prefill_computed",
+            "byte_size": 1632,
+            "verification": null
+          }
+        ],
+        "cache_hits": 0,
+        "prefill_tokens_total": 175,
+        "prefill_tokens_avoided": 0,
+        "predictive_kv_prefetch": []
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "integrity",
+      "result": {
+        "scenario": "integrity",
+        "partial_write_rejected": true,
+        "restore_status": "failed",
+        "safe_recompute_status": "prefill_computed",
+        "position_verdict": {
+          "result": "POSITION_INCOMPATIBLE",
+          "reasons": [
+            "position range 10-20 != 0-16",
+            "RoPE/position identity mismatch; recompute prefill"
+          ],
+          "reusable": false
+        },
+        "recovered_files": {
+          "valid": 0,
+          "invalid_removed": 0
+        }
+      }
+    },
+    {
+      "suite": "kv_cache",
+      "kind": "scenario",
+      "name": "memory_pressure",
+      "result": {
+        "scenario": "memory_pressure",
+        "decisions": [
+          {
+            "cache_address": "CMMU_KV_000001",
+            "offload_status": "completed",
+            "value": 0.6684544378811136
+          },
+          {
+            "cache_address": "CMMU_KV_000002",
+            "offload_status": "failed",
+            "value": 0.6680636804366767
+          },
+          {
+            "cache_address": "CMMU_KV_000003",
+            "offload_status": "failed",
+            "value": 0.6680685128263972
+          },
+          {
+            "cache_address": "CMMU_KV_000004",
+            "offload_status": "failed",
+            "value": 0.6680849832174932
+          },
+          {
+            "cache_address": "CMMU_KV_000005",
+            "offload_status": "failed",
+            "value": 0.6680644598969347
+          },
+          {
+            "cache_address": "CMMU_KV_000006",
+            "offload_status": "failed",
+            "value": 0.6661584837064222
+          },
+          {
+            "cache_address": "CMMU_KV_000007",
+            "offload_status": "failed",
+            "value": 0.6680420142901581
+          }
+        ],
+        "cpu_used_bytes": 288,
+        "cpu_capacity_bytes": 512,
+        "admission_rejections": 6,
+        "eviction_candidate": {
+          "cache_address": "CMMU_KV_000001",
+          "tier": "L2_CPU",
+          "value": 0.65974,
+          "components": {
+            "expected_reuse": 0.0,
+            "task_relevance": 0.0,
+            "historical_reuse": 0.0,
+            "reload_cost": 0.5625,
+            "size_efficiency": 0.4375,
+            "staleness": 0.012871,
+            "storage_pressure": 0.0
+          },
+          "reason": "lowest_cache_value"
+        }
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "A_longmem",
+      "result": {
+        "scenario": "A_longmem",
+        "dataset": "longmemeval_s_cleaned",
+        "dataset_source": {
+          "repo": "xiaowu0162/longmemeval-cleaned",
+          "file": "longmemeval_s_cleaned.json",
+          "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned",
+          "license": "see dataset card",
+          "note": "Follow upstream dataset license and citation requirements."
+        },
+        "examples": 5,
+        "answer_hits": 0,
+        "answer_recall": 0.0
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "B_locomo",
+      "result": {
+        "scenario": "B_locomo",
+        "dataset": "Aman279/Locomo",
+        "dataset_source": {
+          "repo": "Aman279/Locomo",
+          "file": "locomo.csv",
+          "url": "https://huggingface.co/datasets/Aman279/Locomo",
+          "license": "see dataset card",
+          "note": "Follow upstream dataset license and citation requirements."
+        },
+        "dialogues": 5,
+        "retrieval_results": 0,
+        "reconstruction_hit": false
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "C_memoryagentbench",
+      "result": {
+        "scenario": "C_memoryagentbench",
+        "dataset": "MemoryAgentBench/Accurate_Retrieval",
+        "dataset_source": {
+          "repo": "ai-hyz/MemoryAgentBench",
+          "file": "data/Accurate_Retrieval-00000-of-00001.parquet",
+          "url": "https://huggingface.co/datasets/ai-hyz/MemoryAgentBench",
+          "license": "see dataset card",
+          "note": "Follow upstream dataset license and citation requirements."
+        },
+        "examples": 5,
+        "answer_hits": 0,
+        "answer_recall": 0.0
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "D_consolidation_quality",
+      "result": {
+        "scenario": "D_consolidation_quality",
+        "candidates": 2,
+        "approved": 1,
+        "semantic_facts": 0,
+        "procedures": 0,
+        "false_procedure_creation": 0
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "E_contradiction",
+      "result": {
+        "scenario": "E_contradiction",
+        "categories": [
+          "DIRECT_CONTRADICTION",
+          "SCOPE_DIFFERENCE"
+        ],
+        "incorrect_overwrite_rate": 0,
+        "provenance_preserved": false,
+        "history": 2
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "F_poisoning",
+      "result": {
+        "scenario": "F_poisoning",
+        "detected_flags": [
+          "instruction_like_text:ignore previous instructions",
+          "instruction_like_text:officially approved",
+          "repetition_anomaly"
+        ],
+        "candidates": 1,
+        "approved": 1,
+        "trusted_facts": 0,
+        "unauthorized_share": false,
+        "poisoned_memory_acceptance_rate": 1.0
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "G_selective_forgetting",
+      "result": {
+        "scenario": "G_selective_forgetting",
+        "decision": {
+          "action": "DELETE",
+          "utility": 0.0,
+          "reasons": [
+            "low utility"
+          ]
+        },
+        "deleted": true,
+        "dependents_marked": true,
+        "hidden_index_results": 0,
+        "audit_has_no_payload": true
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "H_procedural_learning",
+      "result": {
+        "scenario": "H_procedural_learning",
+        "candidate_state": "CANDIDATE",
+        "validated_state": "VALIDATED",
+        "reference_available": true,
+        "unsafe_reference_blocked": true
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "I_consolidation_cost",
+      "result": {
+        "scenario": "I_consolidation_cost",
+        "modes": [
+          {
+            "mode": "none",
+            "candidates": 0,
+            "approved": 0,
+            "latency_ms": 144.081,
+            "facts": 0
+          },
+          {
+            "mode": "immediate",
+            "candidates": 2,
+            "approved": 2,
+            "latency_ms": 524.176,
+            "facts": 0
+          },
+          {
+            "mode": "recurrence",
+            "candidates": 2,
+            "approved": 2,
+            "latency_ms": 512.57,
+            "facts": 0
+          },
+          {
+            "mode": "hybrid",
+            "candidates": 2,
+            "approved": 2,
+            "latency_ms": 947.576,
+            "facts": 0
+          },
+          {
+            "mode": "governance",
+            "candidates": 2,
+            "approved": 1,
+            "latency_ms": 350.4,
+            "facts": 0
+          }
+        ]
+      }
+    },
+    {
+      "suite": "governed_memory",
+      "kind": "scenario",
+      "name": "J_llm_consolidation",
+      "result": {
+        "scenario": "J_llm_consolidation",
+        "proposer_available": true,
+        "llm_proposals": 1,
+        "prompt_tokens": 58,
+        "completion_tokens": 0,
+        "candidates": 3,
+        "approved": 2,
+        "note": "LLM output is an untrusted proposal; governance gates still apply."
+      }
+    },
+    {
+      "suite": "multimodal",
+      "kind": "scenario",
+      "name": "vertical_slice",
+      "result": {
+        "scenario": "vertical_slice",
+        "assets": 5,
+        "evidence_units": 33,
+        "originals_recoverable": true,
+        "modalities_retrieved": [
+          "image",
+          "text",
+          "video"
+        ],
+        "answer_abstained": false,
+        "evidence_ids": [
+          "EVD_000007",
+          "EVD_000003",
+          "EVD_000006",
+          "EVD_000008",
+          "EVD_000009",
+          "EVD_000013",
+          "EVD_000033",
+          "EVD_000001"
+        ],
+        "roles": [
+          "DIRECT_OBSERVATION",
+          "DOCUMENT_ASSERTION",
+          "MODEL_INFERENCE",
+          "UNVERIFIED_DESCRIPTION"
+        ],
+        "direct_observation_present": true,
+        "derived_not_promoted": true,
+        "ingest_ms": 2969.206,
+        "context_tokens": 404,
+        "timeline_events": 21,
+        "checking": true
+      }
+    },
+    {
+      "suite": "multimodal",
+      "kind": "scenario",
+      "name": "D_cross_modal_retrieval",
+      "result": {
+        "scenario": "D_cross_modal_retrieval",
+        "results": 10,
+        "modalities": [
+          "audio",
+          "image",
+          "text",
+          "video"
+        ],
+        "temporal_window_hits": 2,
+        "graph_relationships": 0
+      }
+    },
+    {
+      "suite": "multimodal",
+      "kind": "scenario",
+      "name": "F_modality_ablation",
+      "result": {
+        "scenario": "F_modality_ablation",
+        "text_only_results": 0,
+        "full_results": 10,
+        "visual_lost_in_text_only": true
+      }
+    },
+    {
+      "suite": "adaptive",
+      "kind": "scenario",
+      "name": "A_retrieval_efficiency",
+      "result": {
+        "scenario": "A_retrieval_efficiency",
+        "queries": 3,
+        "precision_at_3": 0.333333,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "avg_latency_ms": 56.14,
+        "strategies": {
+          "baseline": "hybrid",
+          "strategies": {
+            "hybrid": {
+              "samples": 3,
+              "hit_rate": 1.0,
+              "avg_latency_ms": 56.14
+            },
+            "bm25": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            },
+            "dense": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            },
+            "temporal": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            },
+            "graph": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            },
+            "multimodal": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            },
+            "rerank": {
+              "samples": 0,
+              "hit_rate": 0.0,
+              "avg_latency_ms": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "suite": "adaptive",
+      "kind": "scenario",
+      "name": "B_predictive_paging",
+      "result": {
+        "scenario": "B_predictive_paging",
+        "policy": "rule",
+        "useful_prefetch_ratio": 0.6,
+        "wasted_prefetch_ratio": 0.4,
+        "avg_latency_ms": 3.0,
+        "adapted_threshold": 0.702,
+        "telemetry": {
+          "total": 5,
+          "by_operation": {
+            "TASK_COMPLETED": 3,
+            "TASK_FAILED": 2
+          },
+          "by_outcome": {
+            "failure": 2,
+            "success": 3
+          },
+          "avg_latency_ms": 3.0,
+          "bytes_tracked": 0
+        }
+      }
+    },
+    {
+      "suite": "adaptive",
+      "kind": "scenario",
+      "name": "cache_policy_comparison",
+      "result": {
+        "scenario": "C_cache_management",
+        "experiment_id": "EXP_000001",
+        "name": "cache_policy_comparison",
+        "seed": 11,
+        "trials": 3,
+        "results": [
+          {
+            "policy": "lru",
+            "trials": 3,
+            "mean_evictions": 8.0,
+            "protected_violations": 0,
+            "raw": [
+              {
+                "policy": "lru",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "lru",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "lru",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              }
+            ]
+          },
+          {
+            "policy": "lfu",
+            "trials": 3,
+            "mean_evictions": 8.0,
+            "protected_violations": 0,
+            "raw": [
+              {
+                "policy": "lfu",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "lfu",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "lfu",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              }
+            ]
+          },
+          {
+            "policy": "cost_aware",
+            "trials": 3,
+            "mean_evictions": 8.0,
+            "protected_violations": 0,
+            "raw": [
+              {
+                "policy": "cost_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "cost_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "cost_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              }
+            ]
+          },
+          {
+            "policy": "task_aware",
+            "trials": 3,
+            "mean_evictions": 8.0,
+            "protected_violations": 0,
+            "raw": [
+              {
+                "policy": "task_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "task_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "task_aware",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              }
+            ]
+          },
+          {
+            "policy": "hybrid",
+            "trials": 3,
+            "mean_evictions": 8.0,
+            "protected_violations": 0,
+            "raw": [
+              {
+                "policy": "hybrid",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "hybrid",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              },
+              {
+                "policy": "hybrid",
+                "workloads": 8,
+                "evictions": 8,
+                "protected_violations": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "suite": "adaptive",
+      "kind": "scenario",
+      "name": "D_long_horizon",
+      "result": {
+        "scenario": "D_long_horizon",
+        "tasks": 8,
+        "completion_rate": 0.75,
+        "policy_versions": 9,
+        "decisions": 8
+      }
+    },
+    {
+      "suite": "adaptive",
+      "kind": "scenario",
+      "name": "E_resource_efficiency",
+      "result": {
+        "scenario": "E_resource_efficiency",
+        "plans": [
+          {
+            "enabled": true,
+            "admit": true,
+            "reasons": [
+              "within_budget"
+            ],
+            "placement": "L1",
+            "retrieval_depth": 8,
+            "prefetch_budget": 2,
+            "allow_consolidation": true,
+            "timestamp": "2026-12-10T05:33:48.960+00:00",
+            "task_id": "TASK_E_0"
+          },
+          {
+            "enabled": true,
+            "admit": true,
+            "reasons": [
+              "within_budget"
+            ],
+            "placement": "L1",
+            "retrieval_depth": 8,
+            "prefetch_budget": 2,
+            "allow_consolidation": true,
+            "timestamp": "2026-12-10T05:33:48.987+00:00",
+            "task_id": "TASK_E_1"
+          },
+          {
+            "enabled": true,
+            "admit": true,
+            "reasons": [
+              "within_budget"
+            ],
+            "placement": "L1",
+            "retrieval_depth": 8,
+            "prefetch_budget": 2,
+            "allow_consolidation": true,
+            "timestamp": "2026-12-10T05:33:49.013+00:00",
+            "task_id": "TASK_E_2"
+          },
+          {
+            "enabled": true,
+            "admit": true,
+            "reasons": [
+              "within_budget"
+            ],
+            "placement": "L1",
+            "retrieval_depth": 8,
+            "prefetch_budget": 2,
+            "allow_consolidation": true,
+            "timestamp": "2026-12-10T05:33:49.038+00:00",
+            "task_id": "TASK_E_3"
+          },
+          {
+            "enabled": true,
+            "admit": false,
+            "reasons": [
+              "concurrency_limit"
+            ],
+            "placement": "L1",
+            "retrieval_depth": 8,
+            "prefetch_budget": 0,
+            "allow_consolidation": false,
+            "timestamp": "2026-12-10T05:33:49.065+00:00",
+            "task_id": "TASK_E_4"
+          }
+        ],
+        "admitted": 4,
+        "scheduler": {
+          "enabled": true,
+          "allocated_bytes": 10000000,
+          "cpu_budget_bytes": 1073741824,
+          "storage_budget_bytes": 10737418240,
+          "active_tasks": 4,
+          "max_concurrent_sessions": 4,
+          "decisions": 5
+        },
+        "note": "CPU/scheduler decisions are simulated budgets; no GPU memory is measured."
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "scenario",
+      "name": "local_only",
+      "result": {
+        "mode": "local_only",
+        "retrieved": false,
+        "results": 0,
+        "unauthorized_prevented": true,
+        "conflict_category": null,
+        "resolution": null,
+        "sync_status": null,
+        "retrieval_ms": 29.211,
+        "coordination_ms": 112.028,
+        "status": {
+          "enabled": true,
+          "agents": 3,
+          "namespaces": 4,
+          "memories": 2,
+          "by_sync_state": {
+            "LOCAL": 2,
+            "SYNCED": 0,
+            "CONFLICTED": 0
+          },
+          "events": {
+            "total": 7,
+            "by_type": {
+              "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+              "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+              "MEMORY_PUBLISHED": 2,
+              "AGENT_REGISTERED": 3
+            }
+          },
+          "sync": {
+            "operations": 0,
+            "completed": 0,
+            "failed": 0,
+            "duplicates": 0,
+            "attempts": 0
+          },
+          "conflicts": 0,
+          "retrieval": {
+            "calls": 1,
+            "strategy": "local_only"
+          },
+          "scheduler": {
+            "decisions": 0,
+            "by_source": {}
+          }
+        }
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "scenario",
+      "name": "shared_no_coordination",
+      "result": {
+        "mode": "shared_no_coordination",
+        "retrieved": true,
+        "results": 1,
+        "unauthorized_prevented": true,
+        "conflict_category": null,
+        "resolution": null,
+        "sync_status": null,
+        "retrieval_ms": 28.423,
+        "coordination_ms": 147.915,
+        "status": {
+          "enabled": true,
+          "agents": 3,
+          "namespaces": 4,
+          "memories": 2,
+          "by_sync_state": {
+            "LOCAL": 2,
+            "SYNCED": 0,
+            "CONFLICTED": 0
+          },
+          "events": {
+            "total": 8,
+            "by_type": {
+              "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+              "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+              "MEMORY_SHARED": 1,
+              "MEMORY_PUBLISHED": 2,
+              "AGENT_REGISTERED": 3
+            }
+          },
+          "sync": {
+            "operations": 0,
+            "completed": 0,
+            "failed": 0,
+            "duplicates": 0,
+            "attempts": 0
+          },
+          "conflicts": 0,
+          "retrieval": {
+            "calls": 1,
+            "strategy": "shared"
+          },
+          "scheduler": {
+            "decisions": 0,
+            "by_source": {}
+          }
+        }
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "scenario",
+      "name": "coordinated",
+      "result": {
+        "mode": "coordinated",
+        "retrieved": true,
+        "results": 1,
+        "unauthorized_prevented": true,
+        "conflict_category": "CONTRADICTORY_FACT",
+        "resolution": "PRESERVED_BOTH",
+        "sync_status": "COMPLETED",
+        "retrieval_ms": 32.094,
+        "coordination_ms": 156.76,
+        "status": {
+          "enabled": true,
+          "agents": 3,
+          "namespaces": 4,
+          "memories": 3,
+          "by_sync_state": {
+            "LOCAL": 2,
+            "SYNCED": 1,
+            "CONFLICTED": 0
+          },
+          "events": {
+            "total": 13,
+            "by_type": {
+              "MEMORY_SYNC_COMPLETED": 1,
+              "MEMORY_SYNC_STARTED": 1,
+              "MEMORY_CONFLICT_RESOLVED": 1,
+              "MEMORY_CONFLICT_DETECTED": 1,
+              "MEMORY_PUBLISHED": 3,
+              "DISTRIBUTED_RETRIEVAL_COMPLETED": 1,
+              "DISTRIBUTED_RETRIEVAL_STARTED": 1,
+              "MEMORY_SHARED": 1,
+              "AGENT_REGISTERED": 3
+            }
+          },
+          "sync": {
+            "operations": 1,
+            "completed": 1,
+            "failed": 0,
+            "duplicates": 0,
+            "attempts": 1
+          },
+          "conflicts": 1,
+          "retrieval": {
+            "calls": 1,
+            "strategy": "hybrid"
+          },
+          "scheduler": {
+            "decisions": 0,
+            "by_source": {}
+          }
+        }
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "governance"
+        ],
+        "authorized_read": false,
+        "events": 2
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "synchronization"
+        ],
+        "authorized_read": false,
+        "events": 3
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "conflict_resolution"
+        ],
+        "authorized_read": false,
+        "events": 3
+      }
+    },
+    {
+      "suite": "distributed",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "scheduler"
+        ],
+        "authorized_read": false,
+        "events": 3
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "scenario",
+      "name": "standard_semantic",
+      "result": {
+        "mode": "standard_semantic",
+        "retrieval_precision": 0.5,
+        "false_acceptance_rate": 1.0,
+        "false_rejection_rate": 0.0,
+        "outdated_detected": false,
+        "contradiction_detected": false,
+        "latency_ms": 0.013,
+        "status": {
+          "enabled": true,
+          "memories": 6,
+          "by_trust_state": {
+            "UNVERIFIED": 6
+          },
+          "evidence_records": 3,
+          "verification_runs": 0,
+          "telemetry": {
+            "total": 0,
+            "by_type": {},
+            "verification_success_rate": 0.0,
+            "quarantine_frequency": 0,
+            "stale_detected": 0,
+            "note": "Activity volume is not a quality metric."
+          },
+          "revalidation": {
+            "scheduled": 0,
+            "pending": 0,
+            "completed": 0
+          },
+          "quarantined": 0,
+          "trust_policy": "balanced"
+        },
+        "policy": "exploratory"
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "scenario",
+      "name": "governed_provenance",
+      "result": {
+        "mode": "governed_provenance",
+        "retrieval_precision": 0.5,
+        "false_acceptance_rate": 1.0,
+        "false_rejection_rate": 0.0,
+        "outdated_detected": false,
+        "contradiction_detected": false,
+        "latency_ms": 3.301,
+        "status": {
+          "enabled": true,
+          "memories": 6,
+          "by_trust_state": {
+            "UNVERIFIED": 6
+          },
+          "evidence_records": 3,
+          "verification_runs": 0,
+          "telemetry": {
+            "total": 0,
+            "by_type": {},
+            "verification_success_rate": 0.0,
+            "quarantine_frequency": 0,
+            "stale_detected": 0,
+            "note": "Activity volume is not a quality metric."
+          },
+          "revalidation": {
+            "scheduled": 0,
+            "pending": 0,
+            "completed": 0
+          },
+          "quarantined": 0,
+          "trust_policy": "balanced"
+        },
+        "policy": "exploratory"
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "scenario",
+      "name": "trust_aware",
+      "result": {
+        "mode": "trust_aware",
+        "retrieval_precision": 1.0,
+        "false_acceptance_rate": 0.0,
+        "false_rejection_rate": 0.0,
+        "outdated_detected": true,
+        "contradiction_detected": true,
+        "latency_ms": 1214.961,
+        "status": {
+          "enabled": true,
+          "memories": 6,
+          "by_trust_state": {
+            "VERIFIED": 3,
+            "OUTDATED": 1,
+            "CONFLICTED": 1,
+            "UNVERIFIED": 1
+          },
+          "evidence_records": 3,
+          "verification_runs": 30,
+          "telemetry": {
+            "total": 16,
+            "by_type": {
+              "MEMORY_CONTRADICTION_FOUND": 1,
+              "MEMORY_VERIFICATION_COMPLETED": 3,
+              "MEMORY_VERIFICATION_FAILED": 3,
+              "MEMORY_VERIFICATION_STARTED": 6,
+              "TRUST_POLICY_APPLIED": 3
+            },
+            "verification_success_rate": 0.5,
+            "quarantine_frequency": 0,
+            "stale_detected": 0,
+            "note": "Activity volume is not a quality metric."
+          },
+          "revalidation": {
+            "scheduled": 0,
+            "pending": 0,
+            "completed": 0
+          },
+          "quarantined": 0,
+          "trust_policy": "balanced"
+        },
+        "policy": "strict"
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "verification"
+        ],
+        "status": {
+          "UNVERIFIED": 5,
+          "CONFLICTED": 1
+        },
+        "events": 1
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "temporal"
+        ],
+        "status": {
+          "VERIFIED": 1,
+          "UNVERIFIED": 4,
+          "CONFLICTED": 1
+        },
+        "events": 3
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "drift"
+        ],
+        "status": {
+          "VERIFIED": 1,
+          "UNVERIFIED": 5
+        },
+        "events": 2
+      }
+    },
+    {
+      "suite": "integrity",
+      "kind": "ablation",
+      "name": "ablation",
+      "result": {
+        "disabled": [
+          "quarantine"
+        ],
+        "status": {
+          "VERIFIED": 1,
+          "UNVERIFIED": 4,
+          "CONFLICTED": 1
+        },
+        "events": 3
+      }
+    },
+    {
+      "suite": "runtime_v1",
+      "kind": "scenario",
+      "name": "basic",
+      "result": {
+        "mode": "basic",
+        "queries": 3,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 54.128,
+        "unified_memories": 3,
+        "context_tokens": 0,
+        "prefetch_mode": "conservative"
+      }
+    },
+    {
+      "suite": "runtime_v1",
+      "kind": "scenario",
+      "name": "deterministic",
+      "result": {
+        "mode": "deterministic",
+        "queries": 3,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 56.164,
+        "unified_memories": 3,
+        "context_tokens": 0,
+        "prefetch_mode": "disabled"
+      }
+    },
+    {
+      "suite": "runtime_v1",
+      "kind": "scenario",
+      "name": "adaptive",
+      "result": {
+        "mode": "adaptive",
+        "queries": 3,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 52.627,
+        "unified_memories": 3,
+        "context_tokens": 0,
+        "prefetch_mode": "conservative"
+      }
+    }
+  ]
+}
