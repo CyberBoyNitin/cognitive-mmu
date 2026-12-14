@@ -209,8 +209,10 @@ See `.env.example` for every supported environment variable.
 ## Documentation
 
 - This README: installation, SDK quick start, CLI, architecture, capabilities, limits.
-- `BENCHMARKS.md`: reproducible benchmark commands and measured results.
-  `data/all_benchmark_results.json` merges all eight suites into one file.
+- `ALL_BENCHMARKS.md`: **single consolidated file** with every benchmark suite,
+  scenario and measured value.
+- `BENCHMARKS.md`: reproducible benchmark commands.
+  `data/all_benchmark_results.json` merges all eight suites into one JSON file.
 - `CHANGELOG.md`: release history.
 - `benchmarks/design/`: scientific benchmark design, baselines, metrics and protocol.
 - `data/*_benchmark_report.md`: generated reports from actual runs.
