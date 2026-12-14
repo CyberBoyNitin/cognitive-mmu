@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="40" y="24" fill="#e6edf3" font-size="16">Explicit page faults by mode</text>
+<rect x="40.0" y="40.0" width="98.0" height="220.0" fill="#2ea043"/>
+<text x="40.0" y="276" fill="#8b949e" font-size="10">demand</text>
+<text x="40.0" y="36.0" fill="#e6edf3" font-size="11">4.000</text>
+<rect x="180.0" y="40.0" width="98.0" height="220.0" fill="#2ea043"/>
+<text x="180.0" y="276" fill="#8b949e" font-size="10">fixed</text>
+<text x="180.0" y="36.0" fill="#e6edf3" font-size="11">4.000</text>
+<rect x="320.0" y="40.0" width="98.0" height="220.0" fill="#2ea043"/>
+<text x="320.0" y="276" fill="#8b949e" font-size="10">predictive</text>
+<text x="320.0" y="36.0" fill="#e6edf3" font-size="11">4.000</text>
+<rect x="460.0" y="40.0" width="98.0" height="220.0" fill="#2ea043"/>
+<text x="460.0" y="276" fill="#8b949e" font-size="10">adaptive</text>
+<text x="460.0" y="36.0" fill="#e6edf3" font-size="11">4.000</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "experiment": "E",
+  "policies": ["lru", "lfu", "fifo", "cmu_hybrid", "cmu_adaptive"],
+  "capacity": 8,
+  "requests": 200,
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "warmup_seed": 0,
+  "note": "Policy simulation with reproducible workload; not real engine cache."
+}

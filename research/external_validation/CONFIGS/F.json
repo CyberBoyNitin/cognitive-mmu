@@ -1,0 +1,10 @@
+{
+  "experiment": "F",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "warmup_seed": 0,
+  "model": "sshleifer/tiny-gpt2",
+  "provider": "local-transformers",
+  "temperature": 0,
+  "max_new_tokens": 16,
+  "note": "Scripted user interactions with a real local LLM; answer quality not claimed."
+}

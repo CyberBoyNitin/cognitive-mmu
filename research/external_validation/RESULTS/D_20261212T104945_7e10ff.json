@@ -1,0 +1,456 @@
+{
+  "experiment": "D",
+  "run_id": "20261212T104945_7e10ff",
+  "observations": [
+    {
+      "experiment": "D",
+      "system": "demand",
+      "seed": 1,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 0,
+        "prefetch_precision": 0.0,
+        "unusable_prefetch_rate": 1.0,
+        "latency_ms": 365.38720002863556
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "fixed",
+      "seed": 1,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 3,
+        "prefetch_precision": 1.0,
+        "unusable_prefetch_rate": 0.0,
+        "latency_ms": 660.1946000009775
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "predictive",
+      "seed": 1,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 4448.315599991474
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "adaptive",
+      "seed": 1,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1882.58620002307
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "demand",
+      "seed": 2,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 0,
+        "prefetch_precision": 0.0,
+        "unusable_prefetch_rate": 1.0,
+        "latency_ms": 420.9392999764532
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "fixed",
+      "seed": 2,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 3,
+        "prefetch_precision": 1.0,
+        "unusable_prefetch_rate": 0.0,
+        "latency_ms": 764.1293000197038
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "predictive",
+      "seed": 2,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 3069.8503000312485
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "adaptive",
+      "seed": 2,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1651.74899995327
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "demand",
+      "seed": 3,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 0,
+        "prefetch_precision": 0.0,
+        "unusable_prefetch_rate": 1.0,
+        "latency_ms": 391.7049000156112
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "fixed",
+      "seed": 3,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 3,
+        "prefetch_precision": 1.0,
+        "unusable_prefetch_rate": 0.0,
+        "latency_ms": 701.6250999877229
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "predictive",
+      "seed": 3,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 5300.074600032531
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "adaptive",
+      "seed": 3,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 2044.8583000106737
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "demand",
+      "seed": 4,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 0,
+        "prefetch_precision": 0.0,
+        "unusable_prefetch_rate": 1.0,
+        "latency_ms": 1651.1615000199527
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "fixed",
+      "seed": 4,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 3,
+        "prefetch_precision": 1.0,
+        "unusable_prefetch_rate": 0.0,
+        "latency_ms": 671.7855000169948
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "predictive",
+      "seed": 4,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1922.8207999840379
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "adaptive",
+      "seed": 4,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1772.285200015176
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "demand",
+      "seed": 5,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 0,
+        "prefetch_precision": 0.0,
+        "unusable_prefetch_rate": 1.0,
+        "latency_ms": 418.093400017824
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "fixed",
+      "seed": 5,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 3,
+        "prefetch_precision": 1.0,
+        "unusable_prefetch_rate": 0.0,
+        "latency_ms": 706.5133000141941
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "predictive",
+      "seed": 5,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1691.2437999853864
+      }
+    },
+    {
+      "experiment": "D",
+      "system": "adaptive",
+      "seed": 5,
+      "metrics": {
+        "page_faults": 4,
+        "cache_hits": 0,
+        "prefetched": 5,
+        "prefetch_precision": 0.8,
+        "unusable_prefetch_rate": 0.19999999999999996,
+        "latency_ms": 1695.673700014595
+      }
+    }
+  ],
+  "summary": {
+    "demand": {
+      "page_faults": {
+        "n": 5,
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "cache_hits": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "prefetch_precision": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "unusable_prefetch_rate": {
+        "n": 5,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 649.45726,
+        "median": 418.0934,
+        "std": 560.42242,
+        "ci95": 491.23191,
+        "min": 365.3872,
+        "max": 1651.1615
+      }
+    },
+    "fixed": {
+      "page_faults": {
+        "n": 5,
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "cache_hits": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "prefetch_precision": {
+        "n": 5,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unusable_prefetch_rate": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 700.84956,
+        "median": 701.6251,
+        "std": 40.418283,
+        "ci95": 35.428187,
+        "min": 660.1946,
+        "max": 764.1293
+      }
+    },
+    "predictive": {
+      "page_faults": {
+        "n": 5,
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "cache_hits": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "prefetch_precision": {
+        "n": 5,
+        "mean": 0.8,
+        "median": 0.8,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "unusable_prefetch_rate": {
+        "n": 5,
+        "mean": 0.2,
+        "median": 0.2,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 3286.46102,
+        "median": 3069.8503,
+        "std": 1569.689344,
+        "ci95": 1375.893374,
+        "min": 1691.2438,
+        "max": 5300.0746
+      }
+    },
+    "adaptive": {
+      "page_faults": {
+        "n": 5,
+        "mean": 4.0,
+        "median": 4.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "cache_hits": {
+        "n": 5,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "prefetch_precision": {
+        "n": 5,
+        "mean": 0.8,
+        "median": 0.8,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.8,
+        "max": 0.8
+      },
+      "unusable_prefetch_rate": {
+        "n": 5,
+        "mean": 0.2,
+        "median": 0.2,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 1809.43048,
+        "median": 1772.2852,
+        "std": 158.083715,
+        "ci95": 138.566486,
+        "min": 1651.749,
+        "max": 2044.8583
+      }
+    }
+  }
+}

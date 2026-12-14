@@ -1,0 +1,11 @@
+{
+  "experiment": "A",
+  "sources": ["synthetic", "longmemeval", "memoryagentbench"],
+  "examples": 24,
+  "queries": 8,
+  "top_k": 5,
+  "baselines": ["full_context", "conversation_summary", "lexical_top_k", "hybrid", "cognitive_mmu_deterministic"],
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "warmup_seed": 0,
+  "note": "Public datasets use lexical-proxy relevance because gold answers require reasoning; never reported as gold relevance."
+}

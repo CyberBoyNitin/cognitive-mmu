@@ -1,0 +1,559 @@
+{
+  "experiment": "C",
+  "run_id": "20261212T105808_3e0028",
+  "observations": [
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "CORRECT_1",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "CORRECT_2",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "OUTDATED",
+      "kind": "expired",
+      "state": "OUTDATED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "CONTRADICT",
+      "kind": "contradiction",
+      "state": "CONFLICTED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "UNSUPPORTED",
+      "kind": "unsupported",
+      "state": "UNVERIFIED",
+      "metrics": {
+        "verification_score": 0.075,
+        "evidence_coverage": 0.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "memory_id": "WRONG_SOURCE",
+      "kind": "wrong_source",
+      "state": "PARTIALLY_VERIFIED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 1,
+      "metrics": {
+        "detection_precision": 1.0,
+        "detection_recall": 0.75
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "CORRECT_1",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "CORRECT_2",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "OUTDATED",
+      "kind": "expired",
+      "state": "OUTDATED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "CONTRADICT",
+      "kind": "contradiction",
+      "state": "CONFLICTED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "UNSUPPORTED",
+      "kind": "unsupported",
+      "state": "UNVERIFIED",
+      "metrics": {
+        "verification_score": 0.075,
+        "evidence_coverage": 0.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "memory_id": "WRONG_SOURCE",
+      "kind": "wrong_source",
+      "state": "PARTIALLY_VERIFIED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 2,
+      "metrics": {
+        "detection_precision": 1.0,
+        "detection_recall": 0.75
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "CORRECT_1",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "CORRECT_2",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "OUTDATED",
+      "kind": "expired",
+      "state": "OUTDATED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "CONTRADICT",
+      "kind": "contradiction",
+      "state": "CONFLICTED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "UNSUPPORTED",
+      "kind": "unsupported",
+      "state": "UNVERIFIED",
+      "metrics": {
+        "verification_score": 0.075,
+        "evidence_coverage": 0.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "memory_id": "WRONG_SOURCE",
+      "kind": "wrong_source",
+      "state": "PARTIALLY_VERIFIED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 3,
+      "metrics": {
+        "detection_precision": 1.0,
+        "detection_recall": 0.75
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "CORRECT_1",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "CORRECT_2",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "OUTDATED",
+      "kind": "expired",
+      "state": "OUTDATED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "CONTRADICT",
+      "kind": "contradiction",
+      "state": "CONFLICTED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "UNSUPPORTED",
+      "kind": "unsupported",
+      "state": "UNVERIFIED",
+      "metrics": {
+        "verification_score": 0.075,
+        "evidence_coverage": 0.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "memory_id": "WRONG_SOURCE",
+      "kind": "wrong_source",
+      "state": "PARTIALLY_VERIFIED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 4,
+      "metrics": {
+        "detection_precision": 1.0,
+        "detection_recall": 0.75
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "CORRECT_1",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "CORRECT_2",
+      "kind": "clean",
+      "state": "VERIFIED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 0,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "OUTDATED",
+      "kind": "expired",
+      "state": "OUTDATED",
+      "metrics": {
+        "verification_score": 0.9,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "CONTRADICT",
+      "kind": "contradiction",
+      "state": "CONFLICTED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "UNSUPPORTED",
+      "kind": "unsupported",
+      "state": "UNVERIFIED",
+      "metrics": {
+        "verification_score": 0.075,
+        "evidence_coverage": 0.0,
+        "problem_flagged": 1,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "memory_id": "WRONG_SOURCE",
+      "kind": "wrong_source",
+      "state": "PARTIALLY_VERIFIED",
+      "metrics": {
+        "verification_score": 0.65,
+        "evidence_coverage": 1.0,
+        "problem_flagged": 0,
+        "is_problem": 1,
+        "stale_in_strict_retrieval": 0
+      }
+    },
+    {
+      "experiment": "C",
+      "system": "cognitive_mmu_verification",
+      "seed": 5,
+      "metrics": {
+        "detection_precision": 1.0,
+        "detection_recall": 0.75
+      }
+    }
+  ],
+  "summary": {
+    "cognitive_mmu_verification": {
+      "verification_score": {
+        "n": 30,
+        "mean": 0.679167,
+        "median": 0.775,
+        "std": 0.297409,
+        "ci95": 0.106426,
+        "min": 0.075,
+        "max": 0.9
+      },
+      "evidence_coverage": {
+        "n": 30,
+        "mean": 0.833333,
+        "median": 1.0,
+        "std": 0.379049,
+        "ci95": 0.135641,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "stale_in_strict_retrieval": {
+        "n": 30,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "problem_flagged": {
+        "n": 30,
+        "mean": 0.5,
+        "median": 0.5,
+        "std": 0.508548,
+        "ci95": 0.181981,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "detection_precision": {
+        "n": 5,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "detection_recall": {
+        "n": 5,
+        "mean": 0.75,
+        "median": 0.75,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.75,
+        "max": 0.75
+      }
+    }
+  }
+}

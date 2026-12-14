@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="40" y="24" fill="#e6edf3" font-size="16">Cache hit rate by policy</text>
+<rect x="40.0" y="52.9" width="78.4" height="207.1" fill="#2ea043"/>
+<text x="40.0" y="276" fill="#8b949e" font-size="10">lru</text>
+<text x="40.0" y="48.9" fill="#e6edf3" font-size="11">0.274</text>
+<rect x="152.0" y="40.0" width="78.4" height="220.0" fill="#2ea043"/>
+<text x="152.0" y="276" fill="#8b949e" font-size="10">lfu</text>
+<text x="152.0" y="36.0" fill="#e6edf3" font-size="11">0.291</text>
+<rect x="264.0" y="56.6" width="78.4" height="203.4" fill="#2ea043"/>
+<text x="264.0" y="276" fill="#8b949e" font-size="10">fifo</text>
+<text x="264.0" y="52.6" fill="#e6edf3" font-size="11">0.269</text>
+<rect x="376.0" y="63.4" width="78.4" height="196.6" fill="#2ea043"/>
+<text x="376.0" y="276" fill="#8b949e" font-size="10">cmu_hybrid</text>
+<text x="376.0" y="59.4" fill="#e6edf3" font-size="11">0.260</text>
+<rect x="488.0" y="75.5" width="78.4" height="184.5" fill="#2ea043"/>
+<text x="488.0" y="276" fill="#8b949e" font-size="10">cmu_adaptive</text>
+<text x="488.0" y="71.5" fill="#e6edf3" font-size="11">0.244</text>
+</svg>

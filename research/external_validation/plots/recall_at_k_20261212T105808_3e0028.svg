@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<text x="40" y="24" fill="#e6edf3" font-size="16">Recall@K by system (run 20261212T105808_3e0028)</text>
+<rect x="40.0" y="102.9" width="78.4" height="157.1" fill="#2ea043"/>
+<text x="40.0" y="276" fill="#8b949e" font-size="10">full_context</text>
+<text x="40.0" y="98.9" fill="#e6edf3" font-size="11">0.714</text>
+<rect x="152.0" y="260.0" width="78.4" height="0.0" fill="#2ea043"/>
+<text x="152.0" y="276" fill="#8b949e" font-size="10">conversation_s</text>
+<text x="152.0" y="256.0" fill="#e6edf3" font-size="11">0.000</text>
+<rect x="264.0" y="71.4" width="78.4" height="188.6" fill="#2ea043"/>
+<text x="264.0" y="276" fill="#8b949e" font-size="10">lexical_top_k</text>
+<text x="264.0" y="67.4" fill="#e6edf3" font-size="11">0.857</text>
+<rect x="376.0" y="71.4" width="78.4" height="188.6" fill="#2ea043"/>
+<text x="376.0" y="276" fill="#8b949e" font-size="10">hybrid</text>
+<text x="376.0" y="67.4" fill="#e6edf3" font-size="11">0.857</text>
+<rect x="488.0" y="40.0" width="78.4" height="220.0" fill="#2ea043"/>
+<text x="488.0" y="276" fill="#8b949e" font-size="10">cognitive_mmu_</text>
+<text x="488.0" y="36.0" fill="#e6edf3" font-size="11">1.000</text>
+</svg>

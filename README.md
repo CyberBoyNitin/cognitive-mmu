@@ -4,6 +4,19 @@
 
 **Organization:** Kishwo Labs · **Release:** v1.0.0 (stable major release) · **Tag:** `v1.0.0`
 
+## Cognitive MMU: External Validation Report
+
+An independent validation milestone has been executed against v1.0.0:
+`research/external_validation/REPORTS/COGNITIVE_MMU_EXTERNAL_VALIDATION.md`.
+It tested semantic retrieval, context efficiency, memory verification,
+predictive paging, cache policies and a real local LLM assistant with five
+measured trials per condition. Findings are mixed: semantic retrieval and
+governance showed measurable benefits; predictive paging and adaptive caching
+added overhead without consistent gains. Hosted LLM, Mem0/Letta, GPU KV and
+real multimodal understanding were **not tested**. Reproduce with
+`python research/external_validation/scripts/run_all.py` and
+`python research/external_validation/scripts/generate_report.py`.
+
 Cognitive MMU is an experimental-but-stable memory-management runtime for AI
 applications. It sits between an application and its memory systems and manages
 how information is created, stored, retrieved, verified, updated, shared,
@@ -173,7 +186,7 @@ governed retrieval had precision 0.5 and false-acceptance 1.0; trust-aware
 retrieval had precision 1.0, false-acceptance 0.0, and detected both outdated
 and contradictory memories. See `BENCHMARKS.md`.
 
-**Tests:** 165 passing (`python -m pytest -q`, 673.5 s). CI workflow in
+**Tests:** 168 passing (`python -m pytest -q`, 673.5 s). CI workflow in
 `.github/workflows/ci.yml`.
 
 ---

@@ -1,0 +1,3311 @@
+{
+  "experiment": "A",
+  "run_id": "20261212T104945_7e10ff",
+  "observations": [
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 1,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 0.12674997560679913
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 1,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.12674997560679913
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.06474999827332795
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.06474999827332795
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.09275000775232911
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.09275000775232911
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.10524998651817441
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.10524998651817441
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 25.618149986257777
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 25.618149986257777
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 2,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.13164998381398618
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 2,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 0.13164998381398618
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.08480000542476773
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.08480000542476773
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1266499748453498
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1266499748453498
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.17395001486875117
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.17395001486875117
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 26.252300012856722
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 26.252300012856722
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 3,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 0.14504999853670597
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 3,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.14504999853670597
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.10395000572316349
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.10395000572316349
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1477499899920076
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1477499899920076
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.17290000687353313
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.17290000687353313
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 22.97529997304082
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 22.97529997304082
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 4,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1407999952789396
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 4,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 0.1407999952789396
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.09744998533278704
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.09744998533278704
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.06704998668283224
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.06704998668283224
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.06329998723231256
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.06329998723231256
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 27.281800023047253
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 27.281800023047253
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 5,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.14024999109096825
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "full_context",
+      "seed": 5,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 0.14024999109096825
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.08095000521279871
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 14,
+        "latency_ms": 0.08095000521279871
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.12929999502375722
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.12929999502375722
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.15060001169331372
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 15,
+        "latency_ms": 0.15060001169331372
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "What does the project use for jwt?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 26.539199985563755
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "synthetic",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "What does the project use for kafka?",
+      "proxy_relevance": false,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 15,
+        "latency_ms": 26.539199985563755
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 1,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.26399999236067134
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 1,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.26399999236067134
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 1,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.26399999236067134
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.16450001082072654
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.16450001082072654
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.16450001082072654
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.4847000042597453
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.4847000042597453
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.4847000042597453
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.5845666746608913
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.5845666746608913
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.5845666746608913
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 193,
+        "latency_ms": 70.09940000716597
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 150,
+        "latency_ms": 70.09940000716597
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 70.09940000716597
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 2,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.24156666283185282
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 2,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.24156666283185282
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 2,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.24156666283185282
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.1695666772623857
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.1695666772623857
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.1695666772623857
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.4507333311873178
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.4507333311873178
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.4507333311873178
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.6055666599422693
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.6055666599422693
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.6055666599422693
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 150,
+        "latency_ms": 70.8459333400242
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 70.8459333400242
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 193,
+        "latency_ms": 70.8459333400242
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 3,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.5002666730433702
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 3,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.5002666730433702
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 3,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.5002666730433702
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.4743333362663786
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.4743333362663786
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.4743333362663786
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 1.0919999913312495
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 1.0919999913312495
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 1.0919999913312495
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 1.2827000076261659
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 1.2827000076261659
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 1.2827000076261659
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 72.95150001300499
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 193,
+        "latency_ms": 72.95150001300499
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 150,
+        "latency_ms": 72.95150001300499
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 4,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.2252333409463366
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 4,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.2252333409463366
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 4,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.2252333409463366
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.17383333761245012
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.17383333761245012
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.17383333761245012
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.45636666861052316
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.45636666861052316
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.45636666861052316
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.4985000123269856
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.4985000123269856
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.4985000123269856
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 150,
+        "latency_ms": 70.37703332025558
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 193,
+        "latency_ms": 70.37703332025558
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 70.37703332025558
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 5,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.47819999357064563
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 5,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.47819999357064563
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "full_context",
+      "seed": 5,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 0.47819999357064563
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.18116666857774058
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.18116666857774058
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 111,
+        "latency_ms": 0.18116666857774058
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.47069999466960627
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.47069999466960627
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.47069999466960627
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 179,
+        "latency_ms": 0.38136666019757587
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 188,
+        "latency_ms": 0.38136666019757587
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 168,
+        "latency_ms": 0.38136666019757587
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "What was my previous stance on spirituality?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 150,
+        "latency_ms": 65.22293334516387
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "How many bikes do I own?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 193,
+        "latency_ms": 65.22293334516387
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "longmemeval",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "How much did I spend on a designer handbag?",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 115,
+        "latency_ms": 65.22293334516387
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 1,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.5476500082295388
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 1,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.5476500082295388
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.43834999087266624
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 1,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.43834999087266624
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 27.018749999115244
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 1,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 27.018749999115244
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 26.533600001130253
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 1,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 26.533600001130253
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 255,
+        "latency_ms": 103.5678000189364
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 1,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 238,
+        "latency_ms": 103.5678000189364
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 2,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.4744500038214028
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 2,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.4744500038214028
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.3942500043194741
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 2,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.3942500043194741
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 24.17989997775294
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 2,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 24.17989997775294
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 28.698650014121085
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 2,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 28.698650014121085
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 238,
+        "latency_ms": 149.01774999452755
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 2,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 255,
+        "latency_ms": 149.01774999452755
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 3,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.43215000187046826
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 3,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.43215000187046826
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.4344999906606972
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 3,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.4344999906606972
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 23.247950011864305
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 3,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 23.247950011864305
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 30.940150027163327
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 3,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 30.940150027163327
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 255,
+        "latency_ms": 113.84130001533777
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 3,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 238,
+        "latency_ms": 113.84130001533777
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 4,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.49214999307878315
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 4,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.49214999307878315
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.381799996830523
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 4,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.381799996830523
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 21.746649988926947
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 4,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 21.746649988926947
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 27.847149991430342
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 4,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 27.847149991430342
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 238,
+        "latency_ms": 113.45974999130704
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 4,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 255,
+        "latency_ms": 113.45974999130704
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 5,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.4269499913789332
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "full_context",
+      "seed": 5,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "exact_match": 0.0,
+        "context_tokens": 170,
+        "latency_ms": 0.4269499913789332
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.4650999908335507
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "conversation_summary",
+      "seed": 5,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 166,
+        "latency_ms": 0.4650999908335507
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 22.75279999594204
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "lexical_top_k",
+      "seed": 5,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 22.75279999594204
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 238,
+        "latency_ms": 28.17805000813678
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "hybrid",
+      "seed": 5,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "exact_match": 1.0,
+        "context_tokens": 255,
+        "latency_ms": 28.17805000813678
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "[\"These are the events that have already occurred:\\n\\n1. M. Alton was appointed Bishop of D——.\\n\\n\\nBelow is a list of p",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 238,
+        "latency_ms": 126.44455002737232
+      }
+    },
+    {
+      "experiment": "A",
+      "source": "memoryagentbench",
+      "system": "cognitive_mmu_deterministic",
+      "seed": 5,
+      "query": "[\"Current Date: 2023/05/26 (Fri) 02:34,\\n\\n Now Answer the Question: I've been thinking about making a cocktail for an u",
+      "proxy_relevance": true,
+      "metrics": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0,
+        "exact_match": 0.0,
+        "context_tokens": 255,
+        "latency_ms": 126.44455002737232
+      }
+    }
+  ],
+  "summary": {
+    "full_context": {
+      "precision_at_k": {
+        "n": 35,
+        "mean": 0.228571,
+        "median": 0.2,
+        "std": 0.193378,
+        "ci95": 0.064066,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "recall_at_k": {
+        "n": 35,
+        "mean": 0.714286,
+        "median": 1.0,
+        "std": 0.458349,
+        "ci95": 0.151851,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "mrr": {
+        "n": 35,
+        "mean": 0.333333,
+        "median": 0.25,
+        "std": 0.322749,
+        "ci95": 0.106927,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "ndcg": {
+        "n": 35,
+        "mean": 0.427469,
+        "median": 0.430677,
+        "std": 0.329868,
+        "ci95": 0.109286,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "exact_match": {
+        "n": 35,
+        "mean": 0.142857,
+        "median": 0.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "context_tokens": {
+        "n": 35,
+        "mean": 102.142857,
+        "median": 115.0,
+        "std": 60.503837,
+        "ci95": 20.044949,
+        "min": 15.0,
+        "max": 170.0
+      },
+      "latency_ms": {
+        "n": 35,
+        "mean": 0.321243,
+        "median": 0.264,
+        "std": 0.155458,
+        "ci95": 0.051503,
+        "min": 0.12675,
+        "max": 0.54765
+      }
+    },
+    "conversation_summary": {
+      "precision_at_k": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "recall_at_k": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mrr": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ndcg": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "exact_match": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "context_tokens": {
+        "n": 35,
+        "mean": 99.0,
+        "median": 111.0,
+        "std": 59.235323,
+        "ci95": 19.62469,
+        "min": 14.0,
+        "max": 166.0
+      },
+      "latency_ms": {
+        "n": 35,
+        "mean": 0.2452,
+        "median": 0.173833,
+        "std": 0.153453,
+        "ci95": 0.050839,
+        "min": 0.06475,
+        "max": 0.474333
+      }
+    },
+    "lexical_top_k": {
+      "precision_at_k": {
+        "n": 35,
+        "mean": 0.257143,
+        "median": 0.2,
+        "std": 0.170269,
+        "ci95": 0.05641,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "recall_at_k": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "mrr": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "ndcg": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "exact_match": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "context_tokens": {
+        "n": 35,
+        "mean": 151.142857,
+        "median": 179.0,
+        "std": 92.210483,
+        "ci95": 30.549376,
+        "min": 15.0,
+        "max": 255.0
+      },
+      "latency_ms": {
+        "n": 35,
+        "mean": 7.08236,
+        "median": 0.4707,
+        "std": 10.767914,
+        "ci95": 3.567415,
+        "min": 0.06705,
+        "max": 27.01875
+      }
+    },
+    "hybrid": {
+      "precision_at_k": {
+        "n": 35,
+        "mean": 0.257143,
+        "median": 0.2,
+        "std": 0.170269,
+        "ci95": 0.05641,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "recall_at_k": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "mrr": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "ndcg": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "exact_match": {
+        "n": 35,
+        "mean": 0.857143,
+        "median": 1.0,
+        "std": 0.355036,
+        "ci95": 0.117624,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "context_tokens": {
+        "n": 35,
+        "mean": 151.142857,
+        "median": 179.0,
+        "std": 92.210483,
+        "ci95": 30.549376,
+        "min": 15.0,
+        "max": 255.0
+      },
+      "latency_ms": {
+        "n": 35,
+        "mean": 8.451009,
+        "median": 0.584567,
+        "std": 12.853887,
+        "ci95": 4.258499,
+        "min": 0.0633,
+        "max": 30.94015
+      }
+    },
+    "cognitive_mmu_deterministic": {
+      "precision_at_k": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "recall_at_k": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "mrr": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ndcg": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "exact_match": {
+        "n": 35,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "context_tokens": {
+        "n": 35,
+        "mean": 140.142857,
+        "median": 150.0,
+        "std": 92.04607,
+        "ci95": 30.494906,
+        "min": 15.0,
+        "max": 255.0
+      },
+      "latency_ms": {
+        "n": 35,
+        "mean": 71.956749,
+        "median": 70.377033,
+        "std": 37.69663,
+        "ci95": 12.488911,
+        "min": 22.9753,
+        "max": 149.01775
+      }
+    }
+  },
+  "effect_sizes": {
+    "cmmu_vs_lexical_latency_cohens_d": 2.340203
+  }
+}

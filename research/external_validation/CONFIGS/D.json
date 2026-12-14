@@ -1,0 +1,6 @@
+{
+  "experiment": "D",
+  "modes": ["demand", "fixed", "predictive", "adaptive"],
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "warmup_seed": 0
+}

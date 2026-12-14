@@ -1,5 +1,10 @@
 # Changelog
 
+## External validation milestone (2026-12-12)
+- Added `research/external_validation/` with six executable experiments, deterministic datasets/adapters, baselines, run manifests, raw JSONL, aggregates, SVG charts and a generated 20-section report.
+- Recorded mixed results: retrieval/governance benefits; predictive paging and adaptive cache overhead; no hosted LLM/GPU/competitor claims.
+- No major feature version added.
+
 ## 1.0.0 (2026-12-11) — Unified Cognitive Memory Runtime
 - Added stable `cognitive_mmu` SDK: `CognitiveRuntime`, `CognitiveRuntimeSync`, `RuntimeConfig`, typed errors.
 - Added `UnifiedMemoryRecord` + `unified_memories` schema (v1) and idempotent v0.9 migration.

@@ -1,0 +1,6 @@
+{
+  "experiment": "C",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "warmup_seed": 0,
+  "cases": ["correct", "outdated", "contradictory", "unsupported", "wrong_source"]
+}
