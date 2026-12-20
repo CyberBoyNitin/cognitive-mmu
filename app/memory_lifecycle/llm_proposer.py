@@ -53,8 +53,12 @@ class LLMConsolidationProposer:
             self._available = False
             return False
         try:
-            self._tokenizer = AutoTokenizer.from_pretrained(self.model_id)
-            self._model = AutoModelForSeq2SeqLM.from_pretrained(self.model_id)
+            self._tokenizer = AutoTokenizer.from_pretrained(
+                self.model_id, local_files_only=True
+            )
+            self._model = AutoModelForSeq2SeqLM.from_pretrained(
+                self.model_id, local_files_only=True
+            )
             self._model.eval()
             self._available = True
         except Exception as exc:

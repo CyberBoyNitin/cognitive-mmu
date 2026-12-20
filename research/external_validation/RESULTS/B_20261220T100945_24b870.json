@@ -1,0 +1,1682 @@
+{
+  "experiment": "B",
+  "run_id": "20261220T100945_24b870",
+  "observations": [
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.234099975321442
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.649800014216453
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.46189998043701
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 111.72460002126172
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 170.0513000250794
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 77.78130000224337
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.900099951773882
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.589899976272136
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 21.26260002842173
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 37.22919995198026
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 90.66780004650354
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 169.95909996330738
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 35.54349998012185
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 48.7235999898985
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 36.31089994451031
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 30.689000035636127
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.49920002091676
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 19.30529996752739
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 843.7784999841824
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 21.7244999948889
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.661000030580908
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 1365.1691999984905
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 399.17730004526675
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 21.815499989315867
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 19.017300044652075
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.355499985162169
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.606500012334436
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 978.9946000091732
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.09739995142445
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.86500003375113
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 32.220000051893294
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.603200019337237
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.275900008622557
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.502999944146723
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.947400020901114
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 441.01100001716986
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.72999999532476
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.475900028832257
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.921400028280914
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_2048",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 2048,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 1220.6617000047117
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.00439997855574
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.812799974810332
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.95829996606335
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 19.169399980455637
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.451299994718283
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 2059.8016000003554
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 119.45679999189451
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 3836.8674000375904
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.856699970550835
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.0664999964647
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 219.10580003168434
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 132.63330003246665
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.662900008261204
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.522399954032153
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 19.661700003780425
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.237599997315556
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 546.5002999990247
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.012400028761476
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 19.825799972750247
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.877699986565858
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.801000012084842
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 29.09450000151992
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.149000031873584
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 23.703699989710003
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.426999973598868
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 61.95910001406446
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 326.23160001821816
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.82540003862232
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.28410001285374
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.095600022003055
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.785399999003857
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.176700009964406
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 139.49590001720935
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 103.59309997875243
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.34550000866875
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.131799969822168
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.530700017232448
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.882600008510053
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.32320000883192
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_4096",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 4096,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 125.08269998943433
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.941499991342425
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.502600036095828
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.20890000090003
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 1085.846500005573
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 278.6150999600068
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 3111.216399993282
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 74.85589996213093
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 1,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 57.610000018030405
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.58229999197647
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.787200001999736
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.818900010548532
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.868999995291233
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.589500031434
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.837800048757344
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.802099988330156
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 2,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.714400029741228
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.071900037582964
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 14.758799981791526
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.0351999909617
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.425999998115003
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.577099973801523
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.661799978464842
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 15.773599967360497
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 3,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 653.9525000262074
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.150300020352006
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 23.87769997585565
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.985199990216643
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 20.25520004099235
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 20.992300007492304
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 1013.7775999610312
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 209.85529996687546
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 4,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 13.975400011986494
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.670599987264723
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 21.49940002709627
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.274499976541847
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 21.27859997563064
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 22.235199983697385
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 18.593700020574033
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 40,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 4.075,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 16.322200011927634
+      }
+    },
+    {
+      "experiment": "B",
+      "system": "budget_8192",
+      "seed": 5,
+      "metrics": {
+        "context_tokens": 43,
+        "budget": 8192,
+        "full_corpus_tokens": 163,
+        "compression_ratio": 3.7906976744186047,
+        "retrieval_accuracy": 1.0,
+        "latency_ms": 17.902799998410046
+      }
+    }
+  ],
+  "summary": {
+    "budget_2048": {
+      "context_tokens": {
+        "n": 40,
+        "mean": 40.75,
+        "median": 40.0,
+        "std": 1.315587,
+        "ci95": 0.407705,
+        "min": 40.0,
+        "max": 43.0
+      },
+      "compression_ratio": {
+        "n": 40,
+        "mean": 4.003924,
+        "median": 4.075,
+        "std": 0.124675,
+        "ci95": 0.038637,
+        "min": 3.790698,
+        "max": 4.075
+      },
+      "retrieval_accuracy": {
+        "n": 40,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "latency_ms": {
+        "n": 40,
+        "mean": 162.129875,
+        "median": 21.77,
+        "std": 336.891856,
+        "ci95": 104.403868,
+        "min": 14.0974,
+        "max": 1365.1692
+      }
+    },
+    "budget_4096": {
+      "context_tokens": {
+        "n": 40,
+        "mean": 40.75,
+        "median": 40.0,
+        "std": 1.315587,
+        "ci95": 0.407705,
+        "min": 40.0,
+        "max": 43.0
+      },
+      "compression_ratio": {
+        "n": 40,
+        "mean": 4.003924,
+        "median": 4.075,
+        "std": 0.124675,
+        "ci95": 0.038637,
+        "min": 3.790698,
+        "max": 4.075
+      },
+      "retrieval_accuracy": {
+        "n": 40,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "latency_ms": {
+        "n": 40,
+        "mean": 204.810093,
+        "median": 18.6262,
+        "std": 676.164688,
+        "ci95": 209.545608,
+        "min": 14.6629,
+        "max": 3836.8674
+      }
+    },
+    "budget_8192": {
+      "context_tokens": {
+        "n": 40,
+        "mean": 40.75,
+        "median": 40.0,
+        "std": 1.315587,
+        "ci95": 0.407705,
+        "min": 40.0,
+        "max": 43.0
+      },
+      "compression_ratio": {
+        "n": 40,
+        "mean": 4.003924,
+        "median": 4.075,
+        "std": 0.124675,
+        "ci95": 0.038637,
+        "min": 3.790698,
+        "max": 4.075
+      },
+      "retrieval_accuracy": {
+        "n": 40,
+        "mean": 1.0,
+        "median": 1.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "latency_ms": {
+        "n": 40,
+        "mean": 176.392525,
+        "median": 18.1796,
+        "std": 536.142461,
+        "ci95": 166.15227,
+        "min": 13.9754,
+        "max": 3111.2164
+      }
+    }
+  }
+}

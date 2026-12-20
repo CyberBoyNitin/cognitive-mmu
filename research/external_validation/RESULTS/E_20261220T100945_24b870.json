@@ -1,0 +1,613 @@
+{
+  "experiment": "E",
+  "run_id": "20261220T100945_24b870",
+  "observations": [
+    {
+      "experiment": "E",
+      "system": "lru",
+      "seed": 1,
+      "metrics": {
+        "hit_rate": 0.29,
+        "miss_rate": 0.71,
+        "evictions": 134,
+        "cache_churn": 0.67,
+        "cache_bytes": 128,
+        "latency_ms": 2.1090999944135547
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lfu",
+      "seed": 1,
+      "metrics": {
+        "hit_rate": 0.275,
+        "miss_rate": 0.725,
+        "evictions": 137,
+        "cache_churn": 0.685,
+        "cache_bytes": 128,
+        "latency_ms": 2.3712999536655843
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "fifo",
+      "seed": 1,
+      "metrics": {
+        "hit_rate": 0.275,
+        "miss_rate": 0.725,
+        "evictions": 137,
+        "cache_churn": 0.685,
+        "cache_bytes": 128,
+        "latency_ms": 12.190900044515729
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_hybrid",
+      "seed": 1,
+      "metrics": {
+        "hit_rate": 0.295,
+        "miss_rate": 0.7050000000000001,
+        "evictions": 133,
+        "cache_churn": 0.665,
+        "cache_bytes": 128,
+        "latency_ms": 1.7960999975912273
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_adaptive",
+      "seed": 1,
+      "metrics": {
+        "hit_rate": 0.31,
+        "miss_rate": 0.69,
+        "evictions": 130,
+        "cache_churn": 0.65,
+        "cache_bytes": 128,
+        "latency_ms": 3.20320000173524
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lru",
+      "seed": 2,
+      "metrics": {
+        "hit_rate": 0.3,
+        "miss_rate": 0.7,
+        "evictions": 132,
+        "cache_churn": 0.66,
+        "cache_bytes": 128,
+        "latency_ms": 6.780199997592717
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lfu",
+      "seed": 2,
+      "metrics": {
+        "hit_rate": 0.335,
+        "miss_rate": 0.665,
+        "evictions": 125,
+        "cache_churn": 0.625,
+        "cache_bytes": 128,
+        "latency_ms": 1.5272999880835414
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "fifo",
+      "seed": 2,
+      "metrics": {
+        "hit_rate": 0.295,
+        "miss_rate": 0.7050000000000001,
+        "evictions": 133,
+        "cache_churn": 0.665,
+        "cache_bytes": 128,
+        "latency_ms": 1.8128999508917332
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_hybrid",
+      "seed": 2,
+      "metrics": {
+        "hit_rate": 0.31,
+        "miss_rate": 0.69,
+        "evictions": 130,
+        "cache_churn": 0.65,
+        "cache_bytes": 128,
+        "latency_ms": 2.028399962000549
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_adaptive",
+      "seed": 2,
+      "metrics": {
+        "hit_rate": 0.315,
+        "miss_rate": 0.685,
+        "evictions": 129,
+        "cache_churn": 0.645,
+        "cache_bytes": 128,
+        "latency_ms": 4.0009000222198665
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lru",
+      "seed": 3,
+      "metrics": {
+        "hit_rate": 0.27,
+        "miss_rate": 0.73,
+        "evictions": 138,
+        "cache_churn": 0.69,
+        "cache_bytes": 128,
+        "latency_ms": 7.230499992147088
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lfu",
+      "seed": 3,
+      "metrics": {
+        "hit_rate": 0.305,
+        "miss_rate": 0.6950000000000001,
+        "evictions": 131,
+        "cache_churn": 0.655,
+        "cache_bytes": 128,
+        "latency_ms": 2.6629000203683972
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "fifo",
+      "seed": 3,
+      "metrics": {
+        "hit_rate": 0.26,
+        "miss_rate": 0.74,
+        "evictions": 140,
+        "cache_churn": 0.7,
+        "cache_bytes": 128,
+        "latency_ms": 2.3435999755747616
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_hybrid",
+      "seed": 3,
+      "metrics": {
+        "hit_rate": 0.29,
+        "miss_rate": 0.71,
+        "evictions": 134,
+        "cache_churn": 0.67,
+        "cache_bytes": 128,
+        "latency_ms": 3.6201999755576253
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_adaptive",
+      "seed": 3,
+      "metrics": {
+        "hit_rate": 0.335,
+        "miss_rate": 0.665,
+        "evictions": 125,
+        "cache_churn": 0.625,
+        "cache_bytes": 128,
+        "latency_ms": 404.05179996741936
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lru",
+      "seed": 4,
+      "metrics": {
+        "hit_rate": 0.23,
+        "miss_rate": 0.77,
+        "evictions": 146,
+        "cache_churn": 0.73,
+        "cache_bytes": 128,
+        "latency_ms": 1.9057000172324479
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lfu",
+      "seed": 4,
+      "metrics": {
+        "hit_rate": 0.24,
+        "miss_rate": 0.76,
+        "evictions": 144,
+        "cache_churn": 0.72,
+        "cache_bytes": 128,
+        "latency_ms": 1.3247000169940293
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "fifo",
+      "seed": 4,
+      "metrics": {
+        "hit_rate": 0.235,
+        "miss_rate": 0.765,
+        "evictions": 145,
+        "cache_churn": 0.725,
+        "cache_bytes": 128,
+        "latency_ms": 1.3843000051565468
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_hybrid",
+      "seed": 4,
+      "metrics": {
+        "hit_rate": 0.25,
+        "miss_rate": 0.75,
+        "evictions": 142,
+        "cache_churn": 0.71,
+        "cache_bytes": 128,
+        "latency_ms": 2.1299999789334834
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_adaptive",
+      "seed": 4,
+      "metrics": {
+        "hit_rate": 0.25,
+        "miss_rate": 0.75,
+        "evictions": 142,
+        "cache_churn": 0.71,
+        "cache_bytes": 128,
+        "latency_ms": 2.2794000105932355
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lru",
+      "seed": 5,
+      "metrics": {
+        "hit_rate": 0.28,
+        "miss_rate": 0.72,
+        "evictions": 136,
+        "cache_churn": 0.68,
+        "cache_bytes": 128,
+        "latency_ms": 1.4117000391706824
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "lfu",
+      "seed": 5,
+      "metrics": {
+        "hit_rate": 0.3,
+        "miss_rate": 0.7,
+        "evictions": 132,
+        "cache_churn": 0.66,
+        "cache_bytes": 128,
+        "latency_ms": 1.1420000228099525
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "fifo",
+      "seed": 5,
+      "metrics": {
+        "hit_rate": 0.28,
+        "miss_rate": 0.72,
+        "evictions": 136,
+        "cache_churn": 0.68,
+        "cache_bytes": 128,
+        "latency_ms": 3.9479000261053443
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_hybrid",
+      "seed": 5,
+      "metrics": {
+        "hit_rate": 0.295,
+        "miss_rate": 0.7050000000000001,
+        "evictions": 133,
+        "cache_churn": 0.665,
+        "cache_bytes": 128,
+        "latency_ms": 2.45349999750033
+      }
+    },
+    {
+      "experiment": "E",
+      "system": "cmu_adaptive",
+      "seed": 5,
+      "metrics": {
+        "hit_rate": 0.31,
+        "miss_rate": 0.69,
+        "evictions": 130,
+        "cache_churn": 0.65,
+        "cache_bytes": 128,
+        "latency_ms": 3.264599945396185
+      }
+    }
+  ],
+  "summary": {
+    "lru": {
+      "hit_rate": {
+        "n": 5,
+        "mean": 0.274,
+        "median": 0.28,
+        "std": 0.027019,
+        "ci95": 0.023683,
+        "min": 0.23,
+        "max": 0.3
+      },
+      "miss_rate": {
+        "n": 5,
+        "mean": 0.726,
+        "median": 0.72,
+        "std": 0.027019,
+        "ci95": 0.023683,
+        "min": 0.7,
+        "max": 0.77
+      },
+      "evictions": {
+        "n": 5,
+        "mean": 137.2,
+        "median": 136.0,
+        "std": 5.403702,
+        "ci95": 4.736554,
+        "min": 132.0,
+        "max": 146.0
+      },
+      "cache_churn": {
+        "n": 5,
+        "mean": 0.686,
+        "median": 0.68,
+        "std": 0.027019,
+        "ci95": 0.023683,
+        "min": 0.66,
+        "max": 0.73
+      },
+      "cache_bytes": {
+        "n": 5,
+        "mean": 128.0,
+        "median": 128.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 128.0,
+        "max": 128.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 3.88744,
+        "median": 2.1091,
+        "std": 2.861957,
+        "ci95": 2.508616,
+        "min": 1.4117,
+        "max": 7.2305
+      }
+    },
+    "lfu": {
+      "hit_rate": {
+        "n": 5,
+        "mean": 0.291,
+        "median": 0.3,
+        "std": 0.035602,
+        "ci95": 0.031206,
+        "min": 0.24,
+        "max": 0.335
+      },
+      "miss_rate": {
+        "n": 5,
+        "mean": 0.709,
+        "median": 0.7,
+        "std": 0.035602,
+        "ci95": 0.031206,
+        "min": 0.665,
+        "max": 0.76
+      },
+      "evictions": {
+        "n": 5,
+        "mean": 133.8,
+        "median": 132.0,
+        "std": 7.120393,
+        "ci95": 6.2413,
+        "min": 125.0,
+        "max": 144.0
+      },
+      "cache_churn": {
+        "n": 5,
+        "mean": 0.669,
+        "median": 0.66,
+        "std": 0.035602,
+        "ci95": 0.031206,
+        "min": 0.625,
+        "max": 0.72
+      },
+      "cache_bytes": {
+        "n": 5,
+        "mean": 128.0,
+        "median": 128.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 128.0,
+        "max": 128.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 1.80564,
+        "median": 1.5273,
+        "std": 0.671577,
+        "ci95": 0.588663,
+        "min": 1.142,
+        "max": 2.6629
+      }
+    },
+    "fifo": {
+      "hit_rate": {
+        "n": 5,
+        "mean": 0.269,
+        "median": 0.275,
+        "std": 0.022749,
+        "ci95": 0.01994,
+        "min": 0.235,
+        "max": 0.295
+      },
+      "miss_rate": {
+        "n": 5,
+        "mean": 0.731,
+        "median": 0.725,
+        "std": 0.022749,
+        "ci95": 0.01994,
+        "min": 0.705,
+        "max": 0.765
+      },
+      "evictions": {
+        "n": 5,
+        "mean": 138.2,
+        "median": 137.0,
+        "std": 4.549725,
+        "ci95": 3.98801,
+        "min": 133.0,
+        "max": 145.0
+      },
+      "cache_churn": {
+        "n": 5,
+        "mean": 0.691,
+        "median": 0.685,
+        "std": 0.022749,
+        "ci95": 0.01994,
+        "min": 0.665,
+        "max": 0.725
+      },
+      "cache_bytes": {
+        "n": 5,
+        "mean": 128.0,
+        "median": 128.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 128.0,
+        "max": 128.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 4.33592,
+        "median": 2.3436,
+        "std": 4.497174,
+        "ci95": 3.941947,
+        "min": 1.3843,
+        "max": 12.1909
+      }
+    },
+    "cmu_hybrid": {
+      "hit_rate": {
+        "n": 5,
+        "mean": 0.288,
+        "median": 0.295,
+        "std": 0.022528,
+        "ci95": 0.019746,
+        "min": 0.25,
+        "max": 0.31
+      },
+      "miss_rate": {
+        "n": 5,
+        "mean": 0.712,
+        "median": 0.705,
+        "std": 0.022528,
+        "ci95": 0.019746,
+        "min": 0.69,
+        "max": 0.75
+      },
+      "evictions": {
+        "n": 5,
+        "mean": 134.4,
+        "median": 133.0,
+        "std": 4.505552,
+        "ci95": 3.949291,
+        "min": 130.0,
+        "max": 142.0
+      },
+      "cache_churn": {
+        "n": 5,
+        "mean": 0.672,
+        "median": 0.665,
+        "std": 0.022528,
+        "ci95": 0.019746,
+        "min": 0.65,
+        "max": 0.71
+      },
+      "cache_bytes": {
+        "n": 5,
+        "mean": 128.0,
+        "median": 128.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 128.0,
+        "max": 128.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 2.40564,
+        "median": 2.13,
+        "std": 0.718901,
+        "ci95": 0.630144,
+        "min": 1.7961,
+        "max": 3.6202
+      }
+    },
+    "cmu_adaptive": {
+      "hit_rate": {
+        "n": 5,
+        "mean": 0.304,
+        "median": 0.31,
+        "std": 0.031898,
+        "ci95": 0.02796,
+        "min": 0.25,
+        "max": 0.335
+      },
+      "miss_rate": {
+        "n": 5,
+        "mean": 0.696,
+        "median": 0.69,
+        "std": 0.031898,
+        "ci95": 0.02796,
+        "min": 0.665,
+        "max": 0.75
+      },
+      "evictions": {
+        "n": 5,
+        "mean": 131.2,
+        "median": 130.0,
+        "std": 6.379655,
+        "ci95": 5.592014,
+        "min": 125.0,
+        "max": 142.0
+      },
+      "cache_churn": {
+        "n": 5,
+        "mean": 0.656,
+        "median": 0.65,
+        "std": 0.031898,
+        "ci95": 0.02796,
+        "min": 0.625,
+        "max": 0.71
+      },
+      "cache_bytes": {
+        "n": 5,
+        "mean": 128.0,
+        "median": 128.0,
+        "std": 0.0,
+        "ci95": 0.0,
+        "min": 128.0,
+        "max": 128.0
+      },
+      "latency_ms": {
+        "n": 5,
+        "mean": 83.35998,
+        "median": 3.2646,
+        "std": 179.273218,
+        "ci95": 157.139904,
+        "min": 2.2794,
+        "max": 404.0518
+      }
+    }
+  }
+}

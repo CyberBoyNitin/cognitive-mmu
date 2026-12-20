@@ -345,16 +345,18 @@ def experiment_e(config: dict[str, Any]) -> list[dict[str, Any]]:
                         elif policy == "fifo":
                             victim = min(cache, key=lambda x: inserted.get(x, 0))
                         elif policy == "cmu_hybrid":
+                            # Lower utility = older and less frequently used.
                             victim = min(
                                 cache,
                                 key=lambda x: 0.5 * inserted.get(x, 0)
-                                - 0.5 * frequency.get(x, 0),
+                                + 0.5 * frequency.get(x, 0),
                             )
                         else:
+                            # Adaptive weights favour usefulness (frequency).
                             victim = min(
                                 cache,
                                 key=lambda x: 0.3 * inserted.get(x, 0)
-                                - 0.7 * frequency.get(x, 0),
+                                + 0.7 * frequency.get(x, 0),
                             )
                         cache.remove(victim)
                         evictions += 1

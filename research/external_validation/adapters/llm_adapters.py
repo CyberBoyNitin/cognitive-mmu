@@ -20,8 +20,8 @@ def _load() -> tuple[Any, Any]:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         model_id = "sshleifer/tiny-gpt2"
-        _TOKENIZER = AutoTokenizer.from_pretrained(model_id)
-        _MODEL = AutoModelForCausalLM.from_pretrained(model_id)
+        _TOKENIZER = AutoTokenizer.from_pretrained(model_id, local_files_only=True)
+        _MODEL = AutoModelForCausalLM.from_pretrained(model_id, local_files_only=True)
         _MODEL.eval()
         if _TOKENIZER.pad_token_id is None:
             _TOKENIZER.pad_token = _TOKENIZER.eos_token

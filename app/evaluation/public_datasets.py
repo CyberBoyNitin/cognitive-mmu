@@ -22,7 +22,17 @@ SOURCES = {
 
 def _file(key: str) -> Path:
     repo, filename = SOURCES[key]
-    return Path(hf_hub_download(repo_id=repo, filename=filename, repo_type="dataset"))
+    try:
+        # Prefer the local cache in offline/CPU validation runs.
+        return Path(
+            hf_hub_download(
+                repo_id=repo, filename=filename, repo_type="dataset",
+                local_files_only=True,
+            )
+        )
+    except Exception:
+        # First run on a fresh machine may need to fetch the public file.
+        return Path(hf_hub_download(repo_id=repo, filename=filename, repo_type="dataset"))
 
 
 def source_manifest() -> dict[str, Any]:

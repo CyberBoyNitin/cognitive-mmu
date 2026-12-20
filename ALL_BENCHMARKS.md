@@ -1,6 +1,6 @@
 # Cognitive MMU — All Benchmarks and Measured Results
 
-Generated: 2026-12-14 11:21:28 · Source: `data/all_benchmark_results.json` and `research/external_validation/`.
+Generated: 2026-12-20 10:43:28 · Source: `data/all_benchmark_results.json` and `research/external_validation/`.
 
 This is a consolidated index. Values come from recorded JSON results. Mock/simulated components are labelled in the source suites; no new measurement is performed here.
 
@@ -128,15 +128,15 @@ One-command aggregation of all eight historical suites:
 
 ## 4. External validation experiments
 
-Latest run: `20261212T105808_3e0028` (raw observations in `research/external_validation/RAW/`).
+Latest run: `20261220T100945_24b870` (raw observations in `research/external_validation/RAW/`).
 
 | Experiment | Key measured means (n=5) |
 |---|---|
 | A | full_context: precision_at_k=0.2286, recall_at_k=0.7143, mrr=0.3333, ndcg=0.4275; conversation_summary: precision_at_k=0, recall_at_k=0, mrr=0, ndcg=0; lexical_top_k: precision_at_k=0.2571, recall_at_k=0.8571, mrr=0.8571, ndcg=0.8571; hybrid: precision_at_k=0.2571, recall_at_k=0.8571, mrr=0.8571, ndcg=0.8571; cognitive_mmu_deterministic: precision_at_k=0.2857, recall_at_k=1, mrr=0.8857, ndcg=0.9124 |
-| B | budget_2048: context_tokens=40.75, retrieval_accuracy=1, latency_ms=65.58; budget_4096: context_tokens=40.75, retrieval_accuracy=1, latency_ms=65.8095; budget_8192: context_tokens=40.75, retrieval_accuracy=1, latency_ms=65.0802 |
+| B | budget_2048: context_tokens=40.75, retrieval_accuracy=1, latency_ms=162.1299; budget_4096: context_tokens=40.75, retrieval_accuracy=1, latency_ms=204.8101; budget_8192: context_tokens=40.75, retrieval_accuracy=1, latency_ms=176.3925 |
 | C | cognitive_mmu_verification: evidence_coverage=0.8333, detection_precision=1, detection_recall=0.75 |
-| D | demand: page_faults=4, cache_hits=0, prefetch_precision=0, latency_ms=532.6019; fixed: page_faults=4, cache_hits=0, prefetch_precision=1, latency_ms=735.0158; predictive: page_faults=4, cache_hits=0, prefetch_precision=0.8, latency_ms=2,521.0; adaptive: page_faults=4, cache_hits=0, prefetch_precision=0.8, latency_ms=2,937.3 |
-| E | lru: hit_rate=0.274, latency_ms=0.8453; lfu: hit_rate=0.291, latency_ms=1.0323; fifo: hit_rate=0.269, latency_ms=0.9622; cmu_hybrid: hit_rate=0.26, latency_ms=1.7383; cmu_adaptive: hit_rate=0.244, latency_ms=1.672 |
+| D | demand: page_faults=4, cache_hits=0, prefetch_precision=0, latency_ms=410.9068; fixed: page_faults=4, cache_hits=0, prefetch_precision=1, latency_ms=889.7555; predictive: page_faults=4, cache_hits=0, prefetch_precision=0.8, latency_ms=5,989.2; adaptive: page_faults=4, cache_hits=0, prefetch_precision=0.8, latency_ms=4,039.2 |
+| E | lru: hit_rate=0.274, latency_ms=3.8874; lfu: hit_rate=0.291, latency_ms=1.8056; fifo: hit_rate=0.269, latency_ms=4.3359; cmu_hybrid: hit_rate=0.288, latency_ms=2.4056; cmu_adaptive: hit_rate=0.304, latency_ms=83.36 |
 | F | summary_baseline: session1_recall=1, session2_recall=1, prompt_tokens=21, completion_tokens=16; cognitive_mmu: session1_recall=1, session2_recall=1, prompt_tokens=21, completion_tokens=16 |
 
 ## 5. Design-only benchmarks

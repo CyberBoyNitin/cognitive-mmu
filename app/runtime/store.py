@@ -72,9 +72,20 @@ class UnifiedMemoryStore:
                 scored.append((score, row))
         scored.sort(key=lambda item: (-item[0], item[1]["memory_id"]))
         records = [UnifiedMemoryRecord.from_row(row) for _, row in scored[:limit]]
-        for record in records:
-            self.touch(record.memory_id)
+        # One transaction for all access updates instead of one commit per hit.
+        self.touch_many([record.memory_id for record in records])
         return records
+
+    def touch_many(self, memory_ids: list[str]) -> None:
+        if not memory_ids:
+            return
+        stamp = utc_now()
+        with self.backend._lock:
+            self.backend._conn.executemany(
+                "UPDATE unified_memories SET last_accessed_timestamp = ? WHERE memory_id = ?",
+                [(stamp, memory_id) for memory_id in memory_ids],
+            )
+            self.backend._conn.commit()
 
     def list(self, namespace_id: str | None = None, limit: int = 200) -> list[UnifiedMemoryRecord]:
         where = {"namespace_id": namespace_id} if namespace_id else None

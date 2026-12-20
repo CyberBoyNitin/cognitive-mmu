@@ -1,7 +1,7 @@
 {
   "metadata": {
     "product": "Cognitive MMU v1.0.0",
-    "generated_at": "2026-12-12T04:47:10",
+    "generated_at": "2026-12-20T05:13:27",
     "method": "Aggregated verbatim from existing benchmark JSON files; no measurement was changed or invented.",
     "sources": [
       "data/benchmark_results.json",
